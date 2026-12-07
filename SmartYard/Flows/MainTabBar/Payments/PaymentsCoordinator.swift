@@ -111,7 +111,8 @@ final class PaymentsCoordinator: NavigationCoordinator<PaymentsRoute>, HasDispos
                 baseURL: baseURL,
                 backButtonLabel: "",
                 push: false,
-                version: 2
+                version: 2,
+                paymentWebViewSecurity: PaymentWebViewSecurity(paymentURL: URL(string: baseURL))
             )
             replaceWebChild(with: coordinator)
             return .none()
@@ -154,7 +155,8 @@ final class PaymentsCoordinator: NavigationCoordinator<PaymentsRoute>, HasDispos
             url: url,
             backButtonLabel: "",
             push: false,
-            version: 2
+            version: 2,
+            paymentWebViewSecurity: PaymentWebViewSecurity(paymentURL: url)
         )
         replaceWebChild(with: coordinator)
         return .none()

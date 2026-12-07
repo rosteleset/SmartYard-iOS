@@ -44,6 +44,7 @@ final class WebViewController: BaseViewController, LoaderPresentable {
     
     let version: Int
     private let enableRefreshControl: Bool
+    let paymentWebViewSecurity: PaymentWebViewSecurity?
     private let webViewOptions: APIExtension.WebViewOptions?
     var pageControlsLoadingState = false
     
@@ -53,13 +54,15 @@ final class WebViewController: BaseViewController, LoaderPresentable {
         accessToken: String = "",
         version: Int,
         refreshControl: Bool = true,
-        webViewOptions: APIExtension.WebViewOptions? = nil
+        webViewOptions: APIExtension.WebViewOptions? = nil,
+        paymentWebViewSecurity: PaymentWebViewSecurity? = nil
     ) {
         self.viewModel = viewModel
         self.backButtonLabel = backButtonLabel
         self.accessToken = accessToken
         self.version = version
         self.enableRefreshControl = refreshControl
+        self.paymentWebViewSecurity = paymentWebViewSecurity
         self.webViewOptions = webViewOptions
         super.init(nibName: nil, bundle: nil)
         hidesBottomBarWhenPushed = webViewOptions?.tabBarHidden == true
@@ -68,6 +71,14 @@ final class WebViewController: BaseViewController, LoaderPresentable {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override func responds(to aSelector: Selector!) -> Bool {
+        // WKCookieWebView checks this optional delegate method before handling the challenge itself.
+        if aSelector == PaymentWebViewSecurity.challengeSelector, paymentWebViewSecurity == nil {
+            return false
+        }
+        return super.responds(to: aSelector)
     }
     
     override var preferredStatusBarStyle: UIStatusBarStyle {
@@ -158,9 +169,15 @@ final class WebViewController: BaseViewController, LoaderPresentable {
         webView.configuration.userContentController.addUserScript(makeZoomLockScript())
         webView.addSmartYardThemeBridgeScript()
         
-        let javaScript = "bearerToken = function() { return \"" + accessToken + "\"; };"
-        let script = WKUserScript(source: javaScript, injectionTime: .atDocumentStart, forMainFrameOnly: false)
-        webView.configuration.userContentController.addUserScript(script)
+        if let paymentWebViewSecurity {
+            if let script = paymentWebViewSecurity.bearerTokenScript(accessToken: accessToken) {
+                webView.configuration.userContentController.addUserScript(script)
+            }
+        } else {
+            let javaScript = "bearerToken = function() { return \"" + accessToken + "\"; };"
+            let script = WKUserScript(source: javaScript, injectionTime: .atDocumentStart, forMainFrameOnly: false)
+            webView.configuration.userContentController.addUserScript(script)
+        }
         
         _ = {
             let javaScript = """
@@ -261,6 +278,8 @@ isAppInstalled = function(url, callbackFunc ) {
 
 extension WebViewController: WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if let paymentWebViewSecurity, !paymentWebViewSecurity.allowsBridge(message.frameInfo) { return }
+
         if message.name == "backHandler" {
             navigationController?.popViewController(animated: true)
             return
@@ -286,6 +305,11 @@ extension WebViewController: WKScriptMessageHandler {
             let callbackName = dict["callback"] as? String
             guard let url = URL(string: url), let callbackName = callbackName else { return }
             let result = UIApplication.shared.canOpenURL(url)
+
+            if paymentWebViewSecurity != nil {
+                PaymentWebViewSecurity.sendAppAvailability(result, url: url, frame: message.frameInfo, in: webView)
+                return
+            }
 
             _ = {
                 let javaScript = """

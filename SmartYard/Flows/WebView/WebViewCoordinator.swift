@@ -27,6 +27,7 @@ final class WebViewCoordinator: NavigationCoordinator<WebViewRoute>, HasDisposeB
 
     private let version: Int
     private let webViewOptions: APIExtension.WebViewOptions?
+    private let paymentWebViewSecurity: PaymentWebViewSecurity?
     
     private let backButtonLabel: String
     
@@ -39,12 +40,14 @@ final class WebViewCoordinator: NavigationCoordinator<WebViewRoute>, HasDisposeB
         push: Bool,
         version: Int,
         refreshControl: Bool = true,
-        webViewOptions: APIExtension.WebViewOptions? = nil
+        webViewOptions: APIExtension.WebViewOptions? = nil,
+        paymentWebViewSecurity: PaymentWebViewSecurity? = nil
     ) {
         self.apiWrapper = apiWrapper
         self.networkStateProvider = networkStateProvider
         self.version = version
         self.webViewOptions = webViewOptions
+        self.paymentWebViewSecurity = paymentWebViewSecurity
         self.backButtonLabel = backButtonLabel
         super.init(rootViewController: rootVC, initialRoute: nil)
         trigger(.webView(url: url, push: push, refreshControl: refreshControl))
@@ -62,6 +65,7 @@ final class WebViewCoordinator: NavigationCoordinator<WebViewRoute>, HasDisposeB
         self.networkStateProvider = networkStateProvider
         self.version = version
         self.webViewOptions = nil
+        self.paymentWebViewSecurity = nil
         self.backButtonLabel = L10n.Common.back
         super.init(rootViewController: rootVC, initialRoute: nil)
         trigger(.webViewPopup(url: popupUrl))
@@ -78,12 +82,14 @@ final class WebViewCoordinator: NavigationCoordinator<WebViewRoute>, HasDisposeB
         push: Bool,
         version: Int,
         refreshControl: Bool = true,
-        webViewOptions: APIExtension.WebViewOptions? = nil
+        webViewOptions: APIExtension.WebViewOptions? = nil,
+        paymentWebViewSecurity: PaymentWebViewSecurity? = nil
     ) {
         self.apiWrapper = apiWrapper
         self.networkStateProvider = networkStateProvider
         self.version = version
         self.webViewOptions = webViewOptions
+        self.paymentWebViewSecurity = paymentWebViewSecurity
         self.backButtonLabel = backButtonLabel
         super.init(rootViewController: rootVC, initialRoute: nil)
         trigger(.webViewFromContent(content: content, baseURL: baseURL, push: push, refreshControl: refreshControl))
@@ -142,7 +148,8 @@ final class WebViewCoordinator: NavigationCoordinator<WebViewRoute>, HasDisposeB
             let vc = WebPopupController(
                 viewModel: vm,
                 accessToken: apiWrapper.accessService.accessToken ?? "",
-                version: version
+                version: version,
+                paymentWebViewSecurity: paymentWebViewSecurity
             )
             vc.modalPresentationStyle = .overFullScreen
             
@@ -163,7 +170,8 @@ final class WebViewCoordinator: NavigationCoordinator<WebViewRoute>, HasDisposeB
             accessToken: apiWrapper.accessService.accessToken ?? "",
             version: version,
             refreshControl: refreshControl,
-            webViewOptions: webViewOptions
+            webViewOptions: webViewOptions,
+            paymentWebViewSecurity: paymentWebViewSecurity
         )
 
         return .push(vc)

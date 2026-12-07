@@ -10,6 +10,18 @@ import SwifterSwift
 import SnapKit
 
 extension WebViewController: WKNavigationDelegate {
+    func webView(
+        _ webView: WKWebView,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+    ) {
+        guard paymentWebViewSecurity != nil else {
+            completionHandler(.performDefaultHandling, nil)
+            return
+        }
+        PaymentWebViewSecurity.respond(to: challenge, completionHandler: completionHandler)
+    }
+
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         // page starts loading - показать скелетон
         self.pageControlsLoadingState = false

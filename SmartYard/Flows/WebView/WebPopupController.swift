@@ -42,17 +42,31 @@ final class WebPopupController: BaseViewController, LoaderPresentable {
     private let accessToken: String
     
     private let version: Int
+    private let paymentWebViewSecurity: PaymentWebViewSecurity?
     
-    init(viewModel: WebViewModel, accessToken: String = "", version: Int = 1) {
+    init(
+        viewModel: WebViewModel,
+        accessToken: String = "",
+        version: Int = 1,
+        paymentWebViewSecurity: PaymentWebViewSecurity? = nil
+    ) {
         self.viewModel = viewModel
         self.accessToken = accessToken
         self.version = version
+        self.paymentWebViewSecurity = paymentWebViewSecurity
         super.init(nibName: nil, bundle: nil)
     }
     
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override func responds(to aSelector: Selector!) -> Bool {
+        if aSelector == PaymentWebViewSecurity.challengeSelector, paymentWebViewSecurity == nil {
+            return false
+        }
+        return super.responds(to: aSelector)
     }
     
     override func viewDidLoad() {
@@ -129,9 +143,15 @@ final class WebPopupController: BaseViewController, LoaderPresentable {
         webView.configuration.userContentController.add(self, name: "isAppInstalledHandler")
         webView.addSmartYardThemeBridgeScript()
         
-        let javaScript = "bearerToken = function() { return \"" + accessToken + "\"; };"
-        let script = WKUserScript(source: javaScript, injectionTime: .atDocumentStart, forMainFrameOnly: false)
-        webView.configuration.userContentController.addUserScript(script)
+        if let paymentWebViewSecurity {
+            if let script = paymentWebViewSecurity.bearerTokenScript(accessToken: accessToken) {
+                webView.configuration.userContentController.addUserScript(script)
+            }
+        } else {
+            let javaScript = "bearerToken = function() { return \"" + accessToken + "\"; };"
+            let script = WKUserScript(source: javaScript, injectionTime: .atDocumentStart, forMainFrameOnly: false)
+            webView.configuration.userContentController.addUserScript(script)
+        }
         
         _ = {
             let javaScript = """
@@ -318,6 +338,8 @@ extension WebPopupController: UIViewControllerTransitioningDelegate {
 }
 extension WebPopupController: WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if let paymentWebViewSecurity, !paymentWebViewSecurity.allowsBridge(message.frameInfo) { return }
+
         guard let dict = message.body as? [String: AnyObject] else {
             return
         }
@@ -342,6 +364,11 @@ extension WebPopupController: WKScriptMessageHandler {
             let callbackName = dict["callback"] as? String
             guard let url = URL(string: url), let callbackName = callbackName else { return }
             let result = UIApplication.shared.canOpenURL(url)
+
+            if paymentWebViewSecurity != nil {
+                PaymentWebViewSecurity.sendAppAvailability(result, url: url, frame: message.frameInfo, in: webView)
+                return
+            }
             
             _ = {
                 let javaScript = """
@@ -354,6 +381,18 @@ extension WebPopupController: WKScriptMessageHandler {
 }
 
 extension WebPopupController: WKNavigationDelegate {
+    func webView(
+        _ webView: WKWebView,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+    ) {
+        guard paymentWebViewSecurity != nil else {
+            completionHandler(.performDefaultHandling, nil)
+            return
+        }
+        PaymentWebViewSecurity.respond(to: challenge, completionHandler: completionHandler)
+    }
+
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         // page starts loading - показать скелетон
         self.updateLoader(isEnabled: true, detailText: nil)

@@ -56,6 +56,8 @@
 		3A3EF204271DFA9600B73B36 /* Swift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3EF203271DFA9600B73B36 /* Swift.swift */; };
 		3A40A4C72768CBE0004E53A7 /* NotificationsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A40A4C62768CBA3004E53A7 /* NotificationsViewController.xib */; };
 		3A40A4C92768CC7B004E53A7 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A40A4C82768CC7B004E53A7 /* WebViewController.swift */; };
+		61AE5196CF9B4D6685994661 /* PaymentWebViewSecurity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61AE5196CF9B4D6685994662 /* PaymentWebViewSecurity.swift */; };
+		61AE5196CF9B4D6685994663 /* PaymentCertificates in Resources */ = {isa = PBXBuildFile; fileRef = 61AE5196CF9B4D6685994664 /* PaymentCertificates */; };
 		1DC6A2A1892CC202402C1ACC /* WebViewController+Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74C396EA63A9D0E9FF312FF /* WebViewController+Navigation.swift */; };
 		3A40A4CB2768CDF1004E53A7 /* WebViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A40A4CA2768CDF1004E53A7 /* WebViewModel.swift */; };
 		3A4A4A782704826600C5B609 /* SharedFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4A4A772704826600C5B609 /* SharedFunctions.swift */; };
@@ -1028,6 +1030,8 @@
 		3A555B2727007A7500E70CB9 /* SmartYardIntents.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SmartYardIntents.entitlements; sourceTree = "<group>"; };
 		3A5E1BC0276B092500E2880D /* WebPopupController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WebPopupController.xib; sourceTree = "<group>"; };
 		3A5E1BC1276B098500E2880D /* WebPopupController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPopupController.swift; sourceTree = "<group>"; };
+		61AE5196CF9B4D6685994662 /* PaymentWebViewSecurity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentWebViewSecurity.swift; sourceTree = "<group>"; };
+		61AE5196CF9B4D6685994664 /* PaymentCertificates */ = {isa = PBXFileReference; lastKnownFileType = folder; path = PaymentCertificates; sourceTree = "<group>"; };
 		3A6717352AE0094D00D6B9C7 /* CamerasListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamerasListViewController.swift; sourceTree = "<group>"; };
 		3A6717382AE1393900D6B9C7 /* CamerasListItemCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamerasListItemCell.swift; sourceTree = "<group>"; };
 		3A67173C2AE150F200D6B9C7 /* CamerasListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamerasListViewModel.swift; sourceTree = "<group>"; };
@@ -2058,6 +2062,7 @@
 				843C38DC242A57C40035BF80 /* WebViewController.xib */,
 				3A40A4C82768CC7B004E53A7 /* WebViewController.swift */,
 				D74C396EA63A9D0E9FF312FF /* WebViewController+Navigation.swift */,
+				61AE5196CF9B4D6685994662 /* PaymentWebViewSecurity.swift */,
 				3A40A4CA2768CDF1004E53A7 /* WebViewModel.swift */,
 				3A5E1BC0276B092500E2880D /* WebPopupController.xib */,
 				3A5E1BC1276B098500E2880D /* WebPopupController.swift */,
@@ -3187,6 +3192,7 @@
 			children = (
 				E988DAB92444AA8500C66371 /* Debug */,
 				84F840DC23E07DA5008DBE50 /* Assets.xcassets */,
+				61AE5196CF9B4D6685994664 /* PaymentCertificates */,
 				3A8FC78B2B0A052200F90D73 /* Info.plist */,
 				84B9EC9223E0884400979C39 /* linphonerc_default */,
 				84B9EC9123E0884400979C39 /* linphonerc_factory */,
@@ -6340,6 +6346,7 @@
 				3A8FC75C2B09F1E300F90D73 /* MainMenuViewController.xib in Resources */,
 				844AC3FD23EC08FF0066006D /* SourceSansPro-Bold.ttf in Resources */,
 				3ADC7EB628B3CBDB00E0BD0F /* GoogleService-Info.plist in Resources */,
+				61AE5196CF9B4D6685994663 /* PaymentCertificates in Resources */,
 				84898A8823F14CB100E6B78E /* SettingsControlPanelCell.xib in Resources */,
 				844AC3FF23EC09040066006D /* SourceSansPro-Regular.ttf in Resources */,
 				8B9FCADC2E38FFBF00A23E23 /* DetailGateAccessSkeletonView.xib in Resources */,
@@ -6921,6 +6928,7 @@
 				84B89A9323F2FA6E009692B4 /* ServiceIsNotActivatedViewModel.swift in Sources */,
 				846DC6C324B33DC600A11914 /* PaymentsViewController.swift in Sources */,
 				3A5E1BC2276B098500E2880D /* WebPopupController.swift in Sources */,
+				61AE5196CF9B4D6685994661 /* PaymentWebViewSecurity.swift in Sources */,
 				8B714DEA2EFACCAD0099703B /* GetAllLocationsResponseData.swift in Sources */,
 				8B714DEB2EFACCAD0099703B /* CamMapCCTVResponseData.swift in Sources */,
 				8B1FDC4F2F1A64A0006ECD15 /* KFHelper.swift in Sources */,
