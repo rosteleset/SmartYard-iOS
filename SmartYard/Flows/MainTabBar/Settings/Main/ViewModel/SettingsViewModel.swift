@@ -8,6 +8,7 @@
 
 // Нужно чтобы 1 адрес у ячейки был открытым в начальном состоянии
 
+import Foundation
 import RxSwift
 import RxCocoa
 import XCoordinator

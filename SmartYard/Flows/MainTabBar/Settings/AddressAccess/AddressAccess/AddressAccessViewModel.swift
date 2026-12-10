@@ -8,6 +8,7 @@
 
 import Foundation
 import XCoordinator
+import XCoordinatorRx
 import RxSwift
 import RxRelay
 import RxCocoa

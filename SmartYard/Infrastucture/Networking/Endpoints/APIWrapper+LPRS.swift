@@ -6,6 +6,10 @@
 //  Copyright © 2025 Sesameware. All rights reserved.
 //
 
+// The hostless tests compile this file with their own transport.
+#if !SMARTYARD_HOSTLESS_TESTS
+import RxMoya
+#endif
 import RxSwift
 import Foundation
 

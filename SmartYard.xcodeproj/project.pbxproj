@@ -166,8 +166,6 @@
 		3AFBA73826375B8600C7DEB6 /* BetterSnappingFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFBA73726375B8600C7DEB6 /* BetterSnappingFlowLayout.swift */; };
 		3AFBA7B9263984E000C7DEB6 /* AVPlayer+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFBA7B8263984E000C7DEB6 /* AVPlayer+Extensions.swift */; };
 		3BE4B35EE8C96FD592F29A6C /* GetStoriesRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B9C3BE1BDB9EDBCEBCEFA5 /* GetStoriesRequest.swift */; };
-		4F26E99B55E4CB8B9B1D54D5 /* Pods_SmartYardIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 297C4C1274F6636BA2F4B75B /* Pods_SmartYardIntents.framework */; };
-		52F69782AAF3DCDBCFDDA523 /* Pods_SmartYardTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B63CC9F2893130F15129AA5B /* Pods_SmartYardTests.framework */; };
 		842DBD00243750ED00A1D346 /* SettingsServiceAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842DBCFF243750ED00A1D346 /* SettingsServiceAction.swift */; };
 		843A7A7F23F29A2900840E51 /* FakeNavBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843A7A7E23F29A2900840E51 /* FakeNavBar.swift */; };
 		843C38DE242A57C40035BF80 /* NotificationsCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843C38D7242A57C40035BF80 /* NotificationsCoordinator.swift */; };
@@ -679,7 +677,6 @@
 		8C6765E42F8AA7C500D1B3E9 /* ModalContentViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C6765E32F8AA7C500D1B3E9 /* ModalContentViews.swift */; };
 		9C0D5E112F9A000000C0D001 /* WhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0D5E102F9A000000C0D001 /* WhatsNew.swift */; };
 		9C0D5E132F9A000000C0D001 /* AppLaunchStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0D5E122F9A000000C0D001 /* AppLaunchStateStore.swift */; };
-		9770CD7E9D04A0BA9C6BDF88 /* Pods_SmartYardWidget.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E2747C08EF399AF3014899F8 /* Pods_SmartYardWidget.framework */; };
 		97D9CB75897E6E419D6B163F /* APIStory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3574A0CCA4084CCA23784D25 /* APIStory.swift */; };
 		9A0F5A0D2F751A5E00C0D001 /* AppTelemetryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0F5A0C2F751A5E00C0D001 /* AppTelemetryService.swift */; };
 		9A0F5A1B2F75218900C0D001 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0F5A1A2F75218900C0D001 /* AppDependencies.swift */; };
@@ -835,7 +832,6 @@
 		E9E4273523F55C4400F5D593 /* ServiceUnavailableViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B89A8423F2F996009692B4 /* ServiceUnavailableViewModel.swift */; };
 		E9E4273A23F5609E00F5D593 /* ServiceSoonAvailableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E4273823F5609E00F5D593 /* ServiceSoonAvailableViewController.swift */; };
 		E9E4273D23F560C400F5D593 /* ServiceSoonAvailableViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E4273C23F560C400F5D593 /* ServiceSoonAvailableViewModel.swift */; };
-		F05CF42A050E47DD1C09583F /* Pods_SmartYard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E65EC65DF6EAF2CB3A1B831 /* Pods_SmartYard.framework */; };
 		FA1A22A12CE3893800B8F919 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1A22A02CE3893000B8F919 /* ThemeManager.swift */; };
 		FA9E30EC2BBBEFFA0087E689 /* UICollectionView+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9E30EB2BBBEFFA0087E689 /* UICollectionView+Extensions.swift */; };
 		FA9E30EE2BBBF01E0087E689 /* AutoRefreshingCachedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9E30ED2BBBF01E0087E689 /* AutoRefreshingCachedImageView.swift */; };
@@ -882,6 +878,46 @@
 		5748AFF1EBA2486FB9A68902 /* UserNameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4863411FE2C04649A6A6966D /* UserNameScreen.swift */; };
 		663D630A2FC0000000A70102 /* UserNameAgreement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663D630A2FC0000000A70101 /* UserNameAgreement.swift */; };
 		C4A6EF26B83746E19A922227 /* UserNameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1967D57E6CBB4D0AB862FA48 /* UserNameStore.swift */; };
+		64B77EAA2A8A24D3C6DA2380 /* SwifterSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1E04CC23666BA40BAA2BB9 /* SwifterSwift */; };
+		87C4190E0ACA5019E1D79EBC /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = A05F76E3A1FB5F3D924105AA /* RxCocoa */; };
+		FDDDD2CAE7317AC99BE6B00E /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = FBA59C820A0DB44991EDA1B6 /* RxSwift */; };
+		4A8999076A5A5BC8E9E8C7C3 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 12AAA92C7639E4A05A4535DD /* Alamofire */; };
+		459A567B38B7ACD1FDE45DA2 /* Cartography in Frameworks */ = {isa = PBXBuildFile; productRef = 42F23684DDC8ED613E29E892 /* Cartography */; };
+		3DDD9EFD15ABC737D6EEBA05 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = B6AFE0EE32B0684BF04CAFE0 /* FirebaseAnalytics */; };
+		DF25814E2C8AB0C46EB8B9B6 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = BB4D239609CCD2F7A7F86D77 /* FirebaseCrashlytics */; };
+		0F609ED46B6530FF71DE9A4E /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 039C1B34183ECC1BDAC3AB18 /* FirebaseMessaging */; };
+		AF062E14301368E593EAE022 /* JGProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = E950D7E4767AEDD9F21DAAC7 /* JGProgressHUD */; };
+		A20F896D79B75942A3B14FC4 /* JTAppleCalendar in Frameworks */ = {isa = PBXBuildFile; productRef = 6C18547A27B4ABEC5BC3F3C2 /* JTAppleCalendar */; };
+		780C84159F5CDD48FB6D20F4 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = D7AC7185E4E3A9FA828F0064 /* Kingfisher */; };
+		E7C0FAB479B4FF23409CDD50 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 1BA905FC2FE8E537441FDA6E /* Lottie */; };
+		402F135363CEBAF0C20F9A53 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = 94C42B033433AD0EDA6EA3CE /* MapboxMaps */; };
+		E870F8C9CABDFD651DA8AC05 /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = 73CD161D616DC10D018E5CBB /* Moya */; };
+		3C7985BED332ADA1C0B5DE9A /* NotificationBannerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 909C0805CD2CB3032B5C8020 /* NotificationBannerSwift */; };
+		01665E02557095651A5F9212 /* OnlineChatSdk in Frameworks */ = {isa = PBXBuildFile; productRef = FA8959CD972A8661D0DED5A1 /* OnlineChatSdk */; };
+		92B7566C7993BD86D65E943E /* PMNibLinkableView in Frameworks */ = {isa = PBXBuildFile; productRef = 141CBE686CDA18017CB2900D /* PMNibLinkableView */; };
+		36270AB7DB67288BF87D2EFB /* Parchment in Frameworks */ = {isa = PBXBuildFile; productRef = 5ADA49DF5B4F3D129937931E /* Parchment */; };
+		7C33E52A2E20517B01B77552 /* PopOverDatePicker in Frameworks */ = {isa = PBXBuildFile; productRef = 8DC63327516D91DF4FB1D727 /* PopOverDatePicker */; };
+		D460764A4106D326090EE902 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = A7E412CCE934DFF74313A9D0 /* RxCocoa */; };
+		7AA87EE8742CE855DF68A3C6 /* RxDataSources in Frameworks */ = {isa = PBXBuildFile; productRef = CAAFE17DDA62D06BFF0CCB4E /* RxDataSources */; };
+		8B06AF018C2B8DCE91BD60C2 /* RxMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 5C1A6BA1B5AF1D90117CF521 /* RxMoya */; };
+		F9C2A6BA8FEDF2E349FD0FB2 /* RxRelay in Frameworks */ = {isa = PBXBuildFile; productRef = 5C48CBAB667EEFE5AD609557 /* RxRelay */; };
+		8A15EEFA634A9B167E7500DB /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = CCC2B9C88E744DB7222EC492 /* RxSwift */; };
+		BD15126D29DE463769715A46 /* RxViewController in Frameworks */ = {isa = PBXBuildFile; productRef = F26B3FCE678B5836DA2B2E6E /* RxViewController */; };
+		B85F8F9FC4EE626E991D7B59 /* SHSPhoneComponent in Frameworks */ = {isa = PBXBuildFile; productRef = 0C64EB104AAD5C4C243AE5B0 /* SHSPhoneComponent */; };
+		3B0CC949F2C6221DAEDF991B /* SSCustomTabbar in Frameworks */ = {isa = PBXBuildFile; productRef = B41297D12F27DF31AEEED1BD /* SSCustomTabbar */; };
+		A87E7ABA963C9DE5D0A6A9D7 /* SearchTextField in Frameworks */ = {isa = PBXBuildFile; productRef = 99A128FFD159DA1D6362FBBB /* SearchTextField */; };
+		4436ED5BE6EFD39EA0246127 /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = 70A65F06D076D1E9B1C72287 /* SkeletonView */; };
+		FB2F81B7AB19508F4EC2EE76 /* SmartYardVideoPlayer in Frameworks */ = {isa = PBXBuildFile; productRef = 29C9C85592C6E0DBB2E56054 /* SmartYardVideoPlayer */; };
+		1EFAFC611E990D244424A9EB /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = F2CB4F07E505F83967CF1AD7 /* SnapKit */; };
+		387B3CD948437236BE5CB771 /* SwifterSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DF525173DC5E5F13DAAB0C99 /* SwifterSwift */; };
+		6048EFF18B6D1A144211A78D /* TPKeyboardAvoiding in Frameworks */ = {isa = PBXBuildFile; productRef = E4CD0FFB14646E74ACD5A1B9 /* TPKeyboardAvoiding */; };
+		FEFFCD8F59FD0E3E6BE1632B /* TouchAreaInsets in Frameworks */ = {isa = PBXBuildFile; productRef = CEB4E19FB93D37608C83CCA3 /* TouchAreaInsets */; };
+		ECE681764F77D4D39D3ADA91 /* WKCookieWebView in Frameworks */ = {isa = PBXBuildFile; productRef = 75786456C333B6D31C8A9675 /* WKCookieWebView */; };
+		A5FBA0C8CAC0616C0BD9DA53 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = F26761D01A466A208CACBCCA /* WebRTC */; };
+		D27C284FEAD3B2BCDF21F446 /* XCoordinator in Frameworks */ = {isa = PBXBuildFile; productRef = E5E5650202D9AF5319D062B6 /* XCoordinator */; };
+		28D40759CFDE37AD4E4E5C03 /* XCoordinatorRx in Frameworks */ = {isa = PBXBuildFile; productRef = 00BCD2FB1331BBDEB04F08D9 /* XCoordinatorRx */; };
+		2BA68A79777C825C19733AC3 /* linphonesw in Frameworks */ = {isa = PBXBuildFile; productRef = 1A69E754C3CF4485B03499A4 /* linphonesw */; };
+		BA3E9F8C49DEFE9E2E2FF481 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = EB50E3FDE07A65C558CE534E /* RxSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -972,8 +1008,6 @@
 		702DCE019A274EF3BE27C424 /* FacesSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FacesSettingsStore.swift"; sourceTree = "<group>"; };
 		994E66F1A29B4D6697B01043 /* L10n+FaceGroups.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "L10n+FaceGroups.swift"; sourceTree = "<group>"; };
 		150AF1E658C3438CA91DF55C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		297C4C1274F6636BA2F4B75B /* Pods_SmartYardIntents.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SmartYardIntents.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		2A7BA6D3CA5EBA045CB5F988 /* Pods-SmartYardWidget.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYardWidget.debug.xcconfig"; path = "Target Support Files/Pods-SmartYardWidget/Pods-SmartYardWidget.debug.xcconfig"; sourceTree = "<group>"; };
 		34C6D37942B34574D4AE47BF /* GetStoriesResponseData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GetStoriesResponseData.swift; sourceTree = "<group>"; };
 		3574A0CCA4084CCA23784D25 /* APIStory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = APIStory.swift; sourceTree = "<group>"; };
 		3A003C7925DEF39B002F193B /* YouTubeVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeVideo.swift; sourceTree = "<group>"; };
@@ -1152,11 +1186,6 @@
 		3AFBA73726375B8600C7DEB6 /* BetterSnappingFlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetterSnappingFlowLayout.swift; sourceTree = "<group>"; };
 		3AFBA74726383B4200C7DEB6 /* APICamMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APICamMap.swift; sourceTree = "<group>"; };
 		3AFBA7B8263984E000C7DEB6 /* AVPlayer+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AVPlayer+Extensions.swift"; sourceTree = "<group>"; };
-		4098C33E5FB5F9952026293C /* Pods-SmartYardTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYardTests.release.xcconfig"; path = "Target Support Files/Pods-SmartYardTests/Pods-SmartYardTests.release.xcconfig"; sourceTree = "<group>"; };
-		484ED75460AB5A897D8A784D /* Pods-SmartYardIntents.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYardIntents.release.xcconfig"; path = "Target Support Files/Pods-SmartYardIntents/Pods-SmartYardIntents.release.xcconfig"; sourceTree = "<group>"; };
-		4F1570A8C1369881D07795C6 /* Pods-SmartYard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYard.debug.xcconfig"; path = "Target Support Files/Pods-SmartYard/Pods-SmartYard.debug.xcconfig"; sourceTree = "<group>"; };
-		552F284845C2D29AD41998A6 /* Pods-SmartYardTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYardTests.debug.xcconfig"; path = "Target Support Files/Pods-SmartYardTests/Pods-SmartYardTests.debug.xcconfig"; sourceTree = "<group>"; };
-		80B3D212974F574B9FEDA4E1 /* Pods-SmartYard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYard.release.xcconfig"; path = "Target Support Files/Pods-SmartYard/Pods-SmartYard.release.xcconfig"; sourceTree = "<group>"; };
 		842DBCFF243750ED00A1D346 /* SettingsServiceAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsServiceAction.swift; sourceTree = "<group>"; };
 		842FECB8242B8A04007CA0F3 /* APIOffice.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = APIOffice.swift; sourceTree = "<group>"; };
 		843A7A7E23F29A2900840E51 /* FakeNavBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeNavBar.swift; sourceTree = "<group>"; };
@@ -1698,8 +1727,6 @@
 		8C6A61032F8A100000A1B201 /* hy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hy; path = hy.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		8C6A61042F8A100000A1B201 /* hy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hy; path = hy.lproj/MainInterface.strings; sourceTree = "<group>"; };
 		8C6A61052F8A100000A1B201 /* hy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hy; path = hy.lproj/Intents.strings; sourceTree = "<group>"; };
-		8E65EC65DF6EAF2CB3A1B831 /* Pods_SmartYard.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SmartYard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		9632D77FAF39A6CB99673DCB /* Pods-SmartYardIntents.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYardIntents.debug.xcconfig"; path = "Target Support Files/Pods-SmartYardIntents/Pods-SmartYardIntents.debug.xcconfig"; sourceTree = "<group>"; };
 		9A0F5A0C2F751A5E00C0D001 /* AppTelemetryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTelemetryService.swift; sourceTree = "<group>"; };
 		9A0F5A1A2F75218900C0D001 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
 		9A0F5A2A2F75350000C0D001 /* PhoneDialing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDialing.swift; sourceTree = "<group>"; };
@@ -1721,7 +1748,6 @@
 		B0A1C2D3E4F50617283940A3 /* OnlineFullscreenCameraCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineFullscreenCameraCell.swift; sourceTree = "<group>"; };
 		B0A1C2D3E4F50617283941A6 /* EdgeHandoffZoomScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeHandoffZoomScrollView.swift; sourceTree = "<group>"; };
 		B0A1C2D3E4F50617283941A8 /* PlayerControlsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControlsOverlayView.swift; sourceTree = "<group>"; };
-		B63CC9F2893130F15129AA5B /* Pods_SmartYardTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SmartYardTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0D3A1000000000000000011 /* ParanoidPushPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParanoidPushPayload.swift; sourceTree = "<group>"; };
 		C0D3A1000000000000000012 /* AuthorizationErrorClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationErrorClassifier.swift; sourceTree = "<group>"; };
 		C0D3A1000000000000000013 /* ParanoidPushPayloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParanoidPushPayloadTests.swift; sourceTree = "<group>"; };
@@ -1755,8 +1781,6 @@
 		C0D3F3000000000000000018 /* FaceGroupsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FaceGroupsTests.swift"; sourceTree = "<group>"; };
 		C0D3F3000000000000000020 /* FaceRegistrationWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FaceRegistrationWorkflowTests.swift"; sourceTree = "<group>"; };
 		D6B9C3BE1BDB9EDBCEBCEFA5 /* GetStoriesRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GetStoriesRequest.swift; sourceTree = "<group>"; };
-		E2747C08EF399AF3014899F8 /* Pods_SmartYardWidget.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SmartYardWidget.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		E55C74937714AE9E4DD06B3B /* Pods-SmartYardWidget.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SmartYardWidget.release.xcconfig"; path = "Target Support Files/Pods-SmartYardWidget/Pods-SmartYardWidget.release.xcconfig"; sourceTree = "<group>"; };
 		E9004C5E23FABF2200B59976 /* IntercomTemporaryAccessView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IntercomTemporaryAccessView.swift; sourceTree = "<group>"; };
 		E917244A2410E2B300F2B810 /* SmartYardSearchTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartYardSearchTextField.swift; sourceTree = "<group>"; };
 		E917244C24125CAD00F2B810 /* AvailableServicesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AvailableServicesViewModel.swift; sourceTree = "<group>"; };
@@ -1883,7 +1907,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3A555B102700573400E70CB9 /* Intents.framework in Frameworks */,
-				4F26E99B55E4CB8B9B1D54D5 /* Pods_SmartYardIntents.framework in Frameworks */,
+				64B77EAA2A8A24D3C6DA2380 /* SwifterSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1892,7 +1916,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				849653082472C93B000E1375 /* NotificationCenter.framework in Frameworks */,
-				9770CD7E9D04A0BA9C6BDF88 /* Pods_SmartYardWidget.framework in Frameworks */,
+				87C4190E0ACA5019E1D79EBC /* RxCocoa in Frameworks */,
+				FDDDD2CAE7317AC99BE6B00E /* RxSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1909,7 +1934,42 @@
 			buildActionMask = 2147483647;
 			files = (
 				E97EAFE9243EFF3800D81243 /* SmartYardSharedDataFramework.framework in Frameworks */,
-				F05CF42A050E47DD1C09583F /* Pods_SmartYard.framework in Frameworks */,
+				4A8999076A5A5BC8E9E8C7C3 /* Alamofire in Frameworks */,
+				459A567B38B7ACD1FDE45DA2 /* Cartography in Frameworks */,
+				3DDD9EFD15ABC737D6EEBA05 /* FirebaseAnalytics in Frameworks */,
+				DF25814E2C8AB0C46EB8B9B6 /* FirebaseCrashlytics in Frameworks */,
+				0F609ED46B6530FF71DE9A4E /* FirebaseMessaging in Frameworks */,
+				AF062E14301368E593EAE022 /* JGProgressHUD in Frameworks */,
+				A20F896D79B75942A3B14FC4 /* JTAppleCalendar in Frameworks */,
+				780C84159F5CDD48FB6D20F4 /* Kingfisher in Frameworks */,
+				E7C0FAB479B4FF23409CDD50 /* Lottie in Frameworks */,
+				402F135363CEBAF0C20F9A53 /* MapboxMaps in Frameworks */,
+				E870F8C9CABDFD651DA8AC05 /* Moya in Frameworks */,
+				3C7985BED332ADA1C0B5DE9A /* NotificationBannerSwift in Frameworks */,
+				01665E02557095651A5F9212 /* OnlineChatSdk in Frameworks */,
+				92B7566C7993BD86D65E943E /* PMNibLinkableView in Frameworks */,
+				36270AB7DB67288BF87D2EFB /* Parchment in Frameworks */,
+				7C33E52A2E20517B01B77552 /* PopOverDatePicker in Frameworks */,
+				D460764A4106D326090EE902 /* RxCocoa in Frameworks */,
+				7AA87EE8742CE855DF68A3C6 /* RxDataSources in Frameworks */,
+				8B06AF018C2B8DCE91BD60C2 /* RxMoya in Frameworks */,
+				F9C2A6BA8FEDF2E349FD0FB2 /* RxRelay in Frameworks */,
+				8A15EEFA634A9B167E7500DB /* RxSwift in Frameworks */,
+				BD15126D29DE463769715A46 /* RxViewController in Frameworks */,
+				B85F8F9FC4EE626E991D7B59 /* SHSPhoneComponent in Frameworks */,
+				3B0CC949F2C6221DAEDF991B /* SSCustomTabbar in Frameworks */,
+				A87E7ABA963C9DE5D0A6A9D7 /* SearchTextField in Frameworks */,
+				4436ED5BE6EFD39EA0246127 /* SkeletonView in Frameworks */,
+				FB2F81B7AB19508F4EC2EE76 /* SmartYardVideoPlayer in Frameworks */,
+				1EFAFC611E990D244424A9EB /* SnapKit in Frameworks */,
+				387B3CD948437236BE5CB771 /* SwifterSwift in Frameworks */,
+				6048EFF18B6D1A144211A78D /* TPKeyboardAvoiding in Frameworks */,
+				FEFFCD8F59FD0E3E6BE1632B /* TouchAreaInsets in Frameworks */,
+				ECE681764F77D4D39D3ADA91 /* WKCookieWebView in Frameworks */,
+				A5FBA0C8CAC0616C0BD9DA53 /* WebRTC in Frameworks */,
+				D27C284FEAD3B2BCDF21F446 /* XCoordinator in Frameworks */,
+				28D40759CFDE37AD4E4E5C03 /* XCoordinatorRx in Frameworks */,
+				2BA68A79777C825C19733AC3 /* linphonesw in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1917,7 +1977,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				52F69782AAF3DCDBCFDDA523 /* Pods_SmartYardTests.framework in Frameworks */,
+				BA3E9F8C49DEFE9E2E2FF481 /* RxSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3520,7 +3580,6 @@
 				849653092472C93B000E1375 /* SmartYardWidget */,
 				3A555B112700573400E70CB9 /* SmartYardIntents */,
 				84F840D323E07DA5008DBE50 /* Products */,
-				B0B71A96C6C8995993C06C49 /* Pods */,
 				9597597AA6C1CAECCA7D92F7 /* Frameworks */,
 				8B71479B2EFAB1250099703B /* Recovered References */,
 				C0D3A1000000000000000021 /* SmartYardTests */,
@@ -5360,10 +5419,6 @@
 			children = (
 				849652D82472C538000E1375 /* NotificationCenter.framework */,
 				3A555B0F2700573400E70CB9 /* Intents.framework */,
-				8E65EC65DF6EAF2CB3A1B831 /* Pods_SmartYard.framework */,
-				297C4C1274F6636BA2F4B75B /* Pods_SmartYardIntents.framework */,
-				E2747C08EF399AF3014899F8 /* Pods_SmartYardWidget.framework */,
-				B63CC9F2893130F15129AA5B /* Pods_SmartYardTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -5389,21 +5444,6 @@
 				B0A1C2D3E4F50617283941A8 /* PlayerControlsOverlayView.swift */,
 			);
 			path = Fullscreen;
-			sourceTree = "<group>";
-		};
-		B0B71A96C6C8995993C06C49 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				4F1570A8C1369881D07795C6 /* Pods-SmartYard.debug.xcconfig */,
-				80B3D212974F574B9FEDA4E1 /* Pods-SmartYard.release.xcconfig */,
-				9632D77FAF39A6CB99673DCB /* Pods-SmartYardIntents.debug.xcconfig */,
-				484ED75460AB5A897D8A784D /* Pods-SmartYardIntents.release.xcconfig */,
-				2A7BA6D3CA5EBA045CB5F988 /* Pods-SmartYardWidget.debug.xcconfig */,
-				E55C74937714AE9E4DD06B3B /* Pods-SmartYardWidget.release.xcconfig */,
-				552F284845C2D29AD41998A6 /* Pods-SmartYardTests.debug.xcconfig */,
-				4098C33E5FB5F9952026293C /* Pods-SmartYardTests.release.xcconfig */,
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		C0D3A1000000000000000021 /* SmartYardTests */ = {
@@ -6071,7 +6111,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3A555B182700573400E70CB9 /* Build configuration list for PBXNativeTarget "SmartYardIntents" */;
 			buildPhases = (
-				0CC0C812EA7F1B2D6A4667BA /* [CP] Check Pods Manifest.lock */,
 				3A555B0A2700573400E70CB9 /* Sources */,
 				3A555B0B2700573400E70CB9 /* Frameworks */,
 				3A555B0C2700573400E70CB9 /* Resources */,
@@ -6080,8 +6119,12 @@
 			);
 			dependencies = (
 				3AAF7B63283E3B1900087620 /* PBXTargetDependency */,
+				7AEF020F2ADAF168226FC49D /* PBXTargetDependency */,
 			);
 			name = SmartYardIntents;
+			packageProductDependencies = (
+				5A1E04CC23666BA40BAA2BB9 /* SwifterSwift */,
+			);
 			productName = testintent;
 			productReference = 3A555B0E2700573400E70CB9 /* SmartYardIntents.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -6090,7 +6133,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 849653132472C93B000E1375 /* Build configuration list for PBXNativeTarget "SmartYardWidget" */;
 			buildPhases = (
-				A8BF552C030198DD36F37CB4 /* [CP] Check Pods Manifest.lock */,
 				849653032472C93A000E1375 /* Sources */,
 				849653042472C93A000E1375 /* Frameworks */,
 				849653052472C93A000E1375 /* Resources */,
@@ -6099,8 +6141,13 @@
 			);
 			dependencies = (
 				3AAF7B61283E3B1300087620 /* PBXTargetDependency */,
+				50EB2F977C091ADC79593BE9 /* PBXTargetDependency */,
 			);
 			name = SmartYardWidget;
+			packageProductDependencies = (
+				A05F76E3A1FB5F3D924105AA /* RxCocoa */,
+				FBA59C820A0DB44991EDA1B6 /* RxSwift */,
+			);
 			productName = SmartYardWidget;
 			productReference = 849653072472C93A000E1375 /* SmartYardWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -6117,6 +6164,7 @@
 			);
 			dependencies = (
 				3ABA4B3E2954BE4C001D5BBF /* PBXTargetDependency */,
+				A975116EFAAE8058101DF1BE /* PBXTargetDependency */,
 			);
 			name = NotificationServiceExtension;
 			productName = NotificationServiceExtension;
@@ -6127,19 +6175,16 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 84F840E423E07DA5008DBE50 /* Build configuration list for PBXNativeTarget "SmartYard" */;
 			buildPhases = (
-				DA437857D8C0BC0FC3F6890D /* [CP] Check Pods Manifest.lock */,
 				8BA005512E6AFC39002195AB /* Update Project Version */,
 				3AC0546F2BAD95B400781C82 /* Update banks list for SBP into LSApplicationQueriesSchemes */,
 				84F840CE23E07DA5008DBE50 /* Sources */,
 				84F840CF23E07DA5008DBE50 /* Frameworks */,
 				E988DABC2444AB1D00C66371 /* Setup GoogleService-Info.plist */,
 				84F840D023E07DA5008DBE50 /* Resources */,
-				84B9EC9F23E08D7500979C39 /* SwiftLint */,
 				84EEBCA823F55A9B00C9557F /* Embed App Extensions */,
 				E97EAFD9243E048900D81243 /* Embed Frameworks */,
 				3AF20E9F27102745000AA0E4 /* MapBox Access Token Injection Run Script */,
 				84B9ECA023E08DAD00979C39 /* Crashlytics */,
-				A20E583BB4A9FAF9C6B5E51A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -6148,8 +6193,47 @@
 				E97EAFE8243EFF3800D81243 /* PBXTargetDependency */,
 				849653112472C93B000E1375 /* PBXTargetDependency */,
 				3A555B162700573400E70CB9 /* PBXTargetDependency */,
+				42FE4C1B601540333F628F31 /* PBXTargetDependency */,
 			);
 			name = SmartYard;
+			packageProductDependencies = (
+				12AAA92C7639E4A05A4535DD /* Alamofire */,
+				42F23684DDC8ED613E29E892 /* Cartography */,
+				B6AFE0EE32B0684BF04CAFE0 /* FirebaseAnalytics */,
+				BB4D239609CCD2F7A7F86D77 /* FirebaseCrashlytics */,
+				039C1B34183ECC1BDAC3AB18 /* FirebaseMessaging */,
+				E950D7E4767AEDD9F21DAAC7 /* JGProgressHUD */,
+				6C18547A27B4ABEC5BC3F3C2 /* JTAppleCalendar */,
+				D7AC7185E4E3A9FA828F0064 /* Kingfisher */,
+				1BA905FC2FE8E537441FDA6E /* Lottie */,
+				94C42B033433AD0EDA6EA3CE /* MapboxMaps */,
+				73CD161D616DC10D018E5CBB /* Moya */,
+				909C0805CD2CB3032B5C8020 /* NotificationBannerSwift */,
+				FA8959CD972A8661D0DED5A1 /* OnlineChatSdk */,
+				141CBE686CDA18017CB2900D /* PMNibLinkableView */,
+				5ADA49DF5B4F3D129937931E /* Parchment */,
+				8DC63327516D91DF4FB1D727 /* PopOverDatePicker */,
+				A7E412CCE934DFF74313A9D0 /* RxCocoa */,
+				CAAFE17DDA62D06BFF0CCB4E /* RxDataSources */,
+				5C1A6BA1B5AF1D90117CF521 /* RxMoya */,
+				5C48CBAB667EEFE5AD609557 /* RxRelay */,
+				CCC2B9C88E744DB7222EC492 /* RxSwift */,
+				F26B3FCE678B5836DA2B2E6E /* RxViewController */,
+				0C64EB104AAD5C4C243AE5B0 /* SHSPhoneComponent */,
+				B41297D12F27DF31AEEED1BD /* SSCustomTabbar */,
+				99A128FFD159DA1D6362FBBB /* SearchTextField */,
+				70A65F06D076D1E9B1C72287 /* SkeletonView */,
+				29C9C85592C6E0DBB2E56054 /* SmartYardVideoPlayer */,
+				F2CB4F07E505F83967CF1AD7 /* SnapKit */,
+				DF525173DC5E5F13DAAB0C99 /* SwifterSwift */,
+				E4CD0FFB14646E74ACD5A1B9 /* TPKeyboardAvoiding */,
+				CEB4E19FB93D37608C83CCA3 /* TouchAreaInsets */,
+				75786456C333B6D31C8A9675 /* WKCookieWebView */,
+				F26761D01A466A208CACBCCA /* WebRTC */,
+				E5E5650202D9AF5319D062B6 /* XCoordinator */,
+				00BCD2FB1331BBDEB04F08D9 /* XCoordinatorRx */,
+				1A69E754C3CF4485B03499A4 /* linphonesw */,
+			);
 			productName = SmartYard;
 			productReference = 84F840D223E07DA5008DBE50 /* SmartYard.app */;
 			productType = "com.apple.product-type.application";
@@ -6158,17 +6242,19 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0D3A1000000000000000053 /* Build configuration list for PBXNativeTarget "SmartYardTests" */;
 			buildPhases = (
-				6C24D12A8693230C110BF5A2 /* [CP] Check Pods Manifest.lock */,
 				C0D3A1000000000000000031 /* Sources */,
 				C0D3A1000000000000000032 /* Frameworks */,
 				C0D3A1000000000000000033 /* Resources */,
-				E949CFEF0CF6886CB4CA4393 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7B53E1153876F6BAAA184B93 /* PBXTargetDependency */,
 			);
 			name = SmartYardTests;
+			packageProductDependencies = (
+				EB50E3FDE07A65C558CE534E /* RxSwift */,
+			);
 			productName = SmartYardTests;
 			productReference = C0D3A1000000000000000015 /* SmartYardTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -6185,6 +6271,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				57D75420B475DB0D560A788F /* PBXTargetDependency */,
 			);
 			name = SmartYardSharedDataFramework;
 			productName = SmartYardSharedDataFramework;
@@ -6244,6 +6331,32 @@
 				ar,
 			);
 			mainGroup = 84F840C923E07DA5008DBE50;
+			packageReferences = (
+				4D809079B8554263BDF3B895 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				2DA23C7AE5A9D0C623F86C6E /* XCRemoteSwiftPackageReference "Cartography" */,
+				CB2C0D860DC9267F7FC80AAF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				E7EDC807D24C6956B5C269E3 /* XCRemoteSwiftPackageReference "JGProgressHUD" */,
+				709547BAF0341B598E01752C /* XCRemoteSwiftPackageReference "JTAppleCalendar" */,
+				9B82B4BCA4F537D31494049E /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				4965BC5E8D0A788D9CACE66C /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				F17B6C438CF15C4BE70E700B /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */,
+				C9388E40367C01F3135795A8 /* XCRemoteSwiftPackageReference "Moya" */,
+				929AEB55390AE19E9CC1F3BD /* XCRemoteSwiftPackageReference "NotificationBanner" */,
+				F4B81049DB7F977EAE49DC00 /* XCRemoteSwiftPackageReference "Parchment" */,
+				8BBBA9365DEB5C6E5C2F1875 /* XCRemoteSwiftPackageReference "RxDataSources" */,
+				FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */,
+				FD5487F8144D2170E9DF0EA5 /* XCRemoteSwiftPackageReference "SkeletonView" */,
+				CCD25DFD60FC514001FDD177 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				F8740D572ED25CEC16C3B3D3 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */,
+				6CAE390B4B5A55ADC27A4434 /* XCRemoteSwiftPackageReference "SwifterSwift" */,
+				B806535E1F058FD666103A94 /* XCRemoteSwiftPackageReference "TPKeyboardAvoiding" */,
+				58C16398B65AFD22D50FECB3 /* XCRemoteSwiftPackageReference "WebRTC" */,
+				467BD6ED9F31E988AACBF21F /* XCRemoteSwiftPackageReference "WKCookieWebView" */,
+				BF35E350158072B4AE59193F /* XCRemoteSwiftPackageReference "XCoordinator" */,
+				38CD7CB5E37835E2D4CFF59B /* XCLocalSwiftPackageReference "Packages/LinphoneSDK" */,
+				E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */,
+				129171288DD7F78FE1579BCD /* XCRemoteSwiftPackageReference "SmartYard-VideoPlayer-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 84F840D323E07DA5008DBE50 /* Products */;
 			projectDirPath = "";
@@ -6418,28 +6531,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		0CC0C812EA7F1B2D6A4667BA /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SmartYardIntents-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 		3AC0546F2BAD95B400781C82 /* Update banks list for SBP into LSApplicationQueriesSchemes */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -6480,47 +6571,6 @@
 			shellPath = /bin/sh;
 			shellScript = "# Look for a global file named 'mapbox' or '.mapbox' within the home directory\ntoken_file=~/.mapbox\ntoken_file2=~/mapbox\ntoken=\"$(cat $token_file 2>/dev/null || cat $token_file2 2>/dev/null)\"\nif [ \"$token\" ]; then\n  plutil -replace MGLMapboxAccessToken -string $token \"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nelse\n  echo 'warning: Missing Mapbox access token'\n  echo \"warning: Get an access token from <https://account.mapbox.com/access-tokens/>, then create a new file at $token_file or $token_file2 that contains the access token.\"\nfi\n";
 		};
-		6C24D12A8693230C110BF5A2 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SmartYardTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		84B9EC9F23E08D7500979C39 /* SwiftLint */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = SwiftLint;
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/SwiftLint/swiftlint\"\n";
-		};
 		84B9ECA023E08DAD00979C39 /* Crashlytics */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -6530,8 +6580,11 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}\n",
-				"$(SRCROOT)/SmartYard/Resources/GoogleService-Info.plist",
+				"$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)",
+				"$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(PRODUCT_NAME)",
+				"$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
 			);
 			name = Crashlytics;
 			outputFileListPaths = (
@@ -6540,7 +6593,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/FirebaseCrashlytics/run\"\n\nif [[ \"${CONFIGURATION}\" = \"Release\" ]] || [[ \"${CONFIGURATION}\" = \"Adhoc\" ]]; then\n  echo \"Uploading dSYMs..\"\n  find \"${DWARF_DSYM_FOLDER_PATH}\" -name \"*.dSYM\" | xargs -S 1024 -I \\{\\} \"${PODS_ROOT}/FirebaseCrashlytics/upload-symbols\" -gsp \"${SRCROOT}/SmartYard/Resources/GoogleService-Info.plist\" -p ios \\{\\}\nelse\n  echo \"Skip dSYMs upload\"\nfi\n";
+			shellScript = "set -e\nfirebase=\"${SMARTYARD_SOURCE_PACKAGES_DIR:-${BUILD_DIR%/Build/*}/SourcePackages}/checkouts/firebase-ios-sdk/Crashlytics\"\n\"$firebase/run\"\n\ncase \"$CONFIGURATION\" in\n  Release|Adhoc)\n    echo \"Uploading dSYMs...\"\n    google_plist=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist\"\n    find \"$DWARF_DSYM_FOLDER_PATH\" -name '*.dSYM' -exec \"$firebase/upload-symbols\" -gsp \"$google_plist\" -p ios {} +\n    ;;\nesac\n";
 		};
 		8BA005512E6AFC39002195AB /* Update Project Version */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -6559,84 +6612,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "VERSION_FILE=\"${SRCROOT}/version\"\n\necho \"${MARKETING_VERSION}\" > \"$VERSION_FILE\"\necho \"Updated version file: ${MARKETING_VERSION}\"\n";
-		};
-		A20E583BB4A9FAF9C6B5E51A /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SmartYard/Pods-SmartYard-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SmartYard/Pods-SmartYard-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SmartYard/Pods-SmartYard-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		A8BF552C030198DD36F37CB4 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SmartYardWidget-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		DA437857D8C0BC0FC3F6890D /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SmartYard-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		E949CFEF0CF6886CB4CA4393 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SmartYardTests/Pods-SmartYardTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SmartYardTests/Pods-SmartYardTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SmartYardTests/Pods-SmartYardTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 		E988DABC2444AB1D00C66371 /* Setup GoogleService-Info.plist */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -7489,6 +7464,30 @@
 			target = E97EAFE1243EFF3800D81243 /* SmartYardSharedDataFramework */;
 			targetProxy = E97EAFE7243EFF3800D81243 /* PBXContainerItemProxy */;
 		};
+		7AEF020F2ADAF168226FC49D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */;
+		};
+		50EB2F977C091ADC79593BE9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */;
+		};
+		A975116EFAAE8058101DF1BE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */;
+		};
+		42FE4C1B601540333F628F31 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */;
+		};
+		7B53E1153876F6BAAA184B93 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */;
+		};
+		57D75420B475DB0D560A788F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
@@ -8032,7 +8031,6 @@
 /* Begin XCBuildConfiguration section */
 		3A555B192700573400E70CB9 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9632D77FAF39A6CB99673DCB /* Pods-SmartYardIntents.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SmartYardIntents/SmartYardIntents.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -8058,7 +8056,6 @@
 		};
 		3A555B1A2700573400E70CB9 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 484ED75460AB5A897D8A784D /* Pods-SmartYardIntents.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SmartYardIntents/SmartYardIntents.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -8084,7 +8081,6 @@
 		};
 		849653142472C93B000E1375 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2A7BA6D3CA5EBA045CB5F988 /* Pods-SmartYardWidget.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SmartYardWidget/SmartYardWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -8108,7 +8104,6 @@
 		};
 		849653152472C93B000E1375 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E55C74937714AE9E4DD06B3B /* Pods-SmartYardWidget.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SmartYardWidget/SmartYardWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -8303,7 +8298,6 @@
 		};
 		84F840E523E07DA5008DBE50 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4F1570A8C1369881D07795C6 /* Pods-SmartYard.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = "$(inherited)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-SmartYard";
@@ -8345,7 +8339,6 @@
 		};
 		84F840E623E07DA5008DBE50 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 80B3D212974F574B9FEDA4E1 /* Pods-SmartYard.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = "$(inherited)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-SmartYard";
@@ -8388,8 +8381,8 @@
 		};
 		C0D3A1000000000000000051 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 552F284845C2D29AD41998A6 /* Pods-SmartYardTests.debug.xcconfig */;
 			buildSettings = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SMARTYARD_HOSTLESS_TESTS";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = MJS3C63KA9;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -8404,8 +8397,8 @@
 		};
 		C0D3A1000000000000000052 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4098C33E5FB5F9952026293C /* Pods-SmartYardTests.release.xcconfig */;
 			buildSettings = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SMARTYARD_HOSTLESS_TESTS";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = MJS3C63KA9;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -8568,6 +8561,408 @@
 			versionGroupType = wrapper.xcdatamodel;
 		};
 /* End XCVersionGroup section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		38CD7CB5E37835E2D4CFF59B /* XCLocalSwiftPackageReference "Packages/LinphoneSDK" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LinphoneSDK;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4D809079B8554263BDF3B895 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = exactVersion;
+				version = 5.10.2;
+			};
+		};
+		2DA23C7AE5A9D0C623F86C6E /* XCRemoteSwiftPackageReference "Cartography" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/robb/Cartography.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.0.0;
+			};
+		};
+		CB2C0D860DC9267F7FC80AAF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 10.29.0;
+			};
+		};
+		E7EDC807D24C6956B5C269E3 /* XCRemoteSwiftPackageReference "JGProgressHUD" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/JonasGessner/JGProgressHUD.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.2.0;
+			};
+		};
+		709547BAF0341B598E01752C /* XCRemoteSwiftPackageReference "JTAppleCalendar" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/patchthecode/JTAppleCalendar.git";
+			requirement = {
+				kind = exactVersion;
+				version = 8.0.5;
+			};
+		};
+		9B82B4BCA4F537D31494049E /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = exactVersion;
+				version = 7.12.0;
+			};
+		};
+		4965BC5E8D0A788D9CACE66C /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.4.1;
+			};
+		};
+		F17B6C438CF15C4BE70E700B /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mapbox/mapbox-maps-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 11.9.3;
+			};
+		};
+		C9388E40367C01F3135795A8 /* XCRemoteSwiftPackageReference "Moya" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Moya/Moya.git";
+			requirement = {
+				kind = exactVersion;
+				version = 15.0.0;
+			};
+		};
+		929AEB55390AE19E9CC1F3BD /* XCRemoteSwiftPackageReference "NotificationBanner" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/chekmari/NotificationBanner.git";
+			requirement = {
+				kind = revision;
+				revision = "4735fbf80a38aae3214f6087b5808e4b1a283cd8";
+			};
+		};
+		F4B81049DB7F977EAE49DC00 /* XCRemoteSwiftPackageReference "Parchment" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rechsteiner/Parchment.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.1.0;
+			};
+		};
+		8BBBA9365DEB5C6E5C2F1875 /* XCRemoteSwiftPackageReference "RxDataSources" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RxSwiftCommunity/RxDataSources.git";
+			requirement = {
+				kind = exactVersion;
+				version = 5.0.0;
+			};
+		};
+		FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.9.0;
+			};
+		};
+		FD5487F8144D2170E9DF0EA5 /* XCRemoteSwiftPackageReference "SkeletonView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Juanpe/SkeletonView.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.30.4;
+			};
+		};
+		CCD25DFD60FC514001FDD177 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = exactVersion;
+				version = 5.7.1;
+			};
+		};
+		F8740D572ED25CEC16C3B3D3 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.60.0;
+			};
+		};
+		6CAE390B4B5A55ADC27A4434 /* XCRemoteSwiftPackageReference "SwifterSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SwifterSwift/SwifterSwift.git";
+			requirement = {
+				kind = revision;
+				revision = "6fa4d297fe5f5edac996ef73a9f2033d704e3ac9";
+			};
+		};
+		B806535E1F058FD666103A94 /* XCRemoteSwiftPackageReference "TPKeyboardAvoiding" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/michaeltyson/TPKeyboardAvoiding.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.3.5;
+			};
+		};
+		58C16398B65AFD22D50FECB3 /* XCRemoteSwiftPackageReference "WebRTC" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stasel/WebRTC.git";
+			requirement = {
+				kind = exactVersion;
+				version = 139.0.0;
+			};
+		};
+		467BD6ED9F31E988AACBF21F /* XCRemoteSwiftPackageReference "WKCookieWebView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Kofktu/WKCookieWebView.git";
+			requirement = {
+				kind = revision;
+				revision = "33cf12f3778a48cad50efda6d88dab98050fa733";
+			};
+		};
+		BF35E350158072B4AE59193F /* XCRemoteSwiftPackageReference "XCoordinator" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/QuickBirdEng/XCoordinator.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.2.1;
+			};
+		};
+		E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rosteleset/SYiOSLegacyDependencies.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.0;
+			};
+		};
+		129171288DD7F78FE1579BCD /* XCRemoteSwiftPackageReference "SmartYard-VideoPlayer-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rosteleset/SmartYard-VideoPlayer-iOS.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9360D5B89F25B19EB95D343B /* SwiftLintBuildToolPlugin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F8740D572ED25CEC16C3B3D3 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */;
+			productName = "plugin:SwiftLintBuildToolPlugin";
+		};
+		5A1E04CC23666BA40BAA2BB9 /* SwifterSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6CAE390B4B5A55ADC27A4434 /* XCRemoteSwiftPackageReference "SwifterSwift" */;
+			productName = SwifterSwift;
+		};
+		A05F76E3A1FB5F3D924105AA /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
+		FBA59C820A0DB44991EDA1B6 /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+		12AAA92C7639E4A05A4535DD /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D809079B8554263BDF3B895 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		42F23684DDC8ED613E29E892 /* Cartography */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2DA23C7AE5A9D0C623F86C6E /* XCRemoteSwiftPackageReference "Cartography" */;
+			productName = Cartography;
+		};
+		B6AFE0EE32B0684BF04CAFE0 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB2C0D860DC9267F7FC80AAF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		BB4D239609CCD2F7A7F86D77 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB2C0D860DC9267F7FC80AAF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		039C1B34183ECC1BDAC3AB18 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB2C0D860DC9267F7FC80AAF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		E950D7E4767AEDD9F21DAAC7 /* JGProgressHUD */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E7EDC807D24C6956B5C269E3 /* XCRemoteSwiftPackageReference "JGProgressHUD" */;
+			productName = JGProgressHUD;
+		};
+		6C18547A27B4ABEC5BC3F3C2 /* JTAppleCalendar */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 709547BAF0341B598E01752C /* XCRemoteSwiftPackageReference "JTAppleCalendar" */;
+			productName = JTAppleCalendar;
+		};
+		D7AC7185E4E3A9FA828F0064 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9B82B4BCA4F537D31494049E /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		1BA905FC2FE8E537441FDA6E /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4965BC5E8D0A788D9CACE66C /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+		94C42B033433AD0EDA6EA3CE /* MapboxMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F17B6C438CF15C4BE70E700B /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */;
+			productName = MapboxMaps;
+		};
+		73CD161D616DC10D018E5CBB /* Moya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9388E40367C01F3135795A8 /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = Moya;
+		};
+		909C0805CD2CB3032B5C8020 /* NotificationBannerSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 929AEB55390AE19E9CC1F3BD /* XCRemoteSwiftPackageReference "NotificationBanner" */;
+			productName = NotificationBannerSwift;
+		};
+		FA8959CD972A8661D0DED5A1 /* OnlineChatSdk */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = OnlineChatSdk;
+		};
+		141CBE686CDA18017CB2900D /* PMNibLinkableView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = PMNibLinkableView;
+		};
+		5ADA49DF5B4F3D129937931E /* Parchment */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F4B81049DB7F977EAE49DC00 /* XCRemoteSwiftPackageReference "Parchment" */;
+			productName = Parchment;
+		};
+		8DC63327516D91DF4FB1D727 /* PopOverDatePicker */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = PopOverDatePicker;
+		};
+		A7E412CCE934DFF74313A9D0 /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
+		CAAFE17DDA62D06BFF0CCB4E /* RxDataSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8BBBA9365DEB5C6E5C2F1875 /* XCRemoteSwiftPackageReference "RxDataSources" */;
+			productName = RxDataSources;
+		};
+		5C1A6BA1B5AF1D90117CF521 /* RxMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9388E40367C01F3135795A8 /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = RxMoya;
+		};
+		5C48CBAB667EEFE5AD609557 /* RxRelay */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxRelay;
+		};
+		CCC2B9C88E744DB7222EC492 /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+		F26B3FCE678B5836DA2B2E6E /* RxViewController */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = RxViewController;
+		};
+		0C64EB104AAD5C4C243AE5B0 /* SHSPhoneComponent */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = SHSPhoneComponent;
+		};
+		B41297D12F27DF31AEEED1BD /* SSCustomTabbar */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = SSCustomTabbar;
+		};
+		99A128FFD159DA1D6362FBBB /* SearchTextField */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = SearchTextField;
+		};
+		70A65F06D076D1E9B1C72287 /* SkeletonView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FD5487F8144D2170E9DF0EA5 /* XCRemoteSwiftPackageReference "SkeletonView" */;
+			productName = SkeletonView;
+		};
+		29C9C85592C6E0DBB2E56054 /* SmartYardVideoPlayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 129171288DD7F78FE1579BCD /* XCRemoteSwiftPackageReference "SmartYard-VideoPlayer-iOS" */;
+			productName = SmartYardVideoPlayer;
+		};
+		F2CB4F07E505F83967CF1AD7 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CCD25DFD60FC514001FDD177 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		DF525173DC5E5F13DAAB0C99 /* SwifterSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6CAE390B4B5A55ADC27A4434 /* XCRemoteSwiftPackageReference "SwifterSwift" */;
+			productName = SwifterSwift;
+		};
+		E4CD0FFB14646E74ACD5A1B9 /* TPKeyboardAvoiding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B806535E1F058FD666103A94 /* XCRemoteSwiftPackageReference "TPKeyboardAvoiding" */;
+			productName = TPKeyboardAvoiding;
+		};
+		CEB4E19FB93D37608C83CCA3 /* TouchAreaInsets */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E924013F749E5EDCA6FB09F2 /* XCRemoteSwiftPackageReference "SYiOSLegacyDependencies" */;
+			productName = TouchAreaInsets;
+		};
+		75786456C333B6D31C8A9675 /* WKCookieWebView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 467BD6ED9F31E988AACBF21F /* XCRemoteSwiftPackageReference "WKCookieWebView" */;
+			productName = WKCookieWebView;
+		};
+		F26761D01A466A208CACBCCA /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 58C16398B65AFD22D50FECB3 /* XCRemoteSwiftPackageReference "WebRTC" */;
+			productName = WebRTC;
+		};
+		E5E5650202D9AF5319D062B6 /* XCoordinator */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BF35E350158072B4AE59193F /* XCRemoteSwiftPackageReference "XCoordinator" */;
+			productName = XCoordinator;
+		};
+		00BCD2FB1331BBDEB04F08D9 /* XCoordinatorRx */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BF35E350158072B4AE59193F /* XCRemoteSwiftPackageReference "XCoordinator" */;
+			productName = XCoordinatorRx;
+		};
+		1A69E754C3CF4485B03499A4 /* linphonesw */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 38CD7CB5E37835E2D4CFF59B /* XCLocalSwiftPackageReference "Packages/LinphoneSDK" */;
+			productName = linphonesw;
+		};
+		EB50E3FDE07A65C558CE534E /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE8C6D6CB1A502AC30F747A2 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 84F840CA23E07DA5008DBE50 /* Project object */;
 }

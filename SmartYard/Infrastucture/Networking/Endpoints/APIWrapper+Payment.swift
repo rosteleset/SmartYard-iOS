@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import RxMoya
 import RxSwift
 import RxCocoa
 

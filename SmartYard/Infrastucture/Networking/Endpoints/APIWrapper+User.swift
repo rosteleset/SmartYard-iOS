@@ -8,6 +8,7 @@
 
 import Foundation
 import RxCocoa
+import RxMoya
 import RxSwift
 
 extension APIWrapper {

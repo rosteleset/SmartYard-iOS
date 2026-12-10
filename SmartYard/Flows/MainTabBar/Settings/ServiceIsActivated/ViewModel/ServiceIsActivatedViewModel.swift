@@ -6,6 +6,7 @@
 //  Copyright © 2021 Sesameware. All rights reserved.
 //
 
+import Foundation
 import RxSwift
 import RxCocoa
 import XCoordinator

@@ -1,5 +1,6 @@
 // Created by Александр Попов. Copyright © 2026 Sesameware.
 
+import UIKit
 import Foundation
 import XCoordinator
 import RxSwift

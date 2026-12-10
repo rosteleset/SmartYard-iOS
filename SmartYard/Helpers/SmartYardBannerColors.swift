@@ -6,6 +6,7 @@
 //  Copyright © 2025 Sesameware. All rights reserved.
 //
 
+import UIKit
 import NotificationBannerSwift
 
 final class SmartYardBannerColors: BannerColorsProtocol {

@@ -6,6 +6,7 @@
 //  Copyright © 2021 Sesameware. All rights reserved.
 //
 
+import Foundation
 import Alamofire
 
 final class BaseRequestRetrier: RequestInterceptor, @unchecked Sendable {

@@ -56,8 +56,13 @@ The app uses our own API. [(API documentation link)](https://rosteleset.github.i
 Currently, the backend source code implementing the API is deeply integrated with our internal systems and cannot be separated. Therefore, you will need to implement the described API independently.  
 The API documentation includes an example integration between Asterisk and a mobile app using Linphone, which may help you understand the system’s structure.
 
-## Core Frameworks and Components  
-* [CocoaPods](https://cocoapods.org/) — dependency management.  
+## Build setup
+
+Run `./Packages/LinphoneSDK/install.sh` from the repository root. The script downloads Linphone 5.3.110 and verifies the archive checksum. Open `SmartYard.xcworkspace` in Xcode and build the `SmartYard` scheme. Xcode resolves the remaining dependencies through Swift Package Manager.
+
+## Core Frameworks and Components
+
+* Swift Package Manager for dependency management.
 * [linphone-sdk](https://github.com/BelledonneCommunications/linphone-iphone) — SIP functionality.  
 * [Flussonic](https://flussonic.ru/) — video archive handling.  
 * [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging) — push notifications.  

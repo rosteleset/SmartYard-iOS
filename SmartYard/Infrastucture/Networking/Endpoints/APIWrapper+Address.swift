@@ -10,6 +10,7 @@ import Foundation
 import RxSwift
 import RxCocoa
 import Moya
+import RxMoya
 
 extension APIWrapper {
     

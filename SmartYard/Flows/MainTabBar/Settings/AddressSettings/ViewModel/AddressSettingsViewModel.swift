@@ -6,9 +6,11 @@
 //  Copyright © 2021 Sesameware. All rights reserved.
 //
 
+import UIKit
 import RxCocoa
 import RxSwift
 import XCoordinator
+import XCoordinatorRx
 
 // swiftlint:disable:next type_body_length
 final class AddressSettingsViewModel: BaseViewModel {

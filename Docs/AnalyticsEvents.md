@@ -1,6 +1,6 @@
 # Analytics Events
 
-Firebase Analytics уже подключен в приложении через CocoaPods (`FirebaseAnalytics 10.29.0`) и инициализируется в `AppDelegate` через `FirebaseApp.configure()`. Все события должны отправляться через `AnalyticsTracking` / `AppAnalytics`, прямой `Analytics.logEvent(...)` разрешен только внутри `FirebaseAnalyticsTracker`.
+Firebase Analytics уже подключен в приложении через Swift Package Manager (`FirebaseAnalytics 10.29.0`) и инициализируется в `AppDelegate` через `FirebaseApp.configure()`. Все события должны отправляться через `AnalyticsTracking` / `AppAnalytics`, прямой `Analytics.logEvent(...)` разрешен только внутри `FirebaseAnalyticsTracker`.
 
 Для проверки DebugView запустите debug-сборку с аргументом `-FIRDebugEnabled` и проверьте события в Firebase Console.
 
