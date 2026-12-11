@@ -1,5 +1,5 @@
 {
-  "originHash" : "cadebb3bed6c901a407ce9bfa590535534fef6952286f463fd72023b8f51b3ed",
+  "originHash" : "f96f393dc2d0d4e0e27fb642f34156ab1185da4fcd23dd96b9ababfe4ddc0298",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -266,8 +266,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rosteleset/SmartYard-VideoPlayer-iOS.git",
       "state" : {
-        "revision" : "a95f36f950ef09e3cdd1e5c37c266372ed873b2f",
-        "version" : "0.3.0"
+        "revision" : "9e5bfd53ce6f71f55d19411606d4870d3cdbacf1",
+        "version" : "0.3.1"
       }
     },
     {
