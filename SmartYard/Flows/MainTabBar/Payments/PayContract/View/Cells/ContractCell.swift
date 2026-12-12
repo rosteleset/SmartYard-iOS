@@ -9,6 +9,7 @@
 import UIKit
 import RxSwift
 import RxCocoa
+import SnapKit
 
 final class ContractCell: UICollectionViewCell, HasDisposeBag {
 
@@ -19,18 +20,30 @@ final class ContractCell: UICollectionViewCell, HasDisposeBag {
     @IBOutlet private weak var payButton: BlueButton!
     @IBOutlet private weak var openFullPersonalAccountButton: UIButton!
     
-    @IBOutlet private weak var eyeButton: UIButton!
-    @IBOutlet private weak var wifiButton: UIButton!
-    @IBOutlet private weak var monitorButton: UIButton!
-    @IBOutlet private weak var callButton: UIButton!
-    @IBOutlet private weak var keyButton: UIButton!
-    
+    @IBOutlet private weak var serviceStack: UIStackView!
+
+    private let serviceIndicators = SettingsServiceType.panelOrder.map { service in
+        let indicator = UIImageView(image: service.paymentIcon)
+        indicator.contentMode = .scaleAspectFit
+        indicator.isAccessibilityElement = true
+        indicator.accessibilityLabel = service.localizedTitle
+        return (service: service, indicator: indicator)
+    }
+
     override func awakeFromNib() {
         super.awakeFromNib()
         
         contractNumLabel.text = nil
         balanceLabel.text = nil
         recommendedSumLabel.text = nil
+
+        serviceStack.add(serviceIndicators.map { $0.indicator })
+        serviceIndicators.forEach { entry in
+            entry.indicator.snp.makeConstraints { make in
+                make.width.equalTo(32).priority(999)
+                make.height.equalTo(32)
+            }
+        }
     }
 
     override func prepareForReuse() {
@@ -48,15 +61,13 @@ final class ContractCell: UICollectionViewCell, HasDisposeBag {
         recommendedSumLabel.isHidden = item.payAdvice == nil
         recommendedSumHintLabel.isHidden = item.payAdvice == nil
         
-        let enableColor = UIColor.SmartYard.blue
-        let disableColor = UIColor.SmartYard.gray
+        let serviceStates = item.servicesAvailability
+        serviceIndicators.forEach { service, indicator in
+            let isConnected = serviceStates[service] == true
+            indicator.tintColor = isConnected ? .SmartYard.blue : .SmartYard.gray
+            indicator.accessibilityTraits = isConnected ? [.image, .selected] : .image
+        }
 
-        wifiButton.tintColor = (item.servicesAvailability[.internet] ?? false) ? enableColor : disableColor
-        eyeButton.tintColor = (item.servicesAvailability[.cctv] ?? false) ? enableColor : disableColor
-        monitorButton.tintColor = (item.servicesAvailability[.iptv] ?? false) ? enableColor : disableColor
-        callButton.tintColor = (item.servicesAvailability[.phone] ?? false) ? enableColor : disableColor
-        keyButton.tintColor = (item.servicesAvailability[.domophone] ?? false) ? enableColor : disableColor
-        
         openFullPersonalAccountButton.isHidden = item.lcab == nil
     }
     
@@ -70,4 +81,20 @@ final class ContractCell: UICollectionViewCell, HasDisposeBag {
             .disposed(by: disposeBag)
     }
     
+}
+
+private extension SettingsServiceType {
+    var paymentIcon: UIImage? {
+        let assetName: String
+        switch self {
+        case .internet: assetName = "PayWiFiIcon"
+        case .iptv: assetName = "PayMonitorIcon"
+        case .ctv: assetName = "PayCableTVIcon"
+        case .phone: assetName = "PayCallIcon"
+        case .gsm: assetName = "PayMobilePhoneIcon"
+        case .domophone: assetName = "PayKeyIcon"
+        case .cctv: assetName = "PayEyeIcon"
+        }
+        return UIImage(named: assetName)?.withRenderingMode(.alwaysTemplate)
+    }
 }

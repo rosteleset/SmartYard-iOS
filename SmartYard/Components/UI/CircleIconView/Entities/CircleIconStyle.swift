@@ -20,9 +20,11 @@ extension CircleIconStyle {
     enum Icon: String, CaseIterable {
         /// settings
         case call = "SettingsCall"
+        case cableTV = "SettingsCableTV"
         case eye = "SettingsEye"
         case key = "SettingsKey"
         case monitor = "SettingsMonitor"
+        case mobilePhone = "SettingsMobilePhone"
         case wifi = "SettingsWiFi"
         /// close
         case closeRed = "CloseRed"
@@ -83,16 +85,20 @@ extension CircleIconStyle {
 extension CircleIconStyle.Settings {
     enum Selected {
         static let call = style(for: CircleIconStyle.Icon.call.image, selected: true)
+        static let cableTV = style(for: CircleIconStyle.Icon.cableTV.image, selected: true)
         static let eye = style(for: CircleIconStyle.Icon.eye.image, selected: true)
         static let key = style(for: CircleIconStyle.Icon.key.image, selected: true)
         static let monitor = style(for: CircleIconStyle.Icon.monitor.image, selected: true)
+        static let mobilePhone = style(for: CircleIconStyle.Icon.mobilePhone.image, selected: true)
         static let wifi = style(for: CircleIconStyle.Icon.wifi.image, selected: true)
     }
     enum Unselected {
         static let call = style(for: CircleIconStyle.Icon.call.image, selected: false)
+        static let cableTV = style(for: CircleIconStyle.Icon.cableTV.image, selected: false)
         static let eye = style(for: CircleIconStyle.Icon.eye.image, selected: false)
         static let key = style(for: CircleIconStyle.Icon.key.image, selected: false)
         static let monitor = style(for: CircleIconStyle.Icon.monitor.image, selected: false)
+        static let mobilePhone = style(for: CircleIconStyle.Icon.mobilePhone.image, selected: false)
         static let wifi = style(for: CircleIconStyle.Icon.wifi.image, selected: false)
     }
 }

@@ -38,7 +38,7 @@ struct APISettingsAddress: Decodable {
     }
 
     var controlPanelServiceStates: [SettingsServiceType: Bool] {
-        let supportedServices: Set<SettingsServiceType> = [.internet, .iptv, .phone, .domophone, .cctv]
+        let supportedServices: Set<SettingsServiceType> = [.internet, .iptv, .phone, .domophone, .cctv, .ctv, .gsm]
         let visibleServices = availableServices.map { services in
             Set(services.compactMap { SettingsServiceType(rawValue: $0.icon) })
         }

@@ -13,6 +13,9 @@ import RxDataSources
 import JGProgressHUD
 
 final class SettingsViewController: BaseViewController, LoaderPresentable {
+
+    private static let cardBorderWidth: CGFloat = 1
+    private static let cardSeparatorInset: CGFloat = 24
     
     @IBOutlet private weak var headerView: HeaderView!
     @IBOutlet private weak var fakeNavBar: FakeNavBar!
@@ -304,7 +307,10 @@ final class SettingsViewController: BaseViewController, LoaderPresentable {
                 
             case let .controlPanel(identity, configuration):
                 let cell = collectionView.dequeueReusableCell(withClass: SettingsControlPanelCell.self, for: indexPath)
-                cell.configure(with: configuration)
+                cell.configure(
+                    with: configuration,
+                    horizontalInset: Self.cardBorderWidth + Self.cardSeparatorInset
+                )
                 
                 let subject = PublishSubject<SettingsServiceType>()
                 
@@ -354,10 +360,10 @@ final class SettingsViewController: BaseViewController, LoaderPresentable {
         (cell as? CustomBorderCollectionViewCell)?.addCustomBorder(
             isFirstInSection: isFirstInSection,
             isLastInSection: isLastInSection,
-            customBorderWidth: 1,
+            customBorderWidth: Self.cardBorderWidth,
             customBorderColor: UIColor.SmartYard.grayBorder,
             customlayerCornerRadius: 12,
-            separatorInset: 24
+            separatorInset: Self.cardSeparatorInset
         )
         
         return cell

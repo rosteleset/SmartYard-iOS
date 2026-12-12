@@ -145,71 +145,12 @@
                                     <constraint firstAttribute="height" constant="23" id="woR-hj-PbB"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TrH-Mr-eLq">
-                                <rect key="frame" x="159" y="215" width="208" height="32"/>
-                                <subviews>
-                                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tg2-w1-NIk">
-                                        <rect key="frame" x="0.0" y="0.0" width="32" height="32"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="32" id="2Ql-lt-spy"/>
-                                            <constraint firstAttribute="height" constant="32" id="DRs-5g-Dsp"/>
-                                        </constraints>
-                                        <state key="normal" image="PayWiFiIcon"/>
-                                    </button>
-                                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5Mx-OW-SEi">
-                                        <rect key="frame" x="44" y="0.0" width="32" height="32"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="32" id="6Cn-qK-ldQ"/>
-                                            <constraint firstAttribute="width" constant="32" id="XcD-tW-bTG"/>
-                                        </constraints>
-                                        <state key="normal" image="PayMonitorIcon"/>
-                                    </button>
-                                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qCE-w5-KQd">
-                                        <rect key="frame" x="88" y="0.0" width="32" height="32"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="32" id="4WC-vI-l1u"/>
-                                            <constraint firstAttribute="width" constant="32" id="HyQ-Nr-TXR"/>
-                                        </constraints>
-                                        <state key="normal" image="PayCallIcon"/>
-                                    </button>
-                                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jpC-9t-j7G">
-                                        <rect key="frame" x="132" y="0.0" width="32" height="32"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="32" id="IRU-Vh-rf5"/>
-                                            <constraint firstAttribute="height" constant="32" id="O4f-KI-K8k"/>
-                                        </constraints>
-                                        <state key="normal" image="PayKeyIcon"/>
-                                    </button>
-                                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="COI-XV-GCz">
-                                        <rect key="frame" x="176" y="0.0" width="32" height="32"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="32" id="5tH-ZI-60P"/>
-                                            <constraint firstAttribute="width" constant="32" id="Q7g-yB-dJD"/>
-                                        </constraints>
-                                        <state key="normal" image="PayEyeIcon"/>
-                                    </button>
-                                </subviews>
-                                <color key="backgroundColor" name="secondBackgroundColor"/>
+                            <stackView contentMode="scaleToFill" spacing="12" alignment="center" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="TrH-Mr-eLq">
+                                <rect key="frame" x="115" y="215" width="296" height="32"/>
                                 <constraints>
-                                    <constraint firstItem="COI-XV-GCz" firstAttribute="leading" secondItem="jpC-9t-j7G" secondAttribute="trailing" constant="12" id="0gL-8h-ALe"/>
-                                    <constraint firstAttribute="trailing" secondItem="COI-XV-GCz" secondAttribute="trailing" id="11H-vI-ZqI"/>
-                                    <constraint firstItem="5Mx-OW-SEi" firstAttribute="leading" secondItem="Tg2-w1-NIk" secondAttribute="trailing" constant="12" id="6tt-0c-Su7"/>
-                                    <constraint firstItem="jpC-9t-j7G" firstAttribute="leading" secondItem="qCE-w5-KQd" secondAttribute="trailing" constant="12" id="8M7-us-B9W"/>
-                                    <constraint firstAttribute="bottom" secondItem="Tg2-w1-NIk" secondAttribute="bottom" id="8tq-vm-26I"/>
-                                    <constraint firstAttribute="bottom" secondItem="5Mx-OW-SEi" secondAttribute="bottom" id="Al4-Yb-qOK"/>
-                                    <constraint firstItem="Tg2-w1-NIk" firstAttribute="leading" secondItem="TrH-Mr-eLq" secondAttribute="leading" id="BP1-PO-kT5"/>
-                                    <constraint firstItem="jpC-9t-j7G" firstAttribute="top" secondItem="TrH-Mr-eLq" secondAttribute="top" id="IyS-ot-cLd"/>
-                                    <constraint firstAttribute="bottom" secondItem="qCE-w5-KQd" secondAttribute="bottom" id="Nj9-YA-sRC"/>
-                                    <constraint firstAttribute="bottom" secondItem="jpC-9t-j7G" secondAttribute="bottom" id="SFN-BR-6uq"/>
-                                    <constraint firstItem="qCE-w5-KQd" firstAttribute="top" secondItem="TrH-Mr-eLq" secondAttribute="top" id="TTu-Ni-r2r"/>
-                                    <constraint firstItem="COI-XV-GCz" firstAttribute="top" secondItem="TrH-Mr-eLq" secondAttribute="top" id="WAn-Bf-i8f"/>
-                                    <constraint firstItem="qCE-w5-KQd" firstAttribute="leading" secondItem="5Mx-OW-SEi" secondAttribute="trailing" constant="12" id="buR-Pi-YkI"/>
                                     <constraint firstAttribute="height" constant="32" id="fct-Yr-7Nc"/>
-                                    <constraint firstAttribute="bottom" secondItem="COI-XV-GCz" secondAttribute="bottom" id="izg-0b-5PX"/>
-                                    <constraint firstItem="5Mx-OW-SEi" firstAttribute="top" secondItem="TrH-Mr-eLq" secondAttribute="top" id="nvG-JG-0CP"/>
-                                    <constraint firstItem="Tg2-w1-NIk" firstAttribute="top" secondItem="TrH-Mr-eLq" secondAttribute="top" id="wiC-5n-Mt0"/>
                                 </constraints>
-                            </view>
+                            </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KeV-jw-V3D" customClass="BlueButton" customModule="SmartYard" customModuleProvider="target">
                                 <rect key="frame" x="24" y="263" width="478" height="52"/>
                                 <constraints>
@@ -231,6 +172,8 @@
                         </subviews>
                         <color key="backgroundColor" name="secondBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="TrH-Mr-eLq" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="84a-LZ-aDc" secondAttribute="leading" constant="4" id="Svc-Ld-002"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="TrH-Mr-eLq" secondAttribute="trailing" constant="4" id="Svc-Tr-002"/>
                             <constraint firstItem="TrH-Mr-eLq" firstAttribute="centerX" secondItem="84a-LZ-aDc" secondAttribute="centerX" id="4Oq-wg-7Da"/>
                             <constraint firstAttribute="trailing" secondItem="KeV-jw-V3D" secondAttribute="trailing" constant="24" id="6Eg-UD-kge"/>
                             <constraint firstAttribute="trailing" secondItem="gvR-8C-CjH" secondAttribute="trailing" constant="24" id="6m1-oy-X8Z"/>
@@ -278,26 +221,17 @@
             <size key="customSize" width="534" height="441"/>
             <connections>
                 <outlet property="balanceLabel" destination="JUj-Mw-OWj" id="bWs-QM-8LV"/>
-                <outlet property="callButton" destination="qCE-w5-KQd" id="rdU-Mi-qNf"/>
                 <outlet property="contractNumLabel" destination="3oE-pZ-xZP" id="6PU-zX-5ck"/>
-                <outlet property="eyeButton" destination="COI-XV-GCz" id="MiL-OM-MmO"/>
-                <outlet property="keyButton" destination="jpC-9t-j7G" id="oa2-57-Tlg"/>
-                <outlet property="monitorButton" destination="5Mx-OW-SEi" id="cOE-Ua-9h8"/>
                 <outlet property="openFullPersonalAccountButton" destination="wmH-hi-y0J" id="Ut7-fq-nJO"/>
+                <outlet property="serviceStack" destination="TrH-Mr-eLq" id="Svc-St-002"/>
                 <outlet property="payButton" destination="KeV-jw-V3D" id="3xA-IM-qPh"/>
                 <outlet property="recommendedSumHintLabel" destination="Cfu-o2-e7n" id="GVp-kJ-ZIj"/>
                 <outlet property="recommendedSumLabel" destination="UEl-xC-Fex" id="Phf-zn-FLp"/>
-                <outlet property="wifiButton" destination="Tg2-w1-NIk" id="qec-Sc-Djg"/>
             </connections>
             <point key="canvasLocation" x="-549.27536231884062" y="373.32589285714283"/>
         </collectionViewCell>
     </objects>
     <resources>
-        <image name="PayCallIcon" width="32" height="32"/>
-        <image name="PayEyeIcon" width="32" height="32"/>
-        <image name="PayKeyIcon" width="32" height="32"/>
-        <image name="PayMonitorIcon" width="32" height="32"/>
-        <image name="PayWiFiIcon" width="32" height="32"/>
         <namedColor name="backgroundColor">
             <color red="0.95294117647058818" green="0.95686274509803926" blue="0.98039215686274506" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>

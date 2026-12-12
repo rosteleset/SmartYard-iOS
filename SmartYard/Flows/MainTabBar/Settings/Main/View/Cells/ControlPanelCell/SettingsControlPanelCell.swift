@@ -9,80 +9,84 @@
 import UIKit
 import RxSwift
 import RxCocoa
+import SnapKit
 
 final class SettingsControlPanelCell: CustomBorderCollectionViewCell, HasDisposeBag {
-    
-    @IBOutlet private weak var wifiButton: UIButton!
-    @IBOutlet private weak var monitorButton: UIButton!
-    @IBOutlet private weak var callButton: UIButton!
-    @IBOutlet private weak var keyButton: UIButton!
-    @IBOutlet private weak var eyeButton: UIButton!
+
+    @IBOutlet private weak var serviceStack: UIStackView!
+
+    private let buttonSize: CGFloat = 40
+    private let preferredSpacing: CGFloat = 12
+    private let minimumSpacing: CGFloat = 6
+    private let serviceButtons = SettingsServiceType.panelOrder.map {
+        (service: $0, button: UIButton(type: .custom))
+    }
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        configureUI()
+
+        contentView.insetsLayoutMarginsFromSafeArea = false
+        let margins = contentView.layoutMarginsGuide
+        serviceStack.snp.makeConstraints { make in
+            make.leading.greaterThanOrEqualTo(margins.snp.leading)
+            make.trailing.lessThanOrEqualTo(margins.snp.trailing)
+        }
+
+        serviceStack.add(serviceButtons.map { $0.button })
+        serviceButtons.forEach { service, button in
+            button.setImage(service.unselectedIcon, for: .normal)
+            button.setImage(service.selectedIcon, for: .selected)
+            button.accessibilityLabel = service.localizedTitle
+            button.contentHorizontalAlignment = .fill
+            button.contentVerticalAlignment = .fill
+            button.imageView?.contentMode = .scaleAspectFit
+            button.snp.makeConstraints { make in
+                make.width.equalTo(buttonSize).priority(999)
+                make.height.equalTo(buttonSize)
+            }
+        }
     }
-    
+
+    override func layoutSubviews() {
+        let visibleCount = CGFloat(serviceButtons.count { !$0.button.isHidden })
+        let margins = contentView.directionalLayoutMargins
+        let availableWidth = contentView.bounds.width - margins.leading - margins.trailing
+        let availableSpacing = (availableWidth - visibleCount * buttonSize) / max(visibleCount - 1, 1)
+        let spacing = min(preferredSpacing, max(minimumSpacing, availableSpacing))
+        if serviceStack.spacing != spacing {
+            serviceStack.spacing = spacing
+        }
+
+        super.layoutSubviews()
+    }
+
     override func prepareForReuse() {
         super.prepareForReuse()
         resetDisposeBag()
     }
 
     func bind(with outerSubject: PublishSubject<SettingsServiceType>) {
-        let internet = wifiButton.rx.tap
-            .map { _ -> SettingsServiceType in .internet }
-        
-        let tv = monitorButton.rx.tap
-            .map { _ -> SettingsServiceType in .iptv }
-        
-        let phone = callButton.rx.tap
-            .map { _ -> SettingsServiceType in .phone }
-        
-        let lock = keyButton.rx.tap
-            .map { _ -> SettingsServiceType in .domophone }
-        
-        let camera = eyeButton.rx.tap
-            .map { _ -> SettingsServiceType in .cctv }
-        
-        Observable.merge(internet, tv, phone, lock, camera)
+        let taps = serviceButtons.map { service, button in
+            button.rx.tap.map { service }
+        }
+        Observable.merge(taps)
             .bind(to: outerSubject)
             .disposed(by: disposeBag)
     }
-    
-    func configure(with serviceStates: [SettingsServiceType: Bool]) {
-        wifiButton.isSelected = serviceStates[.internet] == true
-        wifiButton.isEnabled = serviceStates[.internet] != nil
-        wifiButton.isHidden = serviceStates[.internet] == nil
-        
-        monitorButton.isSelected = serviceStates[.iptv] == true
-        monitorButton.isEnabled = serviceStates[.iptv] != nil
-        monitorButton.isHidden = serviceStates[.iptv] == nil
-        
-        callButton.isSelected = serviceStates[.phone] == true
-        callButton.isEnabled = serviceStates[.phone] != nil
-        callButton.isHidden = serviceStates[.phone] == nil
-        
-        keyButton.isSelected = serviceStates[.domophone] == true
-        keyButton.isEnabled = serviceStates[.domophone] != nil
-        keyButton.isHidden = serviceStates[.domophone] == nil
-        
-        eyeButton.isSelected = serviceStates[.cctv] == true
-        eyeButton.isEnabled = serviceStates[.cctv] != nil
-        eyeButton.isHidden = serviceStates[.cctv] == nil
-    }
-    
-    private func configureUI() {
-        configure(wifiButton, with: .internet)
-        configure(monitorButton, with: .iptv)
-        configure(callButton, with: .phone)
-        configure(keyButton, with: .domophone)
-        configure(eyeButton, with: .cctv)
-    }
 
-    private func configure(_ button: UIButton, with serviceType: SettingsServiceType) {
-        button.setImage(serviceType.unselectedIcon, for: .normal)
-        button.setImage(serviceType.selectedIcon, for: .selected)
-        button.adjustsImageWhenHighlighted = true
+    func configure(with serviceStates: [SettingsServiceType: Bool], horizontalInset: CGFloat) {
+        contentView.directionalLayoutMargins = .init(
+            top: 0,
+            leading: horizontalInset,
+            bottom: 0,
+            trailing: horizontalInset
+        )
+        serviceButtons.forEach { service, button in
+            let state = serviceStates[service]
+            button.isSelected = state == true
+            button.isEnabled = state != nil
+            button.isHidden = state == nil
+        }
+        setNeedsLayout()
     }
-
 }

@@ -17,7 +17,9 @@ enum SettingsServiceType: String {
     case cctv
     case domophone
     case gsm
-    
+
+    static let panelOrder: [Self] = [.internet, .iptv, .ctv, .phone, .gsm, .domophone, .cctv]
+
     var unselectedIcon: UIImage? {
         switch self {
         case .internet: return getImage(with: .Settings.Unselected.wifi)
@@ -25,8 +27,8 @@ enum SettingsServiceType: String {
         case .phone: return getImage(with: .Settings.Unselected.call)
         case .domophone: return getImage(with: .Settings.Unselected.key)
         case .cctv: return getImage(with: .Settings.Unselected.eye)
-        case .ctv: return nil
-        case .gsm: return nil
+        case .ctv: return getImage(with: .Settings.Unselected.cableTV)
+        case .gsm: return getImage(with: .Settings.Unselected.mobilePhone)
         }
     }
     
@@ -37,8 +39,8 @@ enum SettingsServiceType: String {
         case .phone: return getImage(with: .Settings.Selected.call)
         case .domophone: return getImage(with: .Settings.Selected.key)
         case .cctv: return getImage(with: .Settings.Selected.eye)
-        case .ctv: return nil
-        case .gsm: return nil
+        case .ctv: return getImage(with: .Settings.Selected.cableTV)
+        case .gsm: return getImage(with: .Settings.Selected.mobilePhone)
         }
     }
     

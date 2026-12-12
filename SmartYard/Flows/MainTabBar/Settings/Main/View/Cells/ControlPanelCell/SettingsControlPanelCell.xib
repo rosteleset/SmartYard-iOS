@@ -18,45 +18,8 @@
                 <rect key="frame" x="0.0" y="0.0" width="372" height="149"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <stackView contentMode="scaleToFill" spacing="12" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="6qf-n2-92B">
+                    <stackView contentMode="scaleToFill" spacing="12" alignment="center" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="6qf-n2-92B">
                         <rect key="frame" x="62" y="61.5" width="248" height="40"/>
-                        <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tVB-aT-2eW">
-                                <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="euc-Y6-j7h"/>
-                                    <constraint firstAttribute="width" constant="40" priority="999" id="npD-zB-7z9"/>
-                                </constraints>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6b2-h5-09c">
-                                <rect key="frame" x="52" y="0.0" width="40" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="40" priority="999" id="Kuj-ae-Naa"/>
-                                    <constraint firstAttribute="height" constant="40" id="PHy-yf-XUV"/>
-                                </constraints>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DE3-0y-LIN">
-                                <rect key="frame" x="104" y="0.0" width="40" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="40" priority="999" id="4G1-jm-EZr"/>
-                                    <constraint firstAttribute="height" constant="40" id="rlF-5y-Eti"/>
-                                </constraints>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GRk-sY-C2C">
-                                <rect key="frame" x="156" y="0.0" width="40" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="40" priority="999" id="Zcn-fa-d0o"/>
-                                    <constraint firstAttribute="height" constant="40" id="hVN-Je-2Gs"/>
-                                </constraints>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JqT-8M-muB">
-                                <rect key="frame" x="208" y="0.0" width="40" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="Lno-fw-MuJ"/>
-                                    <constraint firstAttribute="width" constant="40" priority="999" id="psA-M4-4dL"/>
-                                </constraints>
-                            </button>
-                        </subviews>
                     </stackView>
                 </subviews>
             </view>
@@ -68,11 +31,7 @@
             </constraints>
             <size key="customSize" width="372" height="149"/>
             <connections>
-                <outlet property="callButton" destination="DE3-0y-LIN" id="lgz-17-QgV"/>
-                <outlet property="eyeButton" destination="JqT-8M-muB" id="ZOu-qb-6sW"/>
-                <outlet property="keyButton" destination="GRk-sY-C2C" id="jPM-ck-gGI"/>
-                <outlet property="monitorButton" destination="6b2-h5-09c" id="tvE-dI-SZY"/>
-                <outlet property="wifiButton" destination="tVB-aT-2eW" id="Kgf-RU-Grj"/>
+                <outlet property="serviceStack" destination="6qf-n2-92B" id="Svc-St-001"/>
             </connections>
             <point key="canvasLocation" x="144.92753623188406" y="122.87946428571428"/>
         </collectionViewCell>
