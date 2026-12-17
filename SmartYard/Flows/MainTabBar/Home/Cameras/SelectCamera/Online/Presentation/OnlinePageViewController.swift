@@ -2,6 +2,7 @@ import UIKit
 import RxSwift
 import RxCocoa
 import SmartYardVideoPlayer
+import Parchment
 
 protocol OnlinePageViewControllerDelegate: AnyObject {
     func onlinePageViewController(_ vc: OnlinePageViewController, didSelectCameraId id: CameraID)
@@ -22,8 +23,7 @@ final class OnlinePageViewController: BaseViewController {
     // MARK: - State (UI only)
 
     private var isTransitioningToFullscreen = false
-    private var hasAppearedOnce = false
-    private var pendingFullscreenRestoreIndex: Int?
+    private var needsPlaybackRestore = false
     private var isInlineSelectionDragging = false
     private var pendingCenteredIndex: Int?
     private var centeredSelectionWorkItem: DispatchWorkItem?
@@ -81,6 +81,7 @@ final class OnlinePageViewController: BaseViewController {
         addInlineSelectionUnlockGesture()
 
         bind()
+        observeSceneActivation()
         events.viewDidLoad.accept(())
     }
 
@@ -101,17 +102,13 @@ final class OnlinePageViewController: BaseViewController {
         super.viewDidAppear(animated)
         Logger.logDebug("viewDidAppear")
         events.viewDidAppear.accept(())
-        guard hasAppearedOnce else {
-            hasAppearedOnce = true
-            return
-        }
-        if let pendingFullscreenRestoreIndex {
-            self.pendingFullscreenRestoreIndex = nil
-            restoreInlineSelection(index: pendingFullscreenRestoreIndex)
-            playbackBinder?.restoreAfterFullscreen(selectedIndex: pendingFullscreenRestoreIndex, retryCount: 3)
-        } else {
-            playbackBinder?.restorePlayback()
-        }
+        restorePlaybackIfNeeded()
+    }
+
+    private func restorePlaybackIfNeeded() {
+        guard needsPlaybackRestore else { return }
+        needsPlaybackRestore = false
+        playbackBinder?.restorePlayback()
         playbackBinder?.restoreCloseHandler()
     }
 
@@ -123,12 +120,13 @@ final class OnlinePageViewController: BaseViewController {
         Logger.logDebug(
             "viewWillDisappear movingFromParent=\(isMovingFromParent) beingDismissed=\(isBeingDismissed)"
         )
-        if isMovingFromParent || isBeingDismissed {
-            playbackCoordinator?.setCloseHandler(nil)
-        }
-
-        if !isMovingFromParent && !isBeingDismissed && !isTransitioningToFullscreen {
-            playbackCoordinator?.stopHard()
+        if !isTransitioningToFullscreen {
+            needsPlaybackRestore = true
+            if isMovingFromParent || isBeingDismissed {
+                playbackCoordinator?.setCloseHandler(nil)
+            } else {
+                playbackCoordinator?.stopHard()
+            }
         }
 
         events.viewWillDisappear.accept(())
@@ -206,6 +204,19 @@ final class OnlinePageViewController: BaseViewController {
 // MARK: - Bind
 
 private extension OnlinePageViewController {
+    func observeSceneActivation() {
+        // A scene can become active again without a matching viewDidAppear on the page.
+        NotificationCenter.default.rx.notification(UIScene.didActivateNotification)
+            .subscribe(with: self) { owner, notification in
+                guard let scene = notification.object as? UIWindowScene,
+                      owner.viewIfLoaded?.window?.windowScene === scene,
+                      (owner.parent as? PageViewController)?.selectedViewController === owner,
+                      owner.presentedViewController == nil else { return }
+                owner.restorePlaybackIfNeeded()
+            }
+            .disposed(by: disposeBag)
+    }
+
     func bind() {
         Logger.logDebug("bind")
         let input = OnlinePageViewModel.Input(context: config, events: events)
@@ -375,7 +386,8 @@ private extension OnlinePageViewController {
                 Logger.logDebug("fullscreen onDismiss index=\(selectedIndex)")
                 // Transfer ownership before scrolling/layout can emit cell lifecycle callbacks.
                 self.playbackCoordinator?.setMode(.default)
-                self.pendingFullscreenRestoreIndex = selectedIndex
+                // .overFullScreen can dismiss without another viewDidAppear on the inline page.
+                // Finish the handoff here so a later tab return uses the current selection.
                 self.restoreInlineSelection(index: selectedIndex)
                 // триггерим обычный путь: events -> VM -> selectionIntent -> navigator
                 self.events.didTapPreviewIndex.accept(selectedIndex)
@@ -424,7 +436,6 @@ private extension OnlinePageViewController {
         switch recognizer.state {
         case .began:
             selectionNavigator.beginUserInteraction()
-            pendingFullscreenRestoreIndex = nil
             pendingCenteredIndex = nil
             isInlineSelectionDragging = true
             centeredSelectionWorkItem?.cancel()
