@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "MJS3C63KA9.com.sesameware.smartyard.oem"
+        ],
+        "components": [
+          {
+            "/": "/-/?*"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -99,6 +99,8 @@ extension APITarget: TargetType {
     
     var baseURL: URL {
         switch self {
+        case .registerQR(let request):
+            return request.backendURL
         case .getProvidersList:
             return URL(string: Constants.provListURL + "?_=\(Int.random(in: 0..<Int.max))")!
         case .sberbankPayProcess:

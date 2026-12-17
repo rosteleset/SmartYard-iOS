@@ -19,42 +19,59 @@ extension APIWrapper {
             return .error(NSError.APIWrapperError.accessTokenMissingError)
         }
         
-        let request = RegisterQRRequest(accessToken: accessToken, qr: qr)
-        
-        return provider.rx
+        do {
+            let request = try RegisterQRRequest(accessToken: accessToken, qr: qr, backendURL: accessService.backendURL)
+            return registerQR(request: request).flatMap { message in
+                if let message {
+                    return .error(NSError.APIWrapperError.qrRegistrationFailed(reason: message))
+                }
+                return .just(())
+            }
+        } catch {
+            return .error(error)
+        }
+    }
+
+    func registerAddressLink(_ request: RegisterQRRequest) -> Observable<String?> {
+        let attempt = internet.status
+            .filter { $0 == .online }
+            .take(1)
+            .observe(on: MainScheduler.instance)
+            .flatMap { [weak self] _ -> Observable<String?> in
+                guard let self,
+                      accessService.accessToken == request.accessToken,
+                      accessService.backendURL == request.backendURL.absoluteString else { return .empty() }
+                return registerQR(request: request).asObservable()
+            }
+
+        return attempt.catch { error in
+            guard error as NSError == NSError.APIWrapperError.noConnectionError else { throw error }
+            return attempt
+        }
+    }
+
+    // RBT sends a message for both accepted and rejected requests. Other servers return 204.
+    private func registerQR(request: RegisterQRRequest) -> Single<String?> {
+        provider.rx
             .request(.registerQR(request: request))
             .convertNoConnectionError()
             .trackBackend(backend, internet)
-            .flatMap { response in
-                // MARK: Если code == 204, значит, что регистрация успешно выполнилась
-                
-                if response.statusCode == 204 {
-                    return .just(())
-                }
-                
-                // MARK: Если code == 200, значит, что-то пошло не так
-                // Да, 200 - значит, что-то не так. Достаем информацию об этом из респонза
-                
-                if response.statusCode == 200 {
-                    do {
-                        let mappedResponse = try response.map(BaseAPIResponse<String>.self)
-                        
-                        if let errorDescription = mappedResponse.data {
-                            return .error(NSError.APIWrapperError.qrRegistrationFailed(reason: errorDescription))
-                        } else {
-                            return .error(NSError.APIWrapperError.noDataError)
-                        }
-                    } catch {
-                        return .error(NSError.APIWrapperError.baseResponseMappingError)
+            .map { response in
+                switch response.statusCode {
+                case 204:
+                    return nil
+                case 200:
+                    guard let result = try? response.map(BaseAPIResponse<String>.self) else {
+                        throw NSError.APIWrapperError.baseResponseMappingError
                     }
+                    guard let message = result.data else { throw NSError.APIWrapperError.noDataError }
+                    return message
+                default:
+                    throw response.extractBaseAPIResponseError()
                 }
-                
-                // MARK: Если код отличается от 200 и от 204, пытаемся достать информацию об ошибке
-                
-                return .error(response.extractBaseAPIResponseError())
             }
     }
-    
+
     func getCurrentIntercomState(flatId: String) -> Single<IntercomResponseData?> {
         return intercom(flatId: flatId, forceRefresh: true, settings: nil)
     }

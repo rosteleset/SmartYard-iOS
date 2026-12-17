@@ -113,21 +113,27 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         case "INStartVideoCallIntent":
             NotificationCenter.default.post(name: .videoRequestedByCallKit, object: nil)
         case NSUserActivityTypeBrowsingWeb:
+            let host = Bundle.main.object(forInfoDictionaryKey: "DeepLinkHost") as? String
             guard let incomingURL = userActivity.webpageURL,
-                  let components = URLComponents(url: incomingURL, resolvingAgainstBaseURL: true),
-                  components.host == "isdn.lanta.me",
-                  components.scheme == "https" else {
-                return
-            }
+                  Self.isAddressLink(incomingURL, operatorHost: host) else { return }
 
-            if components.path.matches(pattern: "/[A-Za-z0-9]{10,}") {
-                appDelegate?.appCoordinator.trigger(.registerQRCode(code: incomingURL.absoluteString))
-            } else if components.path == "/open_app.html" {
-                NotificationCenter.default.post(name: .refreshVisibleWebVC, object: nil)
-            }
+            appDelegate?.appCoordinator.trigger(.registerQRCode(code: incomingURL.absoluteString))
         default:
             break
         }
+    }
+
+    private static func isAddressLink(_ url: URL, operatorHost: String?) -> Bool {
+        guard let operatorHost, !operatorHost.isEmpty,
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.scheme?.lowercased() == "https",
+              components.host?.lowercased() == operatorHost.lowercased(),
+              components.user == nil, components.password == nil,
+              components.port == nil || components.port == 443,
+              components.query == nil, components.fragment == nil else { return false }
+
+        // registerQR extracts the code from the end of the complete URL.
+        return components.percentEncodedPath.range(of: "^/-/[A-Za-z0-9-]+$", options: .regularExpression) != nil
     }
 
     private func openTab(for shortcutType: AppShortcutType) {

@@ -200,54 +200,7 @@ extension AppCoordinator {
             return .present(vc)
 
         case .registerQRCode(code: let code):
-            let qrType = AnalyticsValue.qrType(from: code)
-            logQRCodeScannedFromDeeplink(qrType: qrType)
-
-            switch accessService.appState {
-            case .main:
-                break
-            default:
-                logQRCodeGrantFailedFromDeeplink(qrType: qrType, errorCode: "login_required")
-                self.trigger(.alert(
-                    title: L10n.Address.QRCode.loginRequiredMessage,
-                    message: nil
-                ))
-                return .none()
-            }
-
-            let activityTracker = ActivityTracker()
-            let errorTracker = ErrorTracker()
-
-            self.apiWrapper
-                .registerQR(qr: code)
-                .do(
-                    onSuccess: { [weak self] _ in
-                        self?.logQRCodeGrantSuccessFromDeeplink(qrType: qrType)
-                    },
-                    onError: { [weak self] error in
-                        self?.logQRCodeGrantFailedFromDeeplink(
-                            qrType: qrType,
-                            errorCode: AnalyticsError.code(from: error)
-                        )
-                    }
-                )
-                .trackActivity(activityTracker)
-                .trackError(errorTracker)
-                .asDriverOnErrorJustComplete()
-                .drive()
-                .disposed(by: disposeBag)
-
-            errorTracker
-                .asDriver()
-                .drive { [weak self] error in
-                    self?.trigger(.alert(title: error.localizedDescription, message: nil))
-                    self?.apiWrapper.forceUpdateAddress = true
-                    self?.apiWrapper.forceUpdateSettings = true
-                    self?.apiWrapper.forceUpdatePayments = true
-                    NotificationCenter.default.post(name: .addressAdded, object: nil)
-                }
-                .disposed(by: disposeBag)
-
+            registerAddressLink(code)
             return .none()
 
         case .selectProvider:
@@ -276,5 +229,59 @@ extension AppCoordinator {
             accessService.appState = .main
             return .dismiss()
         }
+    }
+
+    private func registerAddressLink(_ code: String) {
+        guard !pendingAddressLinks.contains(code) else { return }
+        let qrType = AnalyticsValue.qrType(from: code)
+        logQRCodeScannedFromDeeplink(qrType: qrType)
+        guard let token = accessService.accessToken, !token.isEmpty else {
+            logQRCodeGrantFailedFromDeeplink(qrType: qrType, errorCode: "login_required")
+            trigger(.alert(title: L10n.Address.QRCode.loginRequiredMessage, message: nil))
+            return
+        }
+
+        let request: RegisterQRRequest
+        do {
+            request = try RegisterQRRequest(accessToken: token, qr: code, backendURL: accessService.backendURL)
+        } catch {
+            logQRCodeGrantFailedFromDeeplink(qrType: qrType, errorCode: AnalyticsError.code(from: error))
+            trigger(.alert(title: error.localizedDescription, message: nil))
+            return
+        }
+
+        pendingAddressLinks.insert(code)
+        let sessionEnded = Observable.merge(
+            NotificationCenter.default.rx.notification(.init("UserLoggedOut")).mapToVoid(),
+            accessService.backendURLChanged.asObservable().mapToVoid()
+        )
+        apiWrapper.registerAddressLink(request)
+            .take(until: sessionEnded)
+            .observe(on: MainScheduler.instance)
+            .subscribe(
+                with: self,
+                onNext: { owner, message in
+                    owner.mainTabBarCoordinator?.showAddresses()
+                    owner.refreshAddressesAfterQR()
+                    if let message {
+                        owner.trigger(.alert(title: message, message: nil))
+                    } else {
+                        owner.logQRCodeGrantSuccessFromDeeplink(qrType: qrType)
+                    }
+                },
+                onError: { owner, error in
+                    owner.logQRCodeGrantFailedFromDeeplink(qrType: qrType, errorCode: AnalyticsError.code(from: error))
+                    owner.trigger(.alert(title: error.localizedDescription, message: nil))
+                },
+                onDisposed: { owner in owner.pendingAddressLinks.remove(code) }
+            )
+            .disposed(by: disposeBag)
+    }
+
+    private func refreshAddressesAfterQR() {
+        apiWrapper.forceUpdateAddress = true
+        apiWrapper.forceUpdateSettings = true
+        apiWrapper.forceUpdatePayments = true
+        NotificationCenter.default.post(name: .addressAdded, object: nil)
     }
 }

@@ -43,6 +43,7 @@
 "address.form.city" = "Город";
 "address.form.street" = "Улица";
 
+"address.qrCode.wrongOperator" = "Этот QR-код принадлежит другому оператору. Для добавления адреса войдите в приложение под соответствующим оператором.";
 "address.qrCode.loginRequiredMessage" = "Сначала авторизуйтесь в приложении, а затем повторите попытку добавить адрес";
 
 "address.qrScan.pointYourCameraAtTheQrCode" = "Наведите камеру на QR-код";

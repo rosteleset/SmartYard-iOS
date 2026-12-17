@@ -43,6 +43,7 @@
 "address.form.city" = "Քաղաք";
 "address.form.street" = "Փողոց";
 
+"address.qrCode.wrongOperator" = "Այս QR կոդը պատկանում է այլ օպերատորի։ Հասցեն ավելացնելու համար մուտք գործեք հավելված՝ ընտրելով համապատասխան օպերատորին։";
 "address.qrCode.loginRequiredMessage" = "Սկզբում մուտք գործեք հավելված, հետո նորից փորձեք ավելացնել հասցեն";
 
 "address.qrScan.pointYourCameraAtTheQrCode" = "Ուղղեք տեսախցիկը QR կոդի վրա";

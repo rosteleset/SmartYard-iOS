@@ -43,6 +43,7 @@
 "address.form.city" = "المدينة";
 "address.form.street" = "الشارع";
 
+"address.qrCode.wrongOperator" = "رمز QR هذا تابع لمشغّل آخر. لإضافة العنوان، سجّل الدخول إلى التطبيق بعد اختيار المشغّل المعني.";
 "address.qrCode.loginRequiredMessage" = "يرجى تسجيل الدخول إلى التطبيق أولاً، ثم حاول إضافة العنوان مرة أخرى";
 
 "address.qrScan.pointYourCameraAtTheQrCode" = "Наведите камеру на QR-код";

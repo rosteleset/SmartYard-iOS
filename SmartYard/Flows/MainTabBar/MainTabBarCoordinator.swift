@@ -286,6 +286,11 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
         }
     }
 
+    func showAddresses() {
+        trigger(.home)
+        (homeRouter.viewController as? UINavigationController)?.popToRootViewController(animated: false)
+    }
+
     func openFirstAddressCameras() {
         quickActionOpener.open(.firstAddressCameras)
     }

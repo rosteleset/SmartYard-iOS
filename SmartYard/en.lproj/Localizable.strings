@@ -43,6 +43,7 @@
 "address.form.city" = "City";
 "address.form.street" = "Street";
 
+"address.qrCode.wrongOperator" = "This QR code belongs to a different provider. To add the address, sign in with that provider.";
 "address.qrCode.loginRequiredMessage" = "First, log in to the application, and then try to add the address again";
 
 "address.qrScan.pointYourCameraAtTheQrCode" = "Point your camera at the QR code";

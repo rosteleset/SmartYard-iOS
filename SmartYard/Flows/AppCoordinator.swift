@@ -72,6 +72,7 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
 #endif
 
     var mainTabBarCoordinator: MainTabBarCoordinator?
+    var pendingAddressLinks = Set<String>()
     
     private var currentCallPreviewData: Data?
     

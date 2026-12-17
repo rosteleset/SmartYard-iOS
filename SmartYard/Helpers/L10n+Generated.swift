@@ -58,6 +58,7 @@ extension L10n {
         }
 
         enum QRCode {
+            static let wrongOperator = tr("address.qrCode.wrongOperator")
             static let loginRequiredMessage = tr("address.qrCode.loginRequiredMessage")
         }
 

@@ -20,6 +20,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>DeepLinkHost</key>
+	<string>$(DEEP_LINK_HOST)</string>
 	<key>FirebaseMessagingAutoInitEnabled</key>
 	<false/>
 	<key>ITSAppUsesNonExemptEncryption</key>

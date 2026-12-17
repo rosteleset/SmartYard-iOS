@@ -43,6 +43,7 @@
 "address.form.city" = "Shahar";
 "address.form.street" = "Ko'cha";
 
+"address.qrCode.wrongOperator" = "Bu QR-kod boshqa operatorga tegishli. Manzilni qo‘shish uchun tegishli operatorni tanlab, ilovaga kiring.";
 "address.qrCode.loginRequiredMessage" = "Avval ilovaga kirib, keyin manzilni qo'shishga urinib ko'ring";
 
 "address.qrScan.pointYourCameraAtTheQrCode" = "Kamerani QR-kodga qarating";

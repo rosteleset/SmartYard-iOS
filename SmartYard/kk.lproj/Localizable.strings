@@ -43,6 +43,7 @@
 "address.form.city" = "Қала";
 "address.form.street" = "Көше";
 
+"address.qrCode.wrongOperator" = "Бұл QR-код басқа операторға тиесілі. Мекенжайды қосу үшін тиісті операторды таңдап, қолданбаға кіріңіз.";
 "address.qrCode.loginRequiredMessage" = "Алдымен, қосымшаға кіру үшін кіріңіз, содан кейін мекен-жайды қосуға ықпал етіңіз";
 
 "address.qrScan.pointYourCameraAtTheQrCode" = "QR-кодға камераны ойнаңыз";
