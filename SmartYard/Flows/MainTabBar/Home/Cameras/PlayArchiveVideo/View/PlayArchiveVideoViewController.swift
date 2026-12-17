@@ -483,7 +483,9 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
                           let offset = arg.object as? Int else {
                           return
                     }
-                    let newPos = self.ranges.first!.startDate.addingTimeInterval(self.baseTimerShift + Double(offset))
+                    let playbackPosition = (try? self.currentPlaybackTime.value().seconds) ?? self.baseTimerShift
+                    let currentPosition = playbackPosition.isFinite ? playbackPosition : self.baseTimerShift
+                    let newPos = self.ranges.first!.startDate.addingTimeInterval(currentPosition + Double(offset))
                     self.seekToTrigger.onNext(newPos)
                     self.baseTimerShift = newPos.timeIntervalSince1970 - self.ranges.first!.startDate.timeIntervalSince1970
                     self.configurePeriodicTimeObserver(realVideoPlayer)
@@ -979,7 +981,8 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
         Driver
             .combineLatest(
                 output.rangeBounds,
-                periodSelectedTrigger.asDriverOnErrorJustComplete()
+                periodSelectedTrigger.asDriverOnErrorJustComplete(),
+                currentMode.asDriverOnErrorJustComplete().filter { $0 == .edit }
             )
             .withLatestFrom(currentPlaybackTimeDistinctSeconds) { ($0.0, $0.1, $1) }
             .drive(
@@ -1225,11 +1228,19 @@ extension PlayArchiveVideoViewController: SimpleVideoProgressSliderDelegate {
         // если попали на дырку в архиве перед элементом, то сдвигаемся на начало элемента следующего за дырой
         setPosition = (setPosition < 0) ? 0 : setPosition
         
+        // на паузе periodic observer не сработает до старта воспроизведения, а позицию читают смена скорости и выбор фрагмента
+        let targetPosition = self.ranges[destIndex!].startDate
+            .addingTimeInterval(setPosition)
+            .timeIntervalSince(self.ranges.first!.startDate)
+        currentPlaybackTime.onNext(CMTime(seconds: targetPosition, preferredTimescale: CMTimeScale(NSEC_PER_SEC)))
+        
         let asset = self.realVideoPlayer?.currentItem?.asset
         
         // для потоков, которые не умеют перематывать поток и не ориентируются во времени, приходится делать
         // запаснй вариант для реализации перемотки через перезапуск потока с нового места.
-        if asset?.duration.isIndefinite ?? true {
+        // после перезапуска (смена скорости) в плеере один ассет с позиции перезапуска, а не по ассету на каждый range
+        let isRestartedStream = baseTimerShift != 0 || assetArray.count != ranges.count
+        if asset?.duration.isIndefinite ?? true || isRestartedStream {
             let newPos = self.ranges[destIndex!].startDate.addingTimeInterval(setPosition)
             self.seekToTrigger.onNext(newPos)
             self.baseTimerShift = newPos.timeIntervalSince1970 - self.ranges.first!.startDate.timeIntervalSince1970
