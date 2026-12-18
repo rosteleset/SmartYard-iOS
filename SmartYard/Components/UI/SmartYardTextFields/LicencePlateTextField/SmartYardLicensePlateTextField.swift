@@ -69,6 +69,7 @@ class SmartYardLicensePlateTextField: UITextField, HasDisposeBag {
         licencePlateKeyboard.onCountryChanged = { [weak self] in
             guard let self else { return }
             switch licencePlateKeyboard.currentCountryMode {
+            case .armenia: placeholder = L10n.Settings.ShareCar.armeniaPlatePlaceholder
             case .belarus: placeholder = L10n.Settings.ShareCar.belarusPlatePlaceholder
             default: placeholder = L10n.Settings.ShareCar.platePlaceholder
             }

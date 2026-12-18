@@ -12,7 +12,7 @@ enum LicencePlateValidator {
         switch format {
         case .russia:
             return validateRussia(input)
-        case .belarus:
+        case .belarus, .armenia:
             return validateSevenCharacterPlate(input, format: format)
         case .kazakhstan:
             return validateKazakhstan(input)
@@ -42,7 +42,7 @@ enum LicencePlateValidator {
         return true
     }
     
-    // MARK: - Беларусь
+    // MARK: - Беларусь и Армения
 
     private static func validateSevenCharacterPlate(_ input: String, format: LicensePlateFormat) -> Bool {
         guard input.count <= 7, input.allSatisfy(\.isASCII) else { return false }
@@ -136,8 +136,9 @@ enum LicencePlateValidator {
             default: return (false, false)
             }
 
-        case .belarus:
-            guard length != 0 else { return (true, true) }
+        case .belarus, .armenia:
+            let choiceIndex = format == .armenia ? 2 : 0
+            guard length != choiceIndex else { return (true, true) }
             guard length < 7 else { return (false, false) }
             let expectsLetter = format.letterPositions(in: text).contains(length)
             return (expectsLetter, !expectsLetter)
@@ -174,7 +175,7 @@ enum LicencePlateValidator {
         switch format {
         case .russia:
             return input.count == 8 || input.count == 9 // А123ВС77 или А123ВС197
-        case .belarus:
+        case .belarus, .armenia:
             return input.count == 7 && isValidPartialInput(input, format: format)
         case .kazakhstan:
             return input.count == 8 // 123ABC01

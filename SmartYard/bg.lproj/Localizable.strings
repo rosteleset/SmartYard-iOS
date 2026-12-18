@@ -645,6 +645,7 @@
 "settings.trackedEvents.emptyState" = "No tracked events";
 "settings.trackedEvents.title" = "Tracked events";
 
+"settings.shareCar.armeniaPlatePlaceholder" = "12 AB 345 / 123 AB 45";
 "settings.shareCar.belarusPlatePlaceholder" = "1234 AB-7 / AB 1234-7";
 "settings.shareCar.platePlaceholder" = "М 565 ХВ 68";
 "settings.shareCar.shareAccess" = "Споделете достъп";

@@ -24,7 +24,8 @@ extension String {
     /// Номер без разделителей, в латинице для LPRS.
     var standardizedCarNumber: String {
         let number = latinPlateNumber
-        if LicencePlateValidator.isCompleteInput(number, format: .belarus) {
+        if LicencePlateValidator.isCompleteInput(number, format: .belarus)
+            || LicencePlateValidator.isCompleteInput(number, format: .armenia) {
             return number
         }
         let pattern = #"^[A-Z]\d{3}[A-Z]{2}\d{2,3}$"#
@@ -33,8 +34,8 @@ extension String {
 
     var displayCarNumber: String {
         let number = latinPlateNumber
-        if LicencePlateValidator.isCompleteInput(number, format: .belarus) {
-            return LicencePlateFormatter.format(text: number, format: .belarus)
+        for format in [LicensePlateFormat.belarus, .armenia] where LicencePlateValidator.isCompleteInput(number, format: format) {
+            return LicencePlateFormatter.format(text: number, format: format)
         }
         let russian = normalizedPlateInput(for: .russia)
         guard LicencePlateValidator.isValidPartialInput(russian, format: .russia),

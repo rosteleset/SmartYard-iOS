@@ -17,6 +17,7 @@ final class LicencePlateKeyboardView: PMNibLinkableView {
     // MARK: - Outlets
 
     @IBOutlet private(set) var digitButtons: [UIButton]!
+    @IBOutlet private weak var upperRows: UIStackView!
     @IBOutlet private weak var middleRow: UIStackView!
     @IBOutlet private weak var bottomLetters: UIStackView!
     @IBOutlet private(set) weak var actionButton: UIButton!
@@ -25,8 +26,10 @@ final class LicencePlateKeyboardView: PMNibLinkableView {
     
     // MARK: - Properties
     
+    private let topRow = UIStackView.horizontal(spacing: 6)
+    private var additionalKeys: [UIButton] = []
     private var letterButtons: [UIButton] {
-        let rows: [UIStackView] = [middleRow, bottomLetters]
+        let rows: [UIStackView] = [topRow, middleRow, bottomLetters]
         return rows.flatMap { $0.arrangedSubviews }.compactMap { $0 as? UIButton }.filter { $0 !== deleteButton }
     }
 
@@ -45,8 +48,8 @@ final class LicencePlateKeyboardView: PMNibLinkableView {
     private let keyHeight: CGFloat = 46
 
     override var intrinsicContentSize: CGSize {
-        let rows: CGFloat = 3
-        let height = topMenuAreaHeight + rows * (keyHeight + 6)
+        let rows: CGFloat = currentCountryMode == .armenia ? 4 : 3
+        let height = topMenuAreaHeight + rows * (keyHeight + topRow.spacing)
         return CGSize(width: UIView.noIntrinsicMetric, height: height)
     }
 
@@ -132,21 +135,45 @@ extension LicencePlateKeyboardView {
     }
     
     private func configureLetterRows() {
+        func makeKey() -> UIButton {
+            let button = UIButton(type: .system)
+            button.layer.cornerRadius = 6
+            button.titleLabel?.font = .systemFont(ofSize: 20)
+            return button
+        }
+
+        topRow.distribution = .fillEqually
+        topRow.add((0..<10).map { _ in makeKey() })
+        upperRows.insert(at: 0) { topRow }
+        let rows: [UIStackView] = [middleRow, bottomLetters]
+        for row in rows {
+            for _ in 0..<2 {
+                let key = makeKey()
+                row.insert(at: 0) { key }
+                additionalKeys.append(key)
+            }
+        }
         actionButton.titleLabel?.adjustsFontSizeToFitWidth = true
         actionButton.titleLabel?.minimumScaleFactor = 0.75
         updateLetterKeys()
     }
 
     private func updateLetterKeys() {
-        for (button, letter) in zip(letterButtons, currentCountryMode.keyboardLetters) {
+        let expanded = currentCountryMode == .armenia
+        topRow.isHidden = !expanded
+        additionalKeys.forEach { $0.isHidden = !expanded }
+        let keys = letterButtons.filter { !$0.isHidden && $0.superview?.isHidden == false }
+        for (button, letter) in zip(keys, currentCountryMode.keyboardLetters) {
             button.setTitleForAllStates(String(letter))
         }
+        invalidateIntrinsicContentSize()
     }
 
     private func setConstraints() {
         middleRow.snp.makeConstraints { $0.height.equalTo(keyHeight) }
         digitButtons.first?.snp.makeConstraints { $0.height.equalTo(middleRow) }
         bottomLetters.snp.makeConstraints { $0.height.equalTo(middleRow) }
+        topRow.snp.makeConstraints { $0.height.equalTo(keyHeight).priority(999) }
         bottomLetters.arrangedSubviews.forEach { key in
             key.snp.makeConstraints { $0.width.equalTo(deleteButton).priority(999) }
         }

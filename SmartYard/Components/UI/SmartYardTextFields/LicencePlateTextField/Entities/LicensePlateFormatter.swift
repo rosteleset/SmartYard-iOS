@@ -16,6 +16,14 @@ enum LicencePlateFormatter {
             return formatRussia(chars)
         case .belarus:
             return formatBelarus(chars)
+        case .armenia:
+            let letters = format.letterPositions(in: text)
+            var result = ""
+            for (index, char) in chars.enumerated() {
+                if index == letters.lowerBound || index == letters.upperBound { result.append(" ") }
+                result.append(char)
+            }
+            return result
         case .kazakhstan:
             return formatKazakhstan(chars)
         case .uzbekistan:

@@ -36,7 +36,7 @@
                             <rect key="frame" x="0.0" y="0.0" width="32.666666666666664" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="1">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -54,7 +54,7 @@
                             <rect key="frame" x="38.666666666666671" y="0.0" width="32.666666666666671" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="2">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -70,7 +70,7 @@
                             <rect key="frame" x="77.333333333333329" y="0.0" width="32.666666666666671" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="3">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -86,7 +86,7 @@
                             <rect key="frame" x="116.00000000000001" y="0.0" width="32.666666666666671" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="4">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -102,7 +102,7 @@
                             <rect key="frame" x="154.66666666666666" y="0.0" width="33" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="5">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -118,7 +118,7 @@
                             <rect key="frame" x="193.66666666666666" y="0.0" width="32.666666666666657" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="6">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -134,7 +134,7 @@
                             <rect key="frame" x="232.33333333333334" y="0.0" width="32.666666666666657" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="7">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -150,7 +150,7 @@
                             <rect key="frame" x="271" y="0.0" width="32.666666666666686" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="8">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -166,7 +166,7 @@
                             <rect key="frame" x="309.66666666666669" y="0.0" width="32.666666666666686" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="9">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -182,7 +182,7 @@
                             <rect key="frame" x="348.33333333333331" y="0.0" width="32.666666666666686" height="40"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="8" minY="8" maxX="8" maxY="8"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="0">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -196,14 +196,17 @@
                         </button>
                     </subviews>
                 </stackView>
-                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" distribution="fillEqually" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="HN0-ax-Gsf" userLabel="Letter Buttons">
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Kbd-UP-ROW" userLabel="Upper Letter Rows">
                     <rect key="frame" x="6" y="170" width="381" height="44"/>
+                    <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" distribution="fillEqually" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="HN0-ax-Gsf" userLabel="Letter Buttons">
+                    <rect key="frame" x="0.0" y="0.0" width="381" height="44"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cpM-LV-iZm">
                             <rect key="frame" x="0.0" y="0.0" width="42.333333333333336" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="А">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -219,7 +222,7 @@
                             <rect key="frame" x="48.333333333333329" y="0.0" width="42.333333333333329" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="В">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -235,7 +238,7 @@
                             <rect key="frame" x="96.666666666666671" y="0.0" width="42.333333333333329" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="Е">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -251,7 +254,7 @@
                             <rect key="frame" x="145" y="0.0" width="42.666666666666657" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="К">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -267,7 +270,7 @@
                             <rect key="frame" x="193.66666666666666" y="0.0" width="42.333333333333343" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="М">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -283,7 +286,7 @@
                             <rect key="frame" x="242.00000000000003" y="0.0" width="42.333333333333343" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="Н">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -299,7 +302,7 @@
                             <rect key="frame" x="290.33333333333331" y="0.0" width="42.333333333333314" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="О">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -315,7 +318,7 @@
                             <rect key="frame" x="338.66666666666669" y="0.0" width="42.333333333333314" height="44"/>
                             <color key="backgroundColor" name="keyColor"/>
                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                            <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                            <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="⌫">
                                 <color key="titleColor" name="textKeyColor"/>
@@ -331,6 +334,8 @@
                         </button>
                     </subviews>
                 </stackView>
+                    </subviews>
+                </stackView>
                 <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="CU4-12-poN" userLabel="Letter Buttons With Share Button">
                     <rect key="frame" x="18" y="220" width="357" height="60"/>
                     <subviews>
@@ -341,7 +346,7 @@
                                     <rect key="frame" x="0.0" y="0.0" width="33" height="60"/>
                                     <color key="backgroundColor" name="keyColor"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                                    <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                                    <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" title="Р">
                                         <color key="titleColor" name="textKeyColor"/>
@@ -357,7 +362,7 @@
                                     <rect key="frame" x="39" y="0.0" width="34" height="60"/>
                                     <color key="backgroundColor" name="keyColor"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                                    <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                                    <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" title="С">
                                         <color key="titleColor" name="textKeyColor"/>
@@ -373,7 +378,7 @@
                                     <rect key="frame" x="79" y="0.0" width="33" height="60"/>
                                     <color key="backgroundColor" name="keyColor"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                                    <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                                    <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" title="Т">
                                         <color key="titleColor" name="textKeyColor"/>
@@ -389,7 +394,7 @@
                                     <rect key="frame" x="118" y="0.0" width="33" height="60"/>
                                     <color key="backgroundColor" name="keyColor"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                                    <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                                    <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" title="У">
                                         <color key="titleColor" name="textKeyColor"/>
@@ -405,7 +410,7 @@
                                     <rect key="frame" x="157" y="0.0" width="34" height="60"/>
                                     <color key="backgroundColor" name="keyColor"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
-                                    <inset key="contentEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                                    <inset key="contentEdgeInsets" minX="0" minY="0" maxX="0" maxY="0"/>
                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                     <state key="normal" title="Х">
                                         <color key="titleColor" name="textKeyColor"/>
@@ -443,23 +448,24 @@
             <constraints>
                 <constraint firstItem="CU4-12-poN" firstAttribute="leading" secondItem="Cjl-jm-K0t" secondAttribute="leading" id="9SV-vE-RSZ"/>
                 <constraint firstItem="6y7-8w-Nqc" firstAttribute="trailing" secondItem="Cjl-jm-K0t" secondAttribute="trailing" constant="6" id="Ctm-hO-pAx"/>
-                <constraint firstItem="HN0-ax-Gsf" firstAttribute="leading" secondItem="Cjl-jm-K0t" secondAttribute="leading" id="UZE-tn-k66"/>
+                <constraint firstItem="Kbd-UP-ROW" firstAttribute="leading" secondItem="Cjl-jm-K0t" secondAttribute="leading" id="UZE-tn-k66"/>
                 <constraint firstItem="Cjl-jm-K0t" firstAttribute="top" secondItem="6y7-8w-Nqc" secondAttribute="top" constant="42" id="Yut-T5-oGh"/>
-                <constraint firstItem="CU4-12-poN" firstAttribute="top" secondItem="HN0-ax-Gsf" secondAttribute="bottom" constant="6" id="lQb-Bn-K0u"/>
+                <constraint firstItem="CU4-12-poN" firstAttribute="top" secondItem="Kbd-UP-ROW" secondAttribute="bottom" constant="6" id="lQb-Bn-K0u"/>
                 <constraint firstItem="Cjl-jm-K0t" firstAttribute="leading" secondItem="6y7-8w-Nqc" secondAttribute="leading" constant="6" id="nOu-6b-IyG"/>
                 <constraint firstItem="Cjl-jm-K0t" firstAttribute="trailing" secondItem="CU4-12-poN" secondAttribute="trailing" id="oo5-62-mOH"/>
                 <constraint firstItem="6y7-8w-Nqc" firstAttribute="trailing" secondItem="whV-hg-7v1" secondAttribute="trailing" constant="6" id="s8N-KX-DL2"/>
-                <constraint firstItem="Cjl-jm-K0t" firstAttribute="trailing" secondItem="HN0-ax-Gsf" secondAttribute="trailing" id="sAc-IA-aEh"/>
+                <constraint firstItem="Cjl-jm-K0t" firstAttribute="trailing" secondItem="Kbd-UP-ROW" secondAttribute="trailing" id="sAc-IA-aEh"/>
                 <constraint firstItem="whV-hg-7v1" firstAttribute="top" secondItem="6y7-8w-Nqc" secondAttribute="top" constant="6" id="teN-T6-lT7"/>
                 <constraint firstItem="whV-hg-7v1" firstAttribute="height" secondItem="nil" secondAttribute="notAnAttribute" constant="30" id="uz1-Pf-FAw"/>
                 <constraint firstItem="whV-hg-7v1" firstAttribute="width" secondItem="nil" secondAttribute="notAnAttribute" constant="46" id="xJG-2y-Wti"/>
                 <constraint firstItem="6y7-8w-Nqc" firstAttribute="bottom" secondItem="CU4-12-poN" secondAttribute="bottom" constant="6" id="seW-Gv-U8E"/>
-                <constraint firstItem="HN0-ax-Gsf" firstAttribute="top" secondItem="Cjl-jm-K0t" secondAttribute="bottom" constant="6" id="zBa-lW-vO1"/>
+                <constraint firstItem="Kbd-UP-ROW" firstAttribute="top" secondItem="Cjl-jm-K0t" secondAttribute="bottom" constant="6" id="zBa-lW-vO1"/>
             </constraints>
             <nil key="simulatedTopBarMetrics"/>
             <nil key="simulatedBottomBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
+                <outlet property="upperRows" destination="Kbd-UP-ROW" id="Kbd-Up-Out"/>
                 <outlet property="middleRow" destination="HN0-ax-Gsf" id="Kbd-Md-Out"/>
                 <outlet property="bottomLetters" destination="V9e-6n-5v7" id="Kbd-Lo-Out"/>
                 <outlet property="actionButton" destination="UPb-sA-rMc" id="rhR-6a-zaO"/>

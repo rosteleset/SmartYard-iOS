@@ -152,7 +152,9 @@ final class LicensePlateAccessTests: XCTestCase {
     func testKeyboardAcceptsBothOrdersAndDeletesSeparators() {
         let samples: [(LicensePlateFormat, String)] = [
             (.belarus, "1234 AI-7"),
-            (.belarus, "IK 0001-2")
+            (.belarus, "IK 0001-2"),
+            (.armenia, "12 AB 345"),
+            (.armenia, "123 ZZ 45")
         ]
         for (format, display) in samples {
             let number = LicencePlateFormatter.unformat(text: display)
@@ -160,7 +162,7 @@ final class LicensePlateAccessTests: XCTestCase {
             for character in number {
                 let raw = LicencePlateFormatter.unformat(text: text)
                 let keys = LicencePlateValidator.allowedCharacters(for: raw, format: format)
-                let either = raw.isEmpty
+                let either = format == .armenia ? raw.count == 2 : raw.isEmpty
                 XCTAssertEqual(keys.letters, either || character.isLetter)
                 XCTAssertEqual(keys.digits, either || character.isNumber)
                 XCTAssertFalse(LicencePlateValidator.isCompleteInput(raw, format: format))
@@ -180,6 +182,33 @@ final class LicensePlateAccessTests: XCTestCase {
                 XCTAssertFalse(text.hasSuffix("-") || text.hasSuffix(" "))
             }
         }
+    }
+
+    func testArmenianAlphabetAndNumberValidation() {
+        let letters = LicensePlateFormat.armenia.keyboardLetters
+        XCTAssertEqual(letters.count, 26)
+        XCTAssertEqual(Set(letters), Set("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+        for letter in letters {
+            XCTAssertTrue(LicencePlateValidator.isCompleteInput("12\(letter)Q345", format: .armenia))
+        }
+        for number in ["12AB34", "12A3456", "1234AB5", "12AB3456", "12ԱԲ345", "12AB٣٤٥"] {
+            XCTAssertFalse(LicencePlateValidator.isCompleteInput(number, format: .armenia), number)
+        }
+        XCTAssertEqual("12 ав 345".normalizedPlateInput(for: .armenia), "12AB345")
+        XCTAssertEqual("123 zz 45".standardizedCarNumber, "123ZZ45")
+    }
+
+    func testArmenianPassUsesCountryOnSaveAndRemoval() throws {
+        let api = APIWrapper()
+        let car = AllowedCar(rawNumber: "123 zz 45", countryCode: "AM")
+        XCTAssertEqual(car.inputFormat, .armenia)
+        XCTAssertEqual(car.displayedNumber, "123 ZZ 45")
+        _ = try value(api.saveAllowedCar(car, trackingEnabled: false, replacing: nil, flatId: flatId))
+        XCTAssertEqual(api.addedRequest?.number, "123ZZ45")
+        XCTAssertEqual(api.addedRequest?.countryCode, "am")
+        _ = try value(api.removeAllowedCar(car, forFlatId: flatId))
+        XCTAssertEqual(api.removedRequest?.number, "123ZZ45")
+        XCTAssertEqual(api.removedRequest?.countryCode, "am")
     }
 
     func testBelarusAlphabetAndPastedNumbers() {
