@@ -29,7 +29,11 @@ struct AllowedCar: Hashable {
         self.watcherId = watcherId
     }
 
-    var displayedNumber: String { countryCode == "ru" ? rawNumber.displayCarNumber : rawNumber }
+    var inputFormat: LicensePlateFormat? {
+        LicensePlateFormat.keyboardFormats.first { $0.countryCode == countryCode }
+    }
+
+    var displayedNumber: String { inputFormat == nil ? rawNumber : rawNumber.displayCarNumber }
     var apiNumber: String { rawNumber.standardizedCarNumber }
     var identity: String { countryCode + ":" + apiNumber }
     var validity: LicensePlateValidity { .init(validFrom: validFrom, validTo: validTo) }

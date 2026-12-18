@@ -149,8 +149,72 @@ final class LicensePlateAccessTests: XCTestCase {
         XCTAssertNil(api.addedRequest?.countryCode)
     }
 
-    func testForeignRemovalDoesNotSendWrongCountryRequest() {
+    func testKeyboardAcceptsBothOrdersAndDeletesSeparators() {
+        let samples: [(LicensePlateFormat, String)] = [
+            (.belarus, "1234 AI-7"),
+            (.belarus, "IK 0001-2")
+        ]
+        for (format, display) in samples {
+            let number = LicencePlateFormatter.unformat(text: display)
+            var text = ""
+            for character in number {
+                let raw = LicencePlateFormatter.unformat(text: text)
+                let keys = LicencePlateValidator.allowedCharacters(for: raw, format: format)
+                let either = raw.isEmpty
+                XCTAssertEqual(keys.letters, either || character.isLetter)
+                XCTAssertEqual(keys.digits, either || character.isNumber)
+                XCTAssertFalse(LicencePlateValidator.isCompleteInput(raw, format: format))
+                let updated = raw + String(character)
+                XCTAssertTrue(LicencePlateValidator.isValidPartialInput(updated, format: format))
+                text = LicencePlateFormatter.format(text: updated, format: format)
+            }
+            XCTAssertEqual(text, display)
+            XCTAssertTrue(LicencePlateValidator.isCompleteInput(number, format: format))
+            let keys = LicencePlateValidator.allowedCharacters(for: number, format: format)
+            XCTAssertFalse(keys.letters || keys.digits)
+            while !text.isEmpty {
+                let raw = String(LicencePlateFormatter.unformat(text: text).dropLast())
+                XCTAssertTrue(LicencePlateValidator.isValidPartialInput(raw, format: format))
+                text = LicencePlateFormatter.format(text: raw, format: format)
+                XCTAssertEqual(LicencePlateFormatter.unformat(text: text), raw)
+                XCTAssertFalse(text.hasSuffix("-") || text.hasSuffix(" "))
+            }
+        }
+    }
+
+    func testBelarusAlphabetAndPastedNumbers() {
+        XCTAssertEqual(Set(LicensePlateFormat.belarus.keyboardLetters), Set("ABCEHIKMOPTX"))
+        for number in ["1234AY7", "1234ZZ7", "YB12345", "1234AB77", "123AB77", "A123BC7", "1234AB"] {
+            XCTAssertFalse(LicencePlateValidator.isCompleteInput(number, format: .belarus), number)
+        }
+        XCTAssertEqual("1234 аі-7".normalizedPlateInput(for: .belarus), "1234AI7")
+        XCTAssertEqual("ік 0001-2".normalizedPlateInput(for: .belarus), "IK00012")
+        XCTAssertEqual("a 123 bc 197".normalizedPlateInput(for: .russia), "А123ВС197")
+        XCTAssertEqual(AllowedCar(rawNumber: "A123BC77").displayedNumber, "А 123 ВС 77")
+    }
+
+    func testBelarusPassUsesCountryOnSaveRefreshTrackingAndRemoval() throws {
         let api = APIWrapper()
+        let data = Data(#"{"plateNumber":"AI12347","countryCode":"BY"}"#.utf8)
+        api.plates = [try JSONDecoder().decode(APILicensePlate.self, from: data)]
+        let car = AllowedCar(rawNumber: "АІ 1234-7", countryCode: "by")
+        let result = try value(api.saveAllowedCar(car, trackingEnabled: true, replacing: nil, flatId: flatId))
+        XCTAssertEqual(api.addedRequest?.requestParameters["countryCode"] as? String, "by")
+        XCTAssertEqual(api.addedRequest?.number, "AI12347")
+        XCTAssertEqual(api.watchers.first?.eventDetail, "AI12347")
+        let refreshed = try XCTUnwrap(result.cars?.first)
+        XCTAssertEqual(refreshed.identity, car.identity)
+        XCTAssertEqual(refreshed.displayedNumber, "AI 1234-7")
+        XCTAssertEqual(refreshed.inputFormat, .belarus)
+        XCTAssertEqual(refreshed.watcherId, 100)
+        _ = try value(api.removeAllowedCar(refreshed, forFlatId: flatId))
+        XCTAssertEqual(api.removedRequest?.requestParameters["countryCode"] as? String, "by")
+        XCTAssertEqual(api.removedRequest?.number, "AI12347")
+    }
+
+    func testLegacyRemovalDoesNotSendWrongCountryRequest() {
+        let api = APIWrapper()
+        api.accessService.lprsVersion = .legacy
         XCTAssertThrowsError(try value(api.removeAllowedCar(AllowedCar(rawNumber: "1234AB7", countryCode: "by"), forFlatId: flatId)))
         XCTAssertTrue(api.calls.isEmpty)
     }

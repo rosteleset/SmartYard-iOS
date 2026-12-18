@@ -13,7 +13,7 @@ enum LicencePlateValidator {
         case .russia:
             return validateRussia(input)
         case .belarus:
-            return validateBelarus(input)
+            return validateSevenCharacterPlate(input, format: format)
         case .kazakhstan:
             return validateKazakhstan(input)
         case .uzbekistan:
@@ -42,31 +42,16 @@ enum LicencePlateValidator {
         return true
     }
     
-    // MARK: - Беларусь: 1234 АВ-7 (цифры, пробел, буквы, дефис, цифра)
-    // swiftlint:disable cyclomatic_complexity
-    private static func validateBelarus(_ input: String) -> Bool {
-        let chars = Array(input.uppercased())
-        
-        for (index, char) in chars.enumerated() {
-            switch index {
-            case 0...3:
-                if !char.isNumber { return false }
-            case 4:
-                if char != " " { return false }
-            case 5, 6:
-                if !isCyrillicLetter(char) { return false }
-            case 7:
-                if char != "-" { return false }
-            case 8:
-                if !char.isNumber { return false }
-            default:
-                return false
-            }
+    // MARK: - Беларусь
+
+    private static func validateSevenCharacterPlate(_ input: String, format: LicensePlateFormat) -> Bool {
+        guard input.count <= 7, input.allSatisfy(\.isASCII) else { return false }
+        let letters = format.letterPositions(in: input)
+        return input.uppercased().enumerated().allSatisfy { index, character in
+            letters.contains(index) ? format.keyboardLetters.contains(character) : character.isNumber
         }
-        return true
     }
-    // swiftlint:enable cyclomatic_complexity
-    
+
     // MARK: - Казахстан: 123ABC01
     private static func validateKazakhstan(_ input: String) -> Bool {
         let chars = Array(input.uppercased())
@@ -126,8 +111,7 @@ enum LicencePlateValidator {
 
     // MARK: - Поддержка кириллицы и латиницы
     private static func isCyrillicLetter(_ char: Character) -> Bool {
-        let allowed = "АВЕКМНОРСТУХ"
-        return allowed.contains(char)
+        return LicensePlateFormat.russia.keyboardLetters.contains(char)
     }
 
     private static func isLatinLetter(_ char: Character) -> Bool {
@@ -153,14 +137,10 @@ enum LicencePlateValidator {
             }
 
         case .belarus:
-            switch length {
-            case 0...3: return (false, true)   // 1234
-            case 4: return (false, false)      // пробел, мы вставим сами
-            case 5, 6: return (true, false)    // АВ
-            case 7: return (false, false)      // дефис
-            case 8: return (false, true)       // 7
-            default: return (false, false)
-            }
+            guard length != 0 else { return (true, true) }
+            guard length < 7 else { return (false, false) }
+            let expectsLetter = format.letterPositions(in: text).contains(length)
+            return (expectsLetter, !expectsLetter)
 
         case .kazakhstan:
             switch length {
@@ -195,7 +175,7 @@ enum LicencePlateValidator {
         case .russia:
             return input.count == 8 || input.count == 9 // А123ВС77 или А123ВС197
         case .belarus:
-            return input.count == 9 // 1234 АВ-7 → 9 символов
+            return input.count == 7 && isValidPartialInput(input, format: format)
         case .kazakhstan:
             return input.count == 8 // 123ABC01
         case .uzbekistan:

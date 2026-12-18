@@ -441,13 +441,13 @@
             <viewLayoutGuide key="safeArea" id="6y7-8w-Nqc"/>
             <color key="backgroundColor" name="boardColor"/>
             <constraints>
-                <constraint firstItem="CU4-12-poN" firstAttribute="leading" secondItem="Cjl-jm-K0t" secondAttribute="leading" constant="12" id="9SV-vE-RSZ"/>
+                <constraint firstItem="CU4-12-poN" firstAttribute="leading" secondItem="Cjl-jm-K0t" secondAttribute="leading" id="9SV-vE-RSZ"/>
                 <constraint firstItem="6y7-8w-Nqc" firstAttribute="trailing" secondItem="Cjl-jm-K0t" secondAttribute="trailing" constant="6" id="Ctm-hO-pAx"/>
                 <constraint firstItem="HN0-ax-Gsf" firstAttribute="leading" secondItem="Cjl-jm-K0t" secondAttribute="leading" id="UZE-tn-k66"/>
                 <constraint firstItem="Cjl-jm-K0t" firstAttribute="top" secondItem="6y7-8w-Nqc" secondAttribute="top" constant="42" id="Yut-T5-oGh"/>
                 <constraint firstItem="CU4-12-poN" firstAttribute="top" secondItem="HN0-ax-Gsf" secondAttribute="bottom" constant="6" id="lQb-Bn-K0u"/>
                 <constraint firstItem="Cjl-jm-K0t" firstAttribute="leading" secondItem="6y7-8w-Nqc" secondAttribute="leading" constant="6" id="nOu-6b-IyG"/>
-                <constraint firstItem="Cjl-jm-K0t" firstAttribute="trailing" secondItem="CU4-12-poN" secondAttribute="trailing" constant="12" id="oo5-62-mOH"/>
+                <constraint firstItem="Cjl-jm-K0t" firstAttribute="trailing" secondItem="CU4-12-poN" secondAttribute="trailing" id="oo5-62-mOH"/>
                 <constraint firstItem="6y7-8w-Nqc" firstAttribute="trailing" secondItem="whV-hg-7v1" secondAttribute="trailing" constant="6" id="s8N-KX-DL2"/>
                 <constraint firstItem="Cjl-jm-K0t" firstAttribute="trailing" secondItem="HN0-ax-Gsf" secondAttribute="trailing" id="sAc-IA-aEh"/>
                 <constraint firstItem="whV-hg-7v1" firstAttribute="top" secondItem="6y7-8w-Nqc" secondAttribute="top" constant="6" id="teN-T6-lT7"/>
@@ -460,10 +460,11 @@
             <nil key="simulatedBottomBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
+                <outlet property="middleRow" destination="HN0-ax-Gsf" id="Kbd-Md-Out"/>
+                <outlet property="bottomLetters" destination="V9e-6n-5v7" id="Kbd-Lo-Out"/>
                 <outlet property="actionButton" destination="UPb-sA-rMc" id="rhR-6a-zaO"/>
                 <outlet property="countryButton" destination="whV-hg-7v1" id="nHF-rV-KRt"/>
                 <outlet property="deleteButton" destination="lHp-9y-hVA" id="g3K-M5-7lr"/>
-                <outletCollection property="letterButtons" destination="LCe-ht-nw6" collectionClass="NSMutableArray" id="ANB-hp-DOj"/>
                 <outletCollection property="digitButtons" destination="skS-i1-0TT" collectionClass="NSMutableArray" id="z4F-E2-FCY"/>
                 <outletCollection property="digitButtons" destination="4rg-x0-aSR" collectionClass="NSMutableArray" id="wEz-9V-odx"/>
                 <outletCollection property="digitButtons" destination="72z-K4-fUO" collectionClass="NSMutableArray" id="Uxo-QH-yTq"/>
@@ -474,18 +475,6 @@
                 <outletCollection property="digitButtons" destination="zdQ-eL-7nT" collectionClass="NSMutableArray" id="fr4-Zc-Goe"/>
                 <outletCollection property="digitButtons" destination="25C-fF-AwM" collectionClass="NSMutableArray" id="MuX-a5-Kd8"/>
                 <outletCollection property="digitButtons" destination="s3D-Us-tUB" collectionClass="NSMutableArray" id="FVm-In-Phi"/>
-                <outletCollection property="letterButtons" destination="cpM-LV-iZm" collectionClass="NSMutableArray" id="5uy-lw-gPS"/>
-                <outletCollection property="letterButtons" destination="qv6-TM-L0q" collectionClass="NSMutableArray" id="ZH5-pJ-T4s"/>
-                <outletCollection property="letterButtons" destination="QF2-es-XRn" collectionClass="NSMutableArray" id="Ohc-HI-bMP"/>
-                <outletCollection property="letterButtons" destination="8fu-UR-8dN" collectionClass="NSMutableArray" id="g7h-Dr-4oU"/>
-                <outletCollection property="letterButtons" destination="xgs-d0-D5p" collectionClass="NSMutableArray" id="g5f-HU-EjW"/>
-                <outletCollection property="letterButtons" destination="9Vj-Bk-ag0" collectionClass="NSMutableArray" id="LjN-dS-7CO"/>
-                <outletCollection property="letterButtons" destination="rnH-MQ-bFD" collectionClass="NSMutableArray" id="SB4-oB-VWA"/>
-                <outletCollection property="letterButtons" destination="YsC-cR-0ii" collectionClass="NSMutableArray" id="zxA-Ot-IKb"/>
-                <outletCollection property="letterButtons" destination="ZcE-cf-uDw" collectionClass="NSMutableArray" id="JSP-ZH-Sr5"/>
-                <outletCollection property="letterButtons" destination="8F6-J7-tyD" collectionClass="NSMutableArray" id="0Kx-j5-N8P"/>
-                <outletCollection property="letterButtons" destination="oRh-t0-3HT" collectionClass="NSMutableArray" id="biy-ss-eke"/>
-                <outletCollection property="letterButtons" destination="LCe-ht-nw6" collectionClass="NSMutableArray" id="geR-qW-kfg"/>
             </connections>
             <point key="canvasLocation" x="-101.5267175572519" y="52.112676056338032"/>
         </view>

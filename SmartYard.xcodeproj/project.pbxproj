@@ -854,6 +854,9 @@
 		13689FB1031120614E0ACBA9 /* LicensePlateAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A72738A5DCE0C6BF0087A20 /* LicensePlateAccess.swift */; };
 		2A863845CB883FAD31CEB66A /* LicensePlateAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A72738A5DCE0C6BF0087A20 /* LicensePlateAccess.swift */; };
 		4442E89977744B70A24512C3 /* L10n+Generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF9A1D42F79E10000C0D001 /* L10n+Generated.swift */; };
+		D110BE110000000000000001 /* LicensePlateFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B13F98C2E26DC1F00D79571 /* LicensePlateFormat.swift */; };
+		D110BE110000000000000002 /* LicencePlateValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2ACD4F2E1EE6040067438F /* LicencePlateValidator.swift */; };
+		D110BE110000000000000003 /* LicensePlateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBEC5A52E279849003A33B6 /* LicensePlateFormatter.swift */; };
 		5853448F6F73637F005BCA3C /* LicensePlateAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4FAF44AD3C4F605AB41840 /* LicensePlateAccessTests.swift */; };
 		5CA03CAF7EDFB5A441A2D212 /* AllowedCar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA6EA5B2DF9A86000CDA2DA /* AllowedCar.swift */; };
 		62F5BBA5EC0C41EC94E983F6 /* LicensePlateSaveResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9121DD7E1EEA67220F38CA5 /* LicensePlateSaveResult.swift */; };
@@ -7421,6 +7424,9 @@
 				BAEBF34CA111B8D5916B4042 /* APIWrapper+LPRS.swift in Sources */,
 				02F46593859B9164AED5C5D9 /* L10n.swift in Sources */,
 				4442E89977744B70A24512C3 /* L10n+Generated.swift in Sources */,
+				D110BE110000000000000001 /* LicensePlateFormat.swift in Sources */,
+				D110BE110000000000000002 /* LicencePlateValidator.swift in Sources */,
+				D110BE110000000000000003 /* LicensePlateFormatter.swift in Sources */,
 				5853448F6F73637F005BCA3C /* LicensePlateAccessTests.swift in Sources */,
 				0F892902529AFC01A7464E8C /* LicensePlateAPITestSupport.swift in Sources */,
 			);

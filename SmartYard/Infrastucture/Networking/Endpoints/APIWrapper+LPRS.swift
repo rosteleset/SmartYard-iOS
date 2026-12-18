@@ -61,7 +61,7 @@ extension APIWrapper {
             .mapToOptional()
     }
     
-    func removeLicensePlate(withNumber number: String, forFlatId flatId: Int) -> Single<Void?> {
+    func removeLicensePlate(withNumber number: String, forFlatId flatId: Int, countryCode: String? = nil) -> Single<Void?> {
         guard let accessToken = accessService.accessToken else {
             return .error(NSError.APIWrapperError.accessTokenMissingError)
         }
@@ -69,7 +69,8 @@ extension APIWrapper {
         let request = RemoveLicensePlateRequest(
             accessToken: accessToken,
             flatId: flatId,
-            number: number
+            number: number,
+            countryCode: countryCode
         )
         Logger.logDebug("Request data: \(String(describing: request))")
         
@@ -131,12 +132,15 @@ extension APIWrapper {
     }
 
     func removeAllowedCar(_ car: AllowedCar, forFlatId flatId: Int) -> Single<Void?> {
-        // The current removeNumber contract validates Russian numbers and does not accept
-        // a country code. Never claim a foreign pass was deleted by deleting a different key.
-        guard car.countryCode == "ru" else {
+        let isTimed = accessService.lprsVersion == .timed
+        guard car.countryCode == "ru" || (isTimed && car.inputFormat != nil) else {
             return .error(LicensePlateAccessError.unsupportedCountryRemoval)
         }
-        return removeLicensePlate(withNumber: car.apiNumber, forFlatId: flatId)
+        return removeLicensePlate(
+            withNumber: car.apiNumber,
+            forFlatId: flatId,
+            countryCode: isTimed ? car.countryCode : nil
+        )
     }
 
     func saveAllowedCar(

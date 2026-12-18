@@ -30,7 +30,7 @@ class SmartYardLicensePlateTextField: UITextField, HasDisposeBag {
 
     var hasCompleteNumber: Bool {
         LicencePlateValidator.isCompleteInput(
-            LicencePlateFormatter.unformat(text: text ?? ""),
+            rawText,
             format: licencePlateKeyboard.currentCountryMode
         )
     }
@@ -41,82 +41,57 @@ class SmartYardLicensePlateTextField: UITextField, HasDisposeBag {
 
     func setFormConfirmationAllowed(_ allowed: Bool) {
         formConfirmationAllowed = allowed
-        updateKeyboardKeys(for: LicencePlateFormatter.unformat(text: text ?? ""))
+        updateKeyboardKeys(for: rawText)
     }
 
-    func configure(number: String) {
-        let rawText = LicencePlateFormatter.unformat(text: number.displayCarNumber)
-        text = LicencePlateFormatter.format(text: rawText, format: licencePlateKeyboard.currentCountryMode)
-        updateKeyboardKeys(for: rawText)
-        sendActions(for: .editingChanged)
+    func setAvailableFormats(_ formats: [LicensePlateFormat]) {
+        licencePlateKeyboard.setAvailableFormats(formats)
+        if let first = formats.first, !formats.contains(licencePlateKeyboard.currentCountryMode), rawText.isEmpty {
+            licencePlateKeyboard.selectCountry(first)
+        }
+    }
+
+    func configure(number: String, format: LicensePlateFormat) {
+        licencePlateKeyboard.selectCountry(format)
+        applyInput(number.normalizedPlateInput(for: format))
     }
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+        delegate = self
         bind()
-        
-        self.delegate = self
     }
-    
+
+    private var rawText: String { LicencePlateFormatter.unformat(text: text ?? "") }
+
     private func bind() {
         updateKeyboardKeys(for: "")
-        
-        self.rx
-            .controlEvent(.editingChanged)
-            .withLatestFrom(self.rx.text.orEmpty)
-            .bind { [weak self] text in
-                guard let self else { return }
-                guard LicencePlateValidator.isValidPartialInput(
-                    LicencePlateFormatter.unformat(text: text),
-                    format: self.licencePlateKeyboard.currentCountryMode
-                ) else {
-                    self.text = String(text.dropLast())
-                    return
-                }
+        licencePlateKeyboard.onCountryChanged = { [weak self] in
+            guard let self else { return }
+            switch licencePlateKeyboard.currentCountryMode {
+            case .belarus: placeholder = L10n.Settings.ShareCar.belarusPlatePlaceholder
+            default: placeholder = L10n.Settings.ShareCar.platePlaceholder
             }
-            .disposed(by: disposeBag)
-        
+            applyInput("")
+        }
         licencePlateKeyboard.onKeyPressed = { [weak self] key in
             guard let self else { return }
-
-            let rawText = LicencePlateFormatter.unformat(text: self.text ?? "")
-            let newRawText = rawText + key
-
-            if LicencePlateValidator.isValidPartialInput(
-                newRawText,
-                format: licencePlateKeyboard.currentCountryMode
-            ) {
-                let formattedText = LicencePlateFormatter.format(
-                    text: newRawText,
-                    format: licencePlateKeyboard.currentCountryMode
-                )
-                self.text = formattedText
-                
-                self.updateKeyboardKeys(for: newRawText)
-                self.sendActions(for: .editingChanged)
-            }
+            applyInput(rawText + key)
         }
-
         licencePlateKeyboard.onDeletePressed = { [weak self] in
-            guard let self else { return }
-
-            let rawText = LicencePlateFormatter.unformat(text: self.text ?? "")
-            guard !rawText.isEmpty else { return }
-
-            let newRawText = String(rawText.dropLast())
-
-            let formattedText = LicencePlateFormatter.format(
-                text: newRawText,
-                format: licencePlateKeyboard.currentCountryMode
-            )
-            self.text = formattedText
-            
-            self.updateKeyboardKeys(for: newRawText)
-            self.sendActions(for: .editingChanged)
+            guard let self, !rawText.isEmpty else { return }
+            applyInput(String(rawText.dropLast()))
         }
-        
     }
-    
+
+    private func applyInput(_ input: String) {
+        let format = licencePlateKeyboard.currentCountryMode
+        guard LicencePlateValidator.isValidPartialInput(input, format: format) else { return }
+        text = LicencePlateFormatter.format(text: input, format: format)
+        updateKeyboardKeys(for: input)
+        sendActions(for: .editingChanged)
+    }
+
     private func updateKeyboardKeys(for rawText: String) {
         let allowed = LicencePlateValidator.allowedCharacters(
             for: rawText,
@@ -140,7 +115,12 @@ extension SmartYardLicensePlateTextField: UITextFieldDelegate {
         shouldChangeCharactersIn range: NSRange,
         replacementString string: String
     ) -> Bool {
-        return true
+        let current = textField.text ?? ""
+        guard let selection = Range(range, in: current) else { return false }
+        let updated = current.replacingCharacters(in: selection, with: string)
+        let input = updated.normalizedPlateInput(for: licencePlateKeyboard.currentCountryMode)
+        applyInput(input)
+        return false
     }
     
 }

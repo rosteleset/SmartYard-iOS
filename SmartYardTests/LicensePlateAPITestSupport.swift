@@ -46,8 +46,9 @@ final class LicensePlateTestProvider {
                 try api.record("add")
                 api.addedRequest = request
                 value = ()
-            case .removeLicensePlate:
+            case .removeLicensePlate(let request):
                 try api.record("remove")
+                api.removedRequest = request
                 value = ()
             }
             return .just(LicensePlateTestResponse(value: value))
@@ -80,6 +81,7 @@ final class APIWrapper {
     var legacyPlates: [String] = []
     var watchers: [APITrackedEvent] = []
     var addedRequest: AddLicensePlateRequest?
+    var removedRequest: RemoveLicensePlateRequest?
 
     func record(_ name: String) throws {
         calls.append(name)

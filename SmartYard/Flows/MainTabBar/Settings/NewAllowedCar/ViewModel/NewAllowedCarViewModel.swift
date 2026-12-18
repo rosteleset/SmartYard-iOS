@@ -74,7 +74,7 @@ final class NewAllowedCarViewModel: BaseViewModel {
         )
             .map { car, formats, timed, loading, saved in
                 guard let car, !loading, !saved else { return false }
-                guard timed else { return true }
+                guard timed else { return car.countryCode == "ru" }
                 return formats?.contains {
                     $0.countryCode.lowercased() == car.countryCode && $0.matches(car.apiNumber)
                 } ?? false
@@ -98,6 +98,12 @@ final class NewAllowedCarViewModel: BaseViewModel {
             supportsTimedAccess: timedAccess,
             supportsTracking: trackingSupported,
             formatsUnavailable: formatsUnavailable.asDriver(),
+            availableFormats: formats.map { formats in
+                let supported = LicensePlateFormat.keyboardFormats.filter { format in
+                    formats?.contains { $0.countryCode.lowercased() == format.countryCode } == true
+                }
+                return supported.isEmpty ? [.russia] : supported
+            },
             unsupportedNumber: unsupportedNumber
         )
     }
@@ -185,6 +191,7 @@ extension NewAllowedCarViewModel {
         let supportsTimedAccess: Driver<Bool>
         let supportsTracking: Driver<Bool>
         let formatsUnavailable: Driver<Bool>
+        let availableFormats: Driver<[LicensePlateFormat]>
         let unsupportedNumber: Driver<Bool>
     }
 }

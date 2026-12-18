@@ -96,12 +96,10 @@ final class NewAllowedCarViewController: BaseViewController {
         showsSettings.accept(viewModel.originalCar != nil)
         bind()
         if let car = viewModel.originalCar {
-            if car.countryCode == "ru" {
-                textField.configure(number: car.rawNumber)
+            if let format = car.inputFormat {
+                textField.configure(number: car.rawNumber, format: format)
             } else {
                 textField.text = car.displayedNumber
-                // Sesame's current keyboard supports RU entry. Keep foreign identifiers
-                // intact while allowing their period and tracking settings to be edited.
                 textField.isEnabled = false
             }
         }
@@ -221,6 +219,11 @@ extension NewAllowedCarViewController {
                 owner.retryFormatsButton.isEnabled = !loading
             }
             .disposed(by: disposeBag)
+        output.availableFormats
+            .drive(with: self) { owner, formats in
+                owner.textField.setAvailableFormats(formats)
+            }
+            .disposed(by: disposeBag)
         output.unsupportedNumber
             .drive(with: self) { owner, unsupported in
                 owner.numberError.isHidden = !unsupported
@@ -281,16 +284,15 @@ extension NewAllowedCarViewController {
 
     private func updateDraft() {
         let original = viewModel.originalCar
-        let foreignCar = original.flatMap { $0.countryCode != "ru" ? $0 : nil }
-        let fixedForeignNumber = foreignCar != nil
-        guard fixedForeignNumber || textField.hasCompleteNumber else {
+        let fixedCar = textField.isEnabled ? nil : original
+        guard fixedCar != nil || textField.hasCompleteNumber else {
             draftCar.accept(nil)
             return
         }
         let period = validity
         draftCar.accept(AllowedCar(
-            rawNumber: foreignCar?.rawNumber ?? LicencePlateFormatter.unformat(text: textField.text ?? ""),
-            countryCode: foreignCar?.countryCode ?? textField.countryCode,
+            rawNumber: fixedCar?.rawNumber ?? LicencePlateFormatter.unformat(text: textField.text ?? ""),
+            countryCode: fixedCar?.countryCode ?? textField.countryCode,
             validFrom: period.validFrom,
             validTo: period.validTo,
             watcherId: original?.watcherId

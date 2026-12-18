@@ -10,17 +10,17 @@ struct RemoveLicensePlateRequest {
     
     let accessToken: String
     let flatId: Int
-    let number: String // License plate number (ENGLISH)
+    let number: String
+    let countryCode: String?
     
 }
 
 extension RemoveLicensePlateRequest {
     
     var requestParameters: [String: Any] {
-        return [
-            "flatId": flatId,
-            "number": number
-        ]
+        var parameters: [String: Any] = ["flatId": flatId, "number": number]
+        parameters["countryCode"] = countryCode
+        return parameters
     }
     
 }

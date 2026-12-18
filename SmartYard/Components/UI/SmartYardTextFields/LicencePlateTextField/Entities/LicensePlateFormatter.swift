@@ -40,12 +40,13 @@ enum LicencePlateFormatter {
         return result
     }
 
-    // MARK: Беларусь: 1234 АВ-7
+    // MARK: Беларусь: 1234 AB-7 или AB 1234-7
     private static func formatBelarus(_ chars: [Character]) -> String {
+        let spaceIndex = chars.first?.isLetter == true ? 2 : 4
         var result = ""
         for (index, char) in chars.enumerated() {
-            if index == 4 { result.append(" ") }
-            if index == 7 { result.append("-") }
+            if index == spaceIndex { result.append(" ") }
+            if index == 6 { result.append("-") }
             result.append(char)
         }
         return result

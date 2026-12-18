@@ -912,6 +912,7 @@ extension L10n {
         }
 
         enum ShareCar {
+            static let belarusPlatePlaceholder = tr("settings.shareCar.belarusPlatePlaceholder")
             static let platePlaceholder = tr("settings.shareCar.platePlaceholder")
             static let shareAccess = tr("settings.shareCar.shareAccess")
             static let subtitle = tr("settings.shareCar.subtitle")

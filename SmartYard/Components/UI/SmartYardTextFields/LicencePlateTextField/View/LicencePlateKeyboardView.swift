@@ -8,6 +8,7 @@
 
 import UIKit
 import PMNibLinkableView
+import SnapKit
 import RxSwift
 import RxCocoa
 
@@ -16,39 +17,39 @@ final class LicencePlateKeyboardView: PMNibLinkableView {
     // MARK: - Outlets
 
     @IBOutlet private(set) var digitButtons: [UIButton]!
-    @IBOutlet private(set) var letterButtons: [UIButton]!
+    @IBOutlet private weak var middleRow: UIStackView!
+    @IBOutlet private weak var bottomLetters: UIStackView!
     @IBOutlet private(set) weak var actionButton: UIButton!
     @IBOutlet private(set) weak var deleteButton: UIButton!
     @IBOutlet private(set) weak var countryButton: UIButton!
     
     // MARK: - Properties
     
+    private var letterButtons: [UIButton] {
+        let rows: [UIStackView] = [middleRow, bottomLetters]
+        return rows.flatMap { $0.arrangedSubviews }.compactMap { $0 as? UIButton }.filter { $0 !== deleteButton }
+    }
+
     private var allButtons: [UIButton] {
         letterButtons + digitButtons + [deleteButton, actionButton]
     }
         
     var onDeletePressed: (() -> Void)?
     var onKeyPressed: ((String) -> Void)?
+    var onCountryChanged: (() -> Void)?
+
+    private var availableFormats: [LicensePlateFormat] = [.russia]
     
     private(set) var currentCountryMode: LicensePlateFormat = .russia
     private let topMenuAreaHeight: CGFloat = 42
-    private let letterExtraHeight: CGFloat = 4
-    private let baseKeyboardHeightRatio: CGFloat = 0.22
-    private let maxDigitButtonHeight: CGFloat = 44
-    
+    private let keyHeight: CGFloat = 46
+
     override var intrinsicContentSize: CGSize {
-        let screenHeight = UIScreen.main.bounds.height
-        let baseHeight = screenHeight * baseKeyboardHeightRatio
-        let baseDigitHeight = (baseHeight - (4 * 6)) / 3
-        let preferredDigitHeight = min(baseDigitHeight, maxDigitButtonHeight)
-        let requiredHeight = (4 * 6) + topMenuAreaHeight + (3 * preferredDigitHeight) + (2 * letterExtraHeight)
-        
-        return CGSize(
-            width: UIScreen.main.bounds.width,
-            height: max(baseHeight, requiredHeight)
-        )
+        let rows: CGFloat = 3
+        let height = topMenuAreaHeight + rows * (keyHeight + 6)
+        return CGSize(width: UIView.noIntrinsicMetric, height: height)
     }
-    
+
     // MARK: - Lifecycle
     
     override func awakeFromNib() {
@@ -64,42 +65,20 @@ final class LicencePlateKeyboardView: PMNibLinkableView {
     // MARK: - Public Methods
     
     func setEnabledKeys(letters: Bool, digits: Bool) {
-        letterButtons.forEach { button in
-            button.isEnabled = letters
-            
-            UIView.animate(withDuration: 0.3) {
-                button.backgroundColor = letters ? UIColor.SYKeyboard.keyColor : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
-                button.setTitleColor(letters ? UIColor.SYKeyboard.textKeyColor : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4), for: .normal)
-            }
-        }
-        
-        digitButtons.forEach { button in
-            button.isEnabled = digits
-            
-            UIView.animate(withDuration: 0.3) {
-                button.backgroundColor = digits ? UIColor.SYKeyboard.keyColor : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
-                button.setTitleColorForAllStates(
-                    digits ? UIColor.SYKeyboard.textKeyColor : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4)
-                )
-            }
-        }
+        letterButtons.forEach { $0.isEnabled = letters }
+        digitButtons.forEach { $0.isEnabled = digits }
+        updateKeyColors()
     }
-    
+
     func setShareButton(enabled: Bool) {
         actionButton.isEnabled = enabled
-        
-        UIView.animate(withDuration: 0.3) { [weak self] in
-            self?.actionButton.backgroundColor = enabled ? .SmartYard.blue : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
-            self?.actionButton.setTitleColorForAllStates(
-                enabled ? UIColor.white : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4)
-            )
-        }
+        updateActionColor()
     }
-    
+
     // MARK: - Actions
     
     @objc private func buttonTapped(_ sender: UIButton) {
-        guard let text = sender.titleLabel?.text else {
+        guard let text = sender.title(for: .normal) else {
             return
         }
         
@@ -116,6 +95,7 @@ final class LicencePlateKeyboardView: PMNibLinkableView {
 extension LicencePlateKeyboardView {
     
     private func configureUI() {
+        configureLetterRows()
         let targetsButtons = digitButtons + letterButtons + [deleteButton]
         targetsButtons.forEach {
             $0?.addTarget(
@@ -151,45 +131,39 @@ extension LicencePlateKeyboardView {
         countryButton.layer.shadowOffset = CGSize(width: 0, height: 2)
     }
     
-    private func setConstraints() {
-        let inset: CGFloat = 6
-        let buttons: CGFloat = 8
-        let rows: CGFloat = 3
-        let availableHeight = intrinsicContentSize.height - (4 * inset) - topMenuAreaHeight
-        let digitHeight = (availableHeight - (2 * letterExtraHeight)) / rows
-        let letterHeight = digitHeight + letterExtraHeight
-        let width = (intrinsicContentSize.width - (9 * inset)) / buttons
-        
-        digitButtons.forEach {
-            $0.heightAnchor.constraint(equalToConstant: digitHeight).isActive = true
-        }
-        (letterButtons + [deleteButton, actionButton]).forEach {
-            $0.heightAnchor.constraint(equalToConstant: letterHeight).isActive = true
-        }
-        letterButtons.forEach {
-            $0.widthAnchor.constraint(equalToConstant: width).isActive = true
+    private func configureLetterRows() {
+        actionButton.titleLabel?.adjustsFontSizeToFitWidth = true
+        actionButton.titleLabel?.minimumScaleFactor = 0.75
+        updateLetterKeys()
+    }
+
+    private func updateLetterKeys() {
+        for (button, letter) in zip(letterButtons, currentCountryMode.keyboardLetters) {
+            button.setTitleForAllStates(String(letter))
         }
     }
-    
-    private func updateAppearance() {
-        digitButtons.forEach {
-            $0.backgroundColor = $0.isEnabled
-                ? UIColor.SYKeyboard.keyColor
-                : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
-            $0.setTitleColorForAllStates(
-                $0.isEnabled ? UIColor.SYKeyboard.textKeyColor : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4)
-            )
-        }
-        
-        letterButtons.forEach {
-            $0.backgroundColor = $0.isEnabled
-                ? UIColor.SYKeyboard.keyColor
-                : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
-            $0.setTitleColorForAllStates(
-                $0.isEnabled ? UIColor.SYKeyboard.textKeyColor : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4)
-            )
-        }
 
+    private func setConstraints() {
+        middleRow.snp.makeConstraints { $0.height.equalTo(keyHeight) }
+        digitButtons.first?.snp.makeConstraints { $0.height.equalTo(middleRow) }
+        bottomLetters.snp.makeConstraints { $0.height.equalTo(middleRow) }
+        bottomLetters.arrangedSubviews.forEach { key in
+            key.snp.makeConstraints { $0.width.equalTo(deleteButton).priority(999) }
+        }
+    }
+
+    private func updateKeyColors() {
+        (digitButtons + letterButtons).forEach {
+            $0.backgroundColor = $0.isEnabled
+                ? UIColor.SYKeyboard.keyColor
+                : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
+            $0.setTitleColorForAllStates(
+                $0.isEnabled ? UIColor.SYKeyboard.textKeyColor : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4)
+            )
+        }
+    }
+
+    private func updateActionColor() {
         actionButton.backgroundColor = actionButton.isEnabled
             ? .SmartYard.blue
             : UIColor.SYKeyboard.keyColor.withAlphaComponent(0.4)
@@ -198,6 +172,11 @@ extension LicencePlateKeyboardView {
             ? UIColor.white
             : UIColor.SYKeyboard.textKeyColor.withAlphaComponent(0.4)
         )
+    }
+
+    private func updateAppearance() {
+        updateKeyColors()
+        updateActionColor()
         countryButton.backgroundColor = UIColor.SYKeyboard.keyColor
         countryButton.setTitleColorForAllStates(UIColor.SYKeyboard.textKeyColor)
         
@@ -212,20 +191,42 @@ extension LicencePlateKeyboardView {
     private func configureCountryButton() {
         countryButton.accessibilityIdentifier = "vehicle-pass.keyboard.country"
         countryButton.backgroundColor = UIColor.SYKeyboard.keyColor
-        countryButton.setTitle("🇷🇺", for: .normal)
         countryButton.titleLabel?.font = .systemFont(ofSize: 20)
         countryButton.setTitleColorForAllStates(UIColor.SYKeyboard.textKeyColor)
 
-        let russianAction = UIAction(
-            title: L10n.LicensePlate.Keyboard.Language.russian,
-            state: .on
-        ) { [weak self] _ in
-            self?.currentCountryMode = .russia
-        }
-        countryButton.menu = UIMenu(title: "", children: [russianAction])
         countryButton.showsMenuAsPrimaryAction = true
+        updateCountryMenu()
     }
-    
+
+    func setAvailableFormats(_ formats: [LicensePlateFormat]) {
+        availableFormats = formats
+        updateCountryMenu()
+    }
+
+    func selectCountry(_ format: LicensePlateFormat) {
+        guard format != currentCountryMode else { return }
+        currentCountryMode = format
+        updateLetterKeys()
+        updateCountryMenu()
+        onCountryChanged?()
+    }
+
+    private func updateCountryMenu() {
+        let locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "ru")
+        func countryName(_ format: LicensePlateFormat) -> String {
+            let code = format.countryCode.uppercased()
+            return locale.localizedString(forRegionCode: code) ?? code
+        }
+        countryButton.setTitleForAllStates(currentCountryMode.flag)
+        countryButton.accessibilityLabel = countryName(currentCountryMode)
+        let actions = availableFormats.map { format in
+            UIAction(title: countryName(format), state: format == currentCountryMode ? .on : .off) { [weak self] _ in
+                self?.selectCountry(format)
+            }
+        }
+        countryButton.menu = UIMenu(children: actions)
+    }
+
     @objc private func handleColorAppearanceChange() {
         updateAppearance()
     }
