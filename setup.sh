@@ -1,21 +1,25 @@
 #!/bin/bash
 set -euo pipefail
 
-cd "$(dirname "$0")"
+cd -P "$(dirname "$0")"
 link=Packages/BluetoothAccess/PrivateProvider
+
 case "${1:-}" in
     --ble)
-        module="${SMARTYARD_BLE_PATH:-$(pwd)/../../SmartYardBLE-iOS}"
-        if [[ -z "${SMARTYARD_BLE_PATH:-}" && -L "$link" && -d "$link" ]]; then
-            module="$link"
+        if [[ -e "$link" && ! -L "$link" ]]; then
+            echo "Expected a symlink at $link. Refusing to replace local files." >&2
+            exit 1
         fi
-        if [[ ! -x "$module/install.sh" || ! -f "$module/Package.swift" ]]; then
-            echo "Set SMARTYARD_BLE_PATH to the local SmartYardBLE-iOS checkout." >&2
+        module="${SMARTYARD_BLE_PATH:-$link}"
+        if [[ ! -f "$module/Package.swift" ]]; then
+            echo "Set SMARTYARD_BLE_PATH to a prepared local SmartYardBLE-iOS package." >&2
             exit 1
         fi
         module="$(cd "$module" && pwd -P)"
-        "$module/install.sh"
-        ln -sfn "$module" "$link"
+        if [[ ! "$link" -ef "$module" ]]; then
+            ln -sfn "$module" "$link"
+        fi
+        echo "BluetoothAccess is ready."
         ;;
     "")
         if [[ -L "$link" ]]; then unlink "$link"; fi
