@@ -559,6 +559,30 @@
 "settings.addressDeletion.reason.terminateContract" = "Искам да анулирам договора си";
 "settings.addressDeletion.reason.unspecified" = "Клиентът не е посочил причина";
 
+"settings.bluetoothKey.applyFailed" = "Настройките на ключа не бяха приложени.";
+"settings.bluetoothKey.locationDeniedMessage" = "Разрешете достъп до местоположението в настройките на приложението, за да използвате ключа.";
+"settings.bluetoothKey.locationDeniedTitle" = "Няма достъп до местоположението";
+"settings.bluetoothKey.refreshFailed" = "Bluetooth ключът не можа да се обнови.";
+"settings.bluetoothKey.requestMessage" = "Да заявим ли обратно обаждане за получаване на Bluetooth ключ?";
+"settings.bluetoothKey.retry" = "Повтори";
+"settings.bluetoothKey.sent" = "Сигналът е изпратен";
+"settings.bluetoothKey.activationDistance" = "Разстояние за задействане";
+"settings.bluetoothKey.automaticOpening" = "Автоматично отваряне";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "Разрешете достъп до Bluetooth в настройките на приложението.";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "Няма достъп до Bluetooth";
+"settings.bluetoothKey.bluetoothOffMessage" = "Включете Bluetooth на iPhone, за да използвате ключа.";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth е изключен";
+"settings.bluetoothKey.farther" = "По-далеч";
+"settings.bluetoothKey.homeOpeningAction" = "Отвори чрез Bluetooth";
+"settings.bluetoothKey.manualOpening" = "Отваряне чрез Bluetooth";
+"settings.bluetoothKey.manualOpeningUnavailable" = "Отварянето чрез Bluetooth засега не е достъпно.";
+"settings.bluetoothKey.nearer" = "По-близо";
+"settings.bluetoothKey.notIssuedMessage" = "Оставете заявка, за да получите ключ.";
+"settings.bluetoothKey.notIssuedTitle" = "Няма Bluetooth ключ";
+"settings.bluetoothKey.openSettings" = "Отворете настройките";
+"settings.bluetoothKey.showOpenOnHome" = "Показване на бутона за отваряне на началния екран";
+"settings.bluetoothKey.title" = "Bluetooth ключ";
+
 "settings.common.calls" = "Обаждания";
 "settings.common.deleteAccountButton" = "Изтриване на акаунт";
 "settings.common.language" = "Език на приложението";

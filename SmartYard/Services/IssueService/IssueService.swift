@@ -278,17 +278,18 @@ final class IssueService: HasDisposeBag {
 extension IssueService {
 
     // экран 35 - Меню
-    func sendCallbackIssue() -> Single<CreateIssueResponseData?> {
+    func sendCallbackIssue(topic: String? = nil) -> Single<CreateIssueResponseData?> {
 
         switch accessService.issuesVersion {
         case "2":
             let issue = IssueV2(
                 type: .requestCallback,
-                userName: accessService.clientName?.name
+                userName: accessService.clientName?.name,
+                comments: topic
             )
             return apiWrapper.sendIssue(issueV2: issue)
         default:
-            let issue = Issue(issueType: .orderCallback)
+            let issue = Issue(issueType: .orderCallback, topic: topic)
             return apiWrapper.sendIssue(issueV1: issue)
         }
     }

@@ -27,6 +27,8 @@ final class AccessService {
     private let sessionStore: SessionStore
     private let operatorConfiguration: OperatorConfiguration
 
+    let bluetoothSessionChanged = PublishRelay<Void>()
+    var bluetoothModuleAvailable = false
     let optionsUpdated = PublishRelay<Void>()
     let providerChanged = PublishRelay<APIProvider>()
     let backendURLChanged = PublishRelay<String>()
@@ -56,7 +58,9 @@ final class AccessService {
             sessionStore.accessToken
         }
         set {
+            guard sessionStore.accessToken != newValue else { return }
             sessionStore.accessToken = newValue
+            bluetoothSessionChanged.accept(())
         }
     }
     
@@ -138,7 +142,9 @@ final class AccessService {
         }
         set {
             if newValue == backendURL { return }
+            sessionStore.bluetoothKeyEnabled = false
             operatorConfiguration.backendURL = newValue
+            bluetoothSessionChanged.accept(())
             backendURLChanged.accept(newValue)
         }
     }
@@ -411,11 +417,13 @@ final class AccessService {
     func authorizeSession(token: String, name: APIClientName?, phone: String) {
         sessionStore.authorize(token: token, name: name, phone: phone)
 
+        bluetoothSessionChanged.accept(())
         sessionAuthorized.accept(())
     }
 
     func logout() {
         sessionStore.clear()
+        bluetoothSessionChanged.accept(())
         backendURL = Constants.defaultBackendURL ?? "https://127.0.0.1/mobile"
         appState = Constants.defaultBackendURL.isNilOrEmpty ? .selectProvider : .phoneNumber
         provider = Provider(id: "default", name: "default")
@@ -446,6 +454,10 @@ final class AccessService {
 
 extension AccessService {
     var hasValidToken: Bool { sessionStore.hasValidToken }
+    var isBluetoothKeyAvailable: Bool { bluetoothModuleAvailable && sessionStore.isBluetoothKeyAvailable }
+    var bluetoothSession: String? { isBluetoothKeyAvailable ? sessionStore.bluetoothSession : nil }
+
+    func setBluetoothKeyEnabled(_ enabled: Bool) { sessionStore.bluetoothKeyEnabled = enabled }
 }
 
 extension OperatorConfiguration.DefaultValues {

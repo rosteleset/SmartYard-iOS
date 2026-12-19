@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Combine
 import RxSwift
 import RxCocoa
 import XCoordinator
@@ -33,6 +34,9 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
     private let offlineAddressListDataSource: OfflineAddressListDataSource
     private let networkStateProvider: NetworkStateProviding
     private let optionsService: OptionsServicing
+    private let bluetoothShortcut: SYBluetoothShortcutStore
+    private var bluetoothShortcutBinding: AnyCancellable?
+    private weak var bluetoothHomeButton: UIButton?
 
     private let homeRouter: StrongRouter<HomeRoute>
     private let notificationsRouter: StrongRouter<NotificationsRoute>
@@ -63,12 +67,16 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
     )
 
     var selectedPresentable: Presentable? {
+        if #available(iOS 27.0, *), rootViewController is SYBluetoothTabPreviewController {
+            return makeTabs().first { $0.viewController === rootViewController.selectedViewController }
+        }
         return children[safe: rootViewController.selectedIndex]
     }
 
     // swiftlint:disable:next function_body_length
     init(
         accessService: AccessService,
+        bluetoothShortcut: SYBluetoothShortcutStore,
         pushNotificationService: PushNotificationService,
         apiWrapper: APIWrapper,
         issueService: IssueService,
@@ -92,6 +100,7 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
         self.offlineAddressListDataSource = offlineAddressListDataSource
         self.networkStateProvider = networkStateProvider
         self.optionsService = optionsService
+        self.bluetoothShortcut = bluetoothShortcut
 
         // MARK: Home Tab
         let homeCoordinator = HomeCoordinator(
@@ -103,7 +112,8 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
             alertService: alertService,
             logoutHelper: logoutHelper,
             offlineAddressListDataSource: offlineAddressListDataSource,
-            networkStateProvider: networkStateProvider
+            networkStateProvider: networkStateProvider,
+            addressesVisibilityChanged: { bluetoothShortcut.isAddressesVisible = $0 }
         )
 
         let homeTabBarItem = UITabBarItem(
@@ -180,7 +190,8 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
             networkStateProvider: networkStateProvider,
             supportCallActionsPresenter: supportCallActionsPresenter,
             requestSupportCallbackUseCase: requestSupportCallbackUseCase,
-            phoneDialer: phoneDialer
+            phoneDialer: phoneDialer,
+            bluetoothShortcut: bluetoothShortcut
         )
 
         let menuTabBarItem = UITabBarItem(
@@ -202,7 +213,9 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
         // MARK: Инициализация кастомного/системного UITabBarController
         let isNewTabBarActive = true
         let rootTabBarController: UITabBarController
-        if #available(iOS 26.0, *), isNewTabBarActive {
+        if #available(iOS 27.0, *), isNewTabBarActive, bluetoothShortcut.previewsShortcutAsTab {
+            rootTabBarController = SYBluetoothTabPreviewController()
+        } else if #available(iOS 26.0, *), isNewTabBarActive {
             // На iOS 26+ используем стандартный UITabBarController
             rootTabBarController = UITabBarController()
         } else {
@@ -239,6 +252,10 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
             tabs: tabs,
             select: homeRouter
         )
+
+        if #available(iOS 27.0, *), let preview = rootTabBarController as? SYBluetoothTabPreviewController {
+            preview.openBluetooth = { [weak self] in self?.openBluetoothFromHome() }
+        }
 
         if #available(iOS 26.0, *), isNewTabBarActive {
             let appearance = UITabBarAppearance()
@@ -336,8 +353,59 @@ private extension MainTabBarCoordinator {
             .drive(with: self) { owner, _ in
                 owner.reloadTabs()
                 owner.selectTabIfNeeded()
+                owner.updateBluetoothHomeAccessory()
             }
             .disposed(by: disposeBag)
+
+        bluetoothShortcutBinding = bluetoothShortcut.$showsOpenOnHome
+            .combineLatest(bluetoothShortcut.$isAddressesVisible, bluetoothShortcut.$keyState)
+            .map { $0.0 && $0.1 && $0.2 == .issued }
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.updateBluetoothHomeAccessory() }
+    }
+
+    func updateBluetoothHomeAccessory() {
+        guard #available(iOS 26.0, *) else { return }
+        let controller = rootViewController
+        let shouldShow = bluetoothShortcut.hasIssuedKey
+            && bluetoothShortcut.showsOpenOnHome
+            && bluetoothShortcut.isAddressesVisible
+            && accessService.isBluetoothKeyAvailable
+            && controller.selectedViewController === homeRouter.viewController
+
+        if #available(iOS 27.0, *), let preview = controller as? SYBluetoothTabPreviewController {
+            preview.setShortcutVisible(shouldShow)
+            return
+        }
+
+        if !shouldShow {
+            if let button = bluetoothHomeButton, controller.bottomAccessory?.contentView === button {
+                controller.setBottomAccessory(nil, animated: true)
+            }
+            bluetoothHomeButton = nil
+            return
+        }
+
+        guard bluetoothHomeButton == nil else { return }
+
+        let openAction = UIAction { [weak self] _ in self?.openBluetoothFromHome() }
+        let button = SYBluetoothHomeAction.makeAccessoryButton(action: openAction)
+        bluetoothHomeButton = button
+        controller.setBottomAccessory(UITabAccessory(contentView: button), animated: true)
+    }
+
+    func openBluetoothFromHome() {
+        guard bluetoothShortcut.isAddressesVisible else { return }
+        bluetoothShortcut.open { [weak self] message in
+            self?.homeRouter.trigger(.alert(title: message, message: nil))
+        }
+    }
+
+    func updatePreviewTabImages(for controller: UIViewController?) {
+        if #available(iOS 27.0, *), let preview = rootViewController as? SYBluetoothTabPreviewController {
+            preview.updateImages(for: controller)
+        }
     }
 
     func selectTabIfNeeded() {
@@ -396,6 +464,7 @@ private extension MainTabBarCoordinator {
         notificationsTabBarItem.imageInsets = shouldShowBadge ?
         UIEdgeInsets(top: -2, left: 0, bottom: 2, right: 0) :
             .zero
+        updatePreviewTabImages(for: notificationsRouter.viewController)
     }
 
     func updateChatTab(shouldShowBadge: Bool) {
@@ -410,6 +479,7 @@ private extension MainTabBarCoordinator {
         chatTabBarItem.imageInsets = shouldShowBadge ?
         UIEdgeInsets(top: -2, left: 0, bottom: 2, right: 0) :
             .zero
+        updatePreviewTabImages(for: chatRouter.viewController)
     }
 }
 

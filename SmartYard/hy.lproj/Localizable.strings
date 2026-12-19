@@ -559,6 +559,30 @@
 "settings.addressDeletion.reason.terminateContract" = "Ես ուզում եմ չեղարկել պայմանագիրը";
 "settings.addressDeletion.reason.unspecified" = "Հաճախորդը չի նշել պատճառ";
 
+"settings.bluetoothKey.applyFailed" = "Չհաջողվեց կիրառել բանալու կարգավորումները։";
+"settings.bluetoothKey.locationDeniedMessage" = "Բանալին օգտագործելու համար հավելվածի կարգավորումներում թույլատրեք մուտքը տեղադրությանը։";
+"settings.bluetoothKey.locationDeniedTitle" = "Տեղադրությունը հասանելի չէ";
+"settings.bluetoothKey.refreshFailed" = "Չհաջողվեց թարմացնել Bluetooth բանալին։";
+"settings.bluetoothKey.requestMessage" = "Ցանկանո՞ւմ եք հետադարձ զանգ պատվիրել՝ Bluetooth բանալի ստանալու համար։";
+"settings.bluetoothKey.retry" = "Կրկնել";
+"settings.bluetoothKey.sent" = "Ազդանշանն ուղարկվել է";
+"settings.bluetoothKey.activationDistance" = "Գործարկման հեռավորություն";
+"settings.bluetoothKey.automaticOpening" = "Ավտոմատ բացում";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "Թույլատրեք Bluetooth-ի հասանելիությունը հավելվածի կարգավորումներում։";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "Bluetooth-ի հասանելիությունն արգելված է";
+"settings.bluetoothKey.bluetoothOffMessage" = "Բանալին օգտագործելու համար միացրեք Bluetooth-ը iPhone-ում։";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth-ն անջատված է";
+"settings.bluetoothKey.farther" = "Ավելի հեռու";
+"settings.bluetoothKey.homeOpeningAction" = "Բացել Bluetooth-ով";
+"settings.bluetoothKey.manualOpening" = "Բացում Bluetooth-ով";
+"settings.bluetoothKey.manualOpeningUnavailable" = "Bluetooth-ով բացումը դեռ հասանելի չէ։";
+"settings.bluetoothKey.nearer" = "Ավելի մոտ";
+"settings.bluetoothKey.notIssuedMessage" = "Բանալին ստանալու համար հայտ ներկայացրեք։";
+"settings.bluetoothKey.notIssuedTitle" = "Bluetooth բանալի չկա";
+"settings.bluetoothKey.openSettings" = "Բացել կարգավորումները";
+"settings.bluetoothKey.showOpenOnHome" = "Գլխավոր էջում ցուցադրել բացման կոճակը";
+"settings.bluetoothKey.title" = "Bluetooth բանալի";
+
 "settings.common.calls" = "Զանգեր";
 "settings.common.deleteAccountButton" = "Ջնջել հաշիվը";
 "settings.common.language" = "Հավելվածի լեզու";

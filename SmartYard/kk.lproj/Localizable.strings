@@ -563,6 +563,30 @@
 "settings.addressDeletion.reason.terminateContract" = "Мен договорды болдырмақ қалаймын";
 "settings.addressDeletion.reason.unspecified" = "Мұрагер себеп бермеді";
 
+"settings.bluetoothKey.applyFailed" = "Кілт баптауларын қолдану мүмкін болмады.";
+"settings.bluetoothKey.locationDeniedMessage" = "Кілтті пайдалану үшін қолданба баптауларында геолокацияға рұқсат беріңіз.";
+"settings.bluetoothKey.locationDeniedTitle" = "Геолокацияға рұқсат жоқ";
+"settings.bluetoothKey.refreshFailed" = "Bluetooth кілтін жаңарту мүмкін болмады.";
+"settings.bluetoothKey.requestMessage" = "Bluetooth кілтін алу үшін кері қоңырауға өтінім қалдырасыз ба?";
+"settings.bluetoothKey.retry" = "Қайталау";
+"settings.bluetoothKey.sent" = "Сигнал жіберілді";
+"settings.bluetoothKey.activationDistance" = "Іске қосылу қашықтығы";
+"settings.bluetoothKey.automaticOpening" = "Автоматты ашу";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "Қолданба параметрлерінде Bluetooth-қа рұқсат беріңіз.";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "Bluetooth-қа кіруге рұқсат жоқ";
+"settings.bluetoothKey.bluetoothOffMessage" = "Кілтті пайдалану үшін iPhone құрылғысында Bluetooth қосыңыз.";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth өшірулі";
+"settings.bluetoothKey.farther" = "Алысырақ";
+"settings.bluetoothKey.homeOpeningAction" = "Bluetooth арқылы ашу";
+"settings.bluetoothKey.manualOpening" = "Bluetooth арқылы ашу";
+"settings.bluetoothKey.manualOpeningUnavailable" = "Bluetooth арқылы ашу әзірге қолжетімсіз.";
+"settings.bluetoothKey.nearer" = "Жақынырақ";
+"settings.bluetoothKey.notIssuedMessage" = "Кілт алу үшін өтінім беріңіз.";
+"settings.bluetoothKey.notIssuedTitle" = "Bluetooth кілті жоқ";
+"settings.bluetoothKey.openSettings" = "Параметрлерді ашу";
+"settings.bluetoothKey.showOpenOnHome" = "Басты бетте ашу түймесін көрсету";
+"settings.bluetoothKey.title" = "Bluetooth кілті";
+
 "settings.common.calls" = "Қоңырау";
 "settings.common.deleteAccountButton" = "Есептік жазбаны жою";
 "settings.common.language" = "Қолданба тілі";

@@ -7,11 +7,24 @@
 //
 
 import Foundation
+import BluetoothAccess
 import RxCocoa
 import RxMoya
 import RxSwift
 
 extension APIWrapper {
+    func getBluetoothKeys() -> Single<[String]> {
+        guard let token = accessService.accessToken, accessService.isBluetoothKeyAvailable,
+              let serverURL = URL(string: accessService.backendURL) else {
+            return .error(BluetoothKeysResponse.Failure.accessDenied)
+        }
+
+        // Do not pass this response through the debug payload logger.
+        return provider.rx.request(.bluetoothKeys(token: token, backend: serverURL))
+            .trackBackend(backend, internet)
+            .map { try BluetoothKeysResponse.keys(status: $0.statusCode, data: $0.data) }
+    }
+
     func getProvidersList() -> Single<APIProvidersListResult?> {
         return provider.rx
             .request(.getProvidersList, callbackQueue: .global(qos: .background))

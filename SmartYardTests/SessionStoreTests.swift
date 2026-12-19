@@ -90,6 +90,26 @@ final class SessionStoreTests: XCTestCase {
         XCTAssertEqual(defaults.string(forKey: "voipToken"), "voip-token")
     }
 
+    func testBluetoothSessionIsBoundToLoginAndOperatorAccess() throws {
+        let store = SessionStore(defaults: defaults)
+        store.accessToken = "first"
+        XCTAssertNil(store.bluetoothSession)
+        store.bluetoothKeyEnabled = true
+        let first = try XCTUnwrap(store.bluetoothSession)
+        XCTAssertEqual(SessionStore(defaults: defaults).bluetoothSession, first)
+        store.bluetoothKeyEnabled = false
+        XCTAssertNil(store.bluetoothSession)
+        store.bluetoothKeyEnabled = true
+        let second = try XCTUnwrap(store.bluetoothSession)
+        XCTAssertNotEqual(first, second)
+        store.accessToken = "second"
+        XCTAssertNil(store.bluetoothSession)
+        store.bluetoothKeyEnabled = true
+        XCTAssertNotEqual(try XCTUnwrap(store.bluetoothSession), second)
+        store.clear()
+        XCTAssertNil(store.bluetoothSession)
+    }
+
     func testHasValidTokenPreservesCurrentEmptyStringBehavior() {
         let store = SessionStore(defaults: defaults)
 

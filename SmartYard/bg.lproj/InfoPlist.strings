@@ -9,8 +9,9 @@
 "CFBundleDisplayName" = "Теледом";
 "UILaunchStoryboardName" = "LaunchScreen";
 
+"NSBluetoothAlwaysUsageDescription" = "Bluetooth се използва за отваряне на врати с Bluetooth ключ.";
 "NSCameraUsageDescription" = "Необходим е достъп до камерата за сканиране на QR кодове";
 "NSContactsUsageDescription" = "Необходим е достъп до списъка с контакти, за да се покажат имената и снимките на хората, които имат достъп до адреса";
-"NSLocationWhenInUseUsageDescription" = "Необходим е достъп до местоположението, за да се покаже вашето местоположение на картата"; "NSLocationAlwaysAndWhenInUseUsageDescription" = "Необходим е достъп до местоположението, за да се покаже вашето местоположение на картата";
+"NSLocationWhenInUseUsageDescription" = "Местоположението показва позицията ви на картата и позволява на Bluetooth ключа да открива домофони и във фонов режим."; "NSLocationAlwaysAndWhenInUseUsageDescription" = "Местоположението показва позицията ви на картата и позволява на Bluetooth ключа да открива домофони и във фонов режим.";
 "NSMicrophoneUsageDescription" = "Необходим е достъп до микрофона за изпращане на аудио по време на обаждане";
 

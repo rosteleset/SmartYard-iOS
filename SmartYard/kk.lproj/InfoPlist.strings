@@ -9,8 +9,9 @@
 "CFBundleDisplayName" = "Теледом";
 "UILaunchStoryboardName" = "LaunchScreen";
 
+"NSBluetoothAlwaysUsageDescription" = "Bluetooth кілтімен есіктерді ашу үшін Bluetooth пайдаланылады.";
 "NSCameraUsageDescription" = "Камерага рұқсат керек, QR-кодтарды скандау мүмкіндігі үшін";
 "NSContactsUsageDescription" = "Контакттар тізіміне қатысу, мекен-жайға рұқсат берілген адамдардың аты және суреттерін көрсету үшін қажет";
-"NSLocationWhenInUseUsageDescription" = "Орналасуға рұқсат керек, картада сіздің орналасуыңызды көрсетуге мүмкіндік береді";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Орналасуға рұқсат керек, картада сіздің орналасуыңызды көрсетуге мүмкіндік береді";
+"NSLocationWhenInUseUsageDescription" = "Геолокация картада орныңызды көрсету және Bluetooth кілті арқылы домофонды фондық режимде де анықтау үшін қажет.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Геолокация картада орныңызды көрсету және Bluetooth кілті арқылы домофонды фондық режимде де анықтау үшін қажет.";
 "NSMicrophoneUsageDescription" = "Микрофонға рұқсат керек, қоңырсыздату кезінде дыбыс жіберу үшін";

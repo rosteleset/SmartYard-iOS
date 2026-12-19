@@ -9,8 +9,9 @@
 "CFBundleDisplayName" = "Teledom";
 "UILaunchStoryboardName" = "LaunchScreen";
 
+"NSBluetoothAlwaysUsageDescription" = "يُستخدم Bluetooth لفتح الأبواب باستخدام مفتاح Bluetooth.";
 "NSCameraUsageDescription" = "يُستخدم الوصول إلى الكاميرا لتمكين مسح رموز QR.";
 "NSContactsUsageDescription" = "يُستخدم الوصول إلى جهات الاتصال لعرض أسماء وصور الأشخاص الذين تم منحهم حق الوصول إلى العنوان.";
-"NSLocationWhenInUseUsageDescription" = "يتيح الوصول إلى الموقع عرض موقعك على الخريطة.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "يتيح الوصول إلى الموقع عرض موقعك على الخريطة.";
+"NSLocationWhenInUseUsageDescription" = "يُستخدم الموقع لعرض موضعك على الخريطة ومساعدة مفتاح Bluetooth في اكتشاف جهاز الاتصال الداخلي حتى في الخلفية.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يُستخدم الموقع لعرض موضعك على الخريطة ومساعدة مفتاح Bluetooth في اكتشاف جهاز الاتصال الداخلي حتى في الخلفية.";
 "NSMicrophoneUsageDescription" = "يُستخدم الوصول إلى الميكروفون لنقل الصوت أثناء المكالمة.";

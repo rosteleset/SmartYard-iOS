@@ -17,6 +17,7 @@ enum MainMenuRoute: Route {
     case settings
     case addressAccess(address: String, flatId: String, clientId: String?)
     case profile
+    case bluetoothKey
     case callSupport
     case alert(title: String, message: String)
     case back
@@ -42,6 +43,7 @@ class MainMenuCoordinator: NavigationCoordinator<MainMenuRoute>, HasDisposeBag {
     private let supportCallActionsPresenter: SupportCallActionsPresenting
     private let requestSupportCallbackUseCase: RequestSupportCallbackUseCase
     private let phoneDialer: PhoneDialing
+    private let bluetoothShortcut: SYBluetoothShortcutStore
 
     private var settingsRouter: StrongRouter<SettingsRoute>!
     private var cityCamsRouter: StrongRouter<CityCamsRoute>!
@@ -57,7 +59,8 @@ class MainMenuCoordinator: NavigationCoordinator<MainMenuRoute>, HasDisposeBag {
         networkStateProvider: NetworkStateProviding,
         supportCallActionsPresenter: SupportCallActionsPresenting,
         requestSupportCallbackUseCase: RequestSupportCallbackUseCase,
-        phoneDialer: PhoneDialing
+        phoneDialer: PhoneDialing,
+        bluetoothShortcut: SYBluetoothShortcutStore
     ) {
         self.accessService = accessService
         self.pushNotificationService = pushNotificationService
@@ -70,6 +73,7 @@ class MainMenuCoordinator: NavigationCoordinator<MainMenuRoute>, HasDisposeBag {
         self.supportCallActionsPresenter = supportCallActionsPresenter
         self.requestSupportCallbackUseCase = requestSupportCallbackUseCase
         self.phoneDialer = phoneDialer
+        self.bluetoothShortcut = bluetoothShortcut
 
         super.init(initialRoute: .main)
 
@@ -102,7 +106,7 @@ class MainMenuCoordinator: NavigationCoordinator<MainMenuRoute>, HasDisposeBag {
         rootViewController.setNavigationBarHidden(true, animated: false)
     }
 
-    // swiftlint:disable:next function_body_length
+    // swiftlint:disable:next function_body_length cyclomatic_complexity
     override func prepareTransition(for route: MainMenuRoute) -> NavigationTransition {
         switch route {
         case .main:
@@ -133,6 +137,21 @@ class MainMenuCoordinator: NavigationCoordinator<MainMenuRoute>, HasDisposeBag {
 
         case .profile:
             return .trigger(SettingsRoute.advancedSettings, on: settingsRouter)
+
+        case .bluetoothKey:
+            guard accessService.isBluetoothKeyAvailable else { return .none() }
+            let router = weakRouter
+            let screen = SYBluetoothKeyScreen(
+                shortcut: bluetoothShortcut,
+                goBack: { router.trigger(.back) },
+                requestKey: { [issueService, accessService] in
+                    guard accessService.isBluetoothKeyAvailable else {
+                        throw NSError.APIWrapperError.accessTokenMissingError
+                    }
+                    _ = try await issueService.sendCallbackIssue(topic: L10n.Settings.BluetoothKey.title).value
+                }
+            )
+            return .push(SYBluetoothKeyViewController(rootView: screen))
 
         case .callSupport:
             openSupportActions()

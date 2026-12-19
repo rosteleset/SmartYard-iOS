@@ -13,10 +13,10 @@ import UIKit
 
 final class MainMenuViewModel: BaseViewModel {
     private let apiWrapper: APIWrapper
+    private let accessService: AccessService
     private let networkStateProvider: NetworkStateProviding
     private let router: WeakRouter<MainMenuRoute>
-    private var defaultItems: [MenuListItem] = []
-    private let items: BehaviorSubject<[MenuListItem]>
+    private let defaultItems: [MenuListItem]
     private let bottomItemTrigger = MainMenuRoute.callSupport
     
     init(
@@ -26,6 +26,7 @@ final class MainMenuViewModel: BaseViewModel {
         networkStateProvider: NetworkStateProviding
     ) {
         self.apiWrapper = apiWrapper
+        self.accessService = accessService
         self.router = router
         self.networkStateProvider = networkStateProvider
         defaultItems = (
@@ -51,7 +52,6 @@ final class MainMenuViewModel: BaseViewModel {
                 order: 300
             )
         ]
-        self.items = BehaviorSubject<[MenuListItem]>(value: defaultItems)
     }
     
     // swiftlint:disable:next function_body_length
@@ -98,30 +98,41 @@ final class MainMenuViewModel: BaseViewModel {
                     .asDriver(onErrorJustReturn: nil)
             }
         
-        blockingRefresh
-            .asDriver()
-            .drive { [weak self] extensions in
-                guard let self = self,
-                      let extensions = extensions else {
-                    return
+        let extensionItems = blockingRefresh
+            .compactMap { $0 }
+            .map { extensions in
+                extensions.map { ext in
+                    MenuListItem.optional(label: ext.caption, icon: ext.icon, extId: ext.extId, order: ext.order)
                 }
-                
-                let optionalItems = extensions.map { ext -> MenuListItem in
-                    return MenuListItem.optional(
-                        label: ext.caption,
-                        icon: ext.icon,
-                        extId: ext.extId,
-                        order: ext.order
-                    )
-                }
-                
-                let compiledItems = (self.defaultItems + optionalItems).sorted { $0.order < $1.order }
-                self.items.onNext(compiledItems)
             }
-            .disposed(by: disposeBag)
+            .startWith([])
+
+        let bluetoothKeyAvailable = Driver.merge(
+            accessService.optionsUpdated.asDriverOnErrorJustComplete(),
+            accessService.backendURLChanged.asDriverOnErrorJustComplete().mapToVoid(),
+            accessService.bluetoothSessionChanged.asDriverOnErrorJustComplete()
+        )
+        .startWith(())
+        .map { [accessService] _ in accessService.isBluetoothKeyAvailable }
+        .distinctUntilChanged()
+
+        let items = Driver.combineLatest(extensionItems, bluetoothKeyAvailable) { [defaultItems] extensionItems, bluetoothKeyAvailable in
+            var items = defaultItems + extensionItems
+            if bluetoothKeyAvailable {
+                items.append(
+                    .essential(
+                        label: L10n.Settings.BluetoothKey.title,
+                        iconName: "BluetoothKeyMenuIcon",
+                        route: .bluetoothKey,
+                        order: 350
+                    )
+                )
+            }
+            return items.sorted { $0.order < $1.order }
+        }
 
         input.itemSelected
-            .withLatestFrom(items.asDriver(onErrorJustReturn: [MenuListItem]())) { ($0, $1) }
+            .withLatestFrom(items) { ($0, $1) }
             .drive(
                 onNext: { [weak self] args in
                     guard let self = self else {
@@ -129,7 +140,7 @@ final class MainMenuViewModel: BaseViewModel {
                     }
                     
                     let (indexPath, items) = args
-                    let item = items[indexPath.row]
+                    guard let item = items[safe: indexPath.row] else { return }
                     
                     switch item {
                     case .essential(label: _, iconName: _, route: let route, order: _):
@@ -174,7 +185,7 @@ final class MainMenuViewModel: BaseViewModel {
             .disposed(by: disposeBag)
         
         return Output(
-            items: items.asDriverOnErrorJustComplete(),
+            items: items,
             shouldBlockInteraction: interactionBlockingRequestTracker.asDriver(),
             isLoading: activityTracker.asDriver()
         )

@@ -559,6 +559,30 @@
 "settings.addressDeletion.reason.terminateContract" = "Shartnomani bekor qilmoqchiman";
 "settings.addressDeletion.reason.unspecified" = "Mijoz sabab ko'rsatmadi";
 
+"settings.bluetoothKey.applyFailed" = "Kalit sozlamalarini qoʻllab boʻlmadi.";
+"settings.bluetoothKey.locationDeniedMessage" = "Kalitdan foydalanish uchun ilova sozlamalarida joylashuvga ruxsat bering.";
+"settings.bluetoothKey.locationDeniedTitle" = "Joylashuvga ruxsat yoʻq";
+"settings.bluetoothKey.refreshFailed" = "Bluetooth kalitini yangilab boʻlmadi.";
+"settings.bluetoothKey.requestMessage" = "Bluetooth kalitini olish uchun qayta qoʻngʻiroq soʻrovini yuborasizmi?";
+"settings.bluetoothKey.retry" = "Qayta urinish";
+"settings.bluetoothKey.sent" = "Signal yuborildi";
+"settings.bluetoothKey.activationDistance" = "Ishga tushish masofasi";
+"settings.bluetoothKey.automaticOpening" = "Avtomatik ochish";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "Ilova sozlamalarida Bluetooth’dan foydalanishga ruxsat bering.";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "Bluetooth’dan foydalanishga ruxsat yo‘q";
+"settings.bluetoothKey.bluetoothOffMessage" = "Kalitdan foydalanish uchun iPhone’da Bluetooth’ni yoqing.";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth o‘chirilgan";
+"settings.bluetoothKey.farther" = "Uzoqroq";
+"settings.bluetoothKey.homeOpeningAction" = "Bluetooth orqali ochish";
+"settings.bluetoothKey.manualOpening" = "Bluetooth orqali ochish";
+"settings.bluetoothKey.manualOpeningUnavailable" = "Bluetooth orqali ochish hozircha mavjud emas.";
+"settings.bluetoothKey.nearer" = "Yaqinroq";
+"settings.bluetoothKey.notIssuedMessage" = "Kalit olish uchun ariza qoldiring.";
+"settings.bluetoothKey.notIssuedTitle" = "Bluetooth kaliti yo'q";
+"settings.bluetoothKey.openSettings" = "Sozlamalarni ochish";
+"settings.bluetoothKey.showOpenOnHome" = "Bosh sahifada ochish tugmasini ko‘rsatish";
+"settings.bluetoothKey.title" = "Bluetooth kaliti";
+
 "settings.common.calls" = "Qo'ng'iroqlar";
 "settings.common.deleteAccountButton" = "Hisobni o'chirish";
 "settings.common.language" = "Ilova tili";

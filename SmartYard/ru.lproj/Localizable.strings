@@ -559,6 +559,30 @@
 "settings.addressDeletion.reason.terminateContract" = "Хочу расторгнуть договор";
 "settings.addressDeletion.reason.unspecified" = "Причину клиент не указал";
 
+"settings.bluetoothKey.applyFailed" = "Не удалось применить настройки ключа.";
+"settings.bluetoothKey.locationDeniedMessage" = "Разрешите доступ к геопозиции в настройках приложения, чтобы пользоваться ключом.";
+"settings.bluetoothKey.locationDeniedTitle" = "Нет доступа к геопозиции";
+"settings.bluetoothKey.refreshFailed" = "Не удалось обновить Bluetooth-ключ.";
+"settings.bluetoothKey.requestMessage" = "Оставить заявку на обратный звонок для получения Bluetooth-ключа?";
+"settings.bluetoothKey.retry" = "Повторить";
+"settings.bluetoothKey.sent" = "Сигнал отправлен";
+"settings.bluetoothKey.activationDistance" = "Дальность срабатывания";
+"settings.bluetoothKey.automaticOpening" = "Автоматическое открытие";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "Разрешите доступ к Bluetooth в настройках приложения.";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "Нет доступа к Bluetooth";
+"settings.bluetoothKey.bluetoothOffMessage" = "Включите Bluetooth на iPhone, чтобы пользоваться ключом.";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth выключен";
+"settings.bluetoothKey.farther" = "Дальше";
+"settings.bluetoothKey.homeOpeningAction" = "Открыть по Bluetooth";
+"settings.bluetoothKey.manualOpening" = "Открытие по Bluetooth";
+"settings.bluetoothKey.manualOpeningUnavailable" = "Открытие по Bluetooth пока недоступно.";
+"settings.bluetoothKey.nearer" = "Ближе";
+"settings.bluetoothKey.notIssuedMessage" = "Оставьте заявку, чтобы получить ключ.";
+"settings.bluetoothKey.notIssuedTitle" = "Bluetooth-ключ отсутствует";
+"settings.bluetoothKey.openSettings" = "Открыть настройки";
+"settings.bluetoothKey.showOpenOnHome" = "Отображать кнопку открытия на главной странице";
+"settings.bluetoothKey.title" = "Bluetooth-ключ";
+
 "settings.common.calls" = "Звонки";
 "settings.common.deleteAccountButton" = "Удалить аккаунт";
 "settings.common.language" = "Язык приложения";

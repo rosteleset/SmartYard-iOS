@@ -62,6 +62,7 @@ final class HomeCoordinator: NavigationCoordinator<HomeRoute>, HasDisposeBag {
     private let logoutHelper: LogoutHelper
     private let offlineAddressListDataSource: OfflineAddressListDataSource
     private let networkStateProvider: NetworkStateProviding
+    private let addressesVisibilityChanged: (Bool) -> Void
 
     init(
         apiWrapper: APIWrapper,
@@ -72,7 +73,8 @@ final class HomeCoordinator: NavigationCoordinator<HomeRoute>, HasDisposeBag {
         alertService: AlertService,
         logoutHelper: LogoutHelper,
         offlineAddressListDataSource: OfflineAddressListDataSource,
-        networkStateProvider: NetworkStateProviding
+        networkStateProvider: NetworkStateProviding,
+        addressesVisibilityChanged: @escaping (Bool) -> Void
     ) {
         self.apiWrapper = apiWrapper
         self.pushNotificationService = pushNotificationService
@@ -83,6 +85,7 @@ final class HomeCoordinator: NavigationCoordinator<HomeRoute>, HasDisposeBag {
         self.logoutHelper = logoutHelper
         self.offlineAddressListDataSource = offlineAddressListDataSource
         self.networkStateProvider = networkStateProvider
+        self.addressesVisibilityChanged = addressesVisibilityChanged
 
         super.init(initialRoute: .main)
         
@@ -167,6 +170,7 @@ private extension HomeCoordinator {
             )
             
             let vc = AddressesListViewController(viewModel: vm)
+            vc.onVisibilityChanged = addressesVisibilityChanged
             return .set([vc])
             
         case let .alert(title, message):

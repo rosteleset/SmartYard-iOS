@@ -9,8 +9,9 @@
 "CFBundleDisplayName" = "Teledom";
 "UILaunchStoryboardName" = "LaunchScreen_en";
 
+"NSBluetoothAlwaysUsageDescription" = "Bluetooth kaliti yordamida eshiklarni ochish uchun Bluetooth ishlatiladi.";
 "NSCameraUsageDescription" = "Kamera kirish imkoniyati QR-kodlarni skanerlash uchun zarur";
 "NSContactsUsageDescription" = "Kontaktlar ro'yxatiga kirish sizning manzilingizga kirish huquqiga ega bo'lgan odamlarning ismlari va suratlarini ko'rsatish uchun kerak";
-"NSLocationWhenInUseUsageDescription" = "Joylashuvga kirish sizning pozitsiyangizni xaritada ko'rsatish imkonini beradi";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Joylashuvga doimiy va foydalanish vaqtidagi kirish sizning pozitsiyangizni xaritada ko'rsatish imkonini beradi";
+"NSLocationWhenInUseUsageDescription" = "Joylashuv xaritada oʻrningizni koʻrsatish va Bluetooth kaliti orqali domofonni fonda ham aniqlash uchun kerak.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Joylashuv xaritada oʻrningizni koʻrsatish va Bluetooth kaliti orqali domofonni fonda ham aniqlash uchun kerak.";
 "NSMicrophoneUsageDescription" = "Mikrofonga kirish qo'ng'iroq vaqtida ovozni uzatish uchun zarur";

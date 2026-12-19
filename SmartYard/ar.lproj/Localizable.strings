@@ -559,6 +559,30 @@
 "settings.addressDeletion.reason.terminateContract" = "أرغب في إنهاء العقد";
 "settings.addressDeletion.reason.unspecified" = "لم يذكر العميل سبباً";
 
+"settings.bluetoothKey.applyFailed" = "تعذّر تطبيق إعدادات المفتاح.";
+"settings.bluetoothKey.locationDeniedMessage" = "اسمح بالوصول إلى الموقع في إعدادات التطبيق لاستخدام المفتاح.";
+"settings.bluetoothKey.locationDeniedTitle" = "لا يوجد إذن للوصول إلى الموقع";
+"settings.bluetoothKey.refreshFailed" = "تعذّر تحديث مفتاح Bluetooth.";
+"settings.bluetoothKey.requestMessage" = "هل تريد طلب معاودة الاتصال للحصول على مفتاح Bluetooth؟";
+"settings.bluetoothKey.retry" = "إعادة المحاولة";
+"settings.bluetoothKey.sent" = "تم إرسال الإشارة";
+"settings.bluetoothKey.activationDistance" = "مسافة التفعيل";
+"settings.bluetoothKey.automaticOpening" = "الفتح التلقائي";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "اسمح بالوصول إلى Bluetooth في إعدادات التطبيق.";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "الوصول إلى Bluetooth غير مسموح";
+"settings.bluetoothKey.bluetoothOffMessage" = "شغّل Bluetooth على iPhone لاستخدام المفتاح.";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth متوقف";
+"settings.bluetoothKey.farther" = "أبعد";
+"settings.bluetoothKey.homeOpeningAction" = "فتح عبر Bluetooth";
+"settings.bluetoothKey.manualOpening" = "الفتح عبر Bluetooth";
+"settings.bluetoothKey.manualOpeningUnavailable" = "الفتح عبر Bluetooth غير متاح حاليًا.";
+"settings.bluetoothKey.nearer" = "أقرب";
+"settings.bluetoothKey.notIssuedMessage" = "قدّم طلبًا للحصول على المفتاح.";
+"settings.bluetoothKey.notIssuedTitle" = "لا يوجد مفتاح Bluetooth";
+"settings.bluetoothKey.openSettings" = "فتح الإعدادات";
+"settings.bluetoothKey.showOpenOnHome" = "إظهار زر الفتح على الشاشة الرئيسية";
+"settings.bluetoothKey.title" = "مفتاح Bluetooth";
+
 "settings.common.calls" = "المكالمات";
 "settings.common.deleteAccountButton" = "حذف الحساب";
 "settings.common.language" = "لغة التطبيق";

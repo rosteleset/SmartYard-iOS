@@ -17,6 +17,7 @@ extension AppCoordinator {
             configureBackendMonitoring()
             let coordinator = MainTabBarCoordinator(
                 accessService: accessService,
+                bluetoothShortcut: bluetoothShortcut,
                 pushNotificationService: pushNotificationService,
                 apiWrapper: apiWrapper,
                 issueService: issueService,

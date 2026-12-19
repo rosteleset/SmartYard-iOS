@@ -60,6 +60,7 @@ enum APITarget {
     case actionIssueV2(request: ActionIssueV2Request)
     case commentIssueV2(request: CommentIssueV2Request)
     
+    case bluetoothKeys(token: String, backend: URL)
     case appVersion(request: AppVersionRequest)
     case addMyPhone(request: AddMyPhoneRequest)
     case requestCode(request: RequestCodeRequest)
@@ -99,6 +100,7 @@ extension APITarget: TargetType {
     
     var baseURL: URL {
         switch self {
+        case .bluetoothKeys(_, let backend): return backend
         case .registerQR(let request):
             return request.backendURL
         case .getProvidersList:
@@ -165,6 +167,7 @@ extension APITarget: TargetType {
         case .actionIssueV2: return "issues/actionV2"
         case .commentIssueV2: return "issues/commentV2"
             
+        case .bluetoothKeys: return "user/getBleKeys"
         case .appVersion: return "user/appVersion"
         case .addMyPhone: return "user/addMyPhone"
         case .requestCode: return "user/requestCode"
@@ -266,6 +269,7 @@ extension APITarget: TargetType {
             case .actionIssueV2(let request): return (request.accessToken, false)
             case .commentIssueV2(let request): return (request.accessToken, false)
                 
+            case .bluetoothKeys(let token, _): return (token, true)
             case .appVersion(let request): return (request.accessToken, false)
             case .addMyPhone(let request): return (request.accessToken, false)
             case .registerPushToken(let request): return (request.accessToken, false)
@@ -325,7 +329,7 @@ extension APITarget: TargetType {
     
     var requestParameters: [String: Any] {
         switch self {
-        case .getProvidersList: return [:]
+        case .getProvidersList, .bluetoothKeys: return [:]
         case .registerQR(let request): return request.requestParameters
         case .intercom(let request): return request.requestParameters
         case .openDoor(let request): return request.requestParameters

@@ -36,18 +36,17 @@ final class SmartYardActionModeButton: UIButton {
         }
     }
     
+    var isActionAvailable = true {
+        didSet {
+            guard isActionAvailable != oldValue else { return }
+            updateControlState()
+            prepareUI()
+        }
+    }
+
     var isOn = false {
         didSet {
-            switch mode {
-            case .open:
-                isEnabled = !isOn
-            case .enable:
-                isEnabled = true
-                isSelected = isOn
-            case .reset:
-                isEnabled = !isOn
-            }
-            
+            updateControlState()
             updateAppearance()
         }
     }
@@ -78,6 +77,16 @@ final class SmartYardActionModeButton: UIButton {
         prepareUI()
     }
     
+    private func updateControlState() {
+        switch mode {
+        case .open, .reset:
+            isEnabled = isActionAvailable && !isOn
+        case .enable:
+            isEnabled = isActionAvailable
+            isSelected = isOn
+        }
+    }
+
     private func prepareUI() {
         layerCornerRadius = 8
         titleLabel?.font = UIFont.SourceSansPro.semibold(size: 14)
@@ -118,10 +127,22 @@ final class SmartYardActionModeButton: UIButton {
             setTitleColor(.SmartYard.secondBackgroundColor, for: .disabled)
         }
 
+        if !isActionAvailable {
+            setTitle(title(for: .normal), for: .disabled)
+            setTitleColor(.SmartYard.gray, for: .disabled)
+        }
+
         updateAppearance()
     }
     
     private func updateAppearance() {
+        if !isActionAvailable {
+            backgroundColor = .SmartYard.secondBackgroundColor
+            layerBorderWidth = 1
+            setLayerBorderColor(UIColor.SmartYard.gray.withAlphaComponent(0.5))
+            return
+        }
+
         switch visualStyle {
         case .standard:
             updateStandardAppearance()

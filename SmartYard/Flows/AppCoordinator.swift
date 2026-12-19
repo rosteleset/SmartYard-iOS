@@ -52,6 +52,7 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
     
     let accessService: AccessService
     let permissionService: PermissionService
+    let bluetoothShortcut: SYBluetoothShortcutStore
     let apiWrapper: APIWrapper
     let issueService: IssueService
     let pushNotificationService: PushNotificationService
@@ -102,6 +103,10 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
         self.accessService = dependencies.accessService
         self.permissionService = dependencies.permissionService
         self.apiWrapper = dependencies.apiWrapper
+        self.bluetoothShortcut = SYBluetoothShortcutStore(
+            api: dependencies.apiWrapper,
+            access: dependencies.accessService
+        )
         self.issueService = dependencies.issueService
         self.pushNotificationService = dependencies.pushNotificationService
         self.alertService = dependencies.alertService
@@ -119,6 +124,7 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
         super.init(initialRoute: accessService.routeForCurrentState)
 
         resolveBaseURLIfNeeded()
+        bluetoothShortcut.start()
         syncOfflinePresentationOnLaunch()
         optionsService.loadIfNeeded(reason: .coldStart)
 

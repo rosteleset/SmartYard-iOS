@@ -559,6 +559,30 @@
 "settings.addressDeletion.reason.terminateContract" = "I want to cancel my contract";
 "settings.addressDeletion.reason.unspecified" = "Customer didn't provide a reason";
 
+"settings.bluetoothKey.applyFailed" = "Could not apply key settings.";
+"settings.bluetoothKey.locationDeniedMessage" = "Allow location access in the app settings to use your key.";
+"settings.bluetoothKey.locationDeniedTitle" = "Location access denied";
+"settings.bluetoothKey.refreshFailed" = "Could not refresh the Bluetooth key.";
+"settings.bluetoothKey.requestMessage" = "Request a callback about getting a Bluetooth key?";
+"settings.bluetoothKey.retry" = "Retry";
+"settings.bluetoothKey.sent" = "Signal sent";
+"settings.bluetoothKey.activationDistance" = "Activation distance";
+"settings.bluetoothKey.automaticOpening" = "Automatic opening";
+"settings.bluetoothKey.bluetoothDeniedMessage" = "Allow Bluetooth access in the app’s settings.";
+"settings.bluetoothKey.bluetoothDeniedTitle" = "Bluetooth access denied";
+"settings.bluetoothKey.bluetoothOffMessage" = "Turn on Bluetooth on your iPhone to use your key.";
+"settings.bluetoothKey.bluetoothOffTitle" = "Bluetooth is off";
+"settings.bluetoothKey.farther" = "Farther";
+"settings.bluetoothKey.homeOpeningAction" = "Open via Bluetooth";
+"settings.bluetoothKey.manualOpening" = "Open via Bluetooth";
+"settings.bluetoothKey.manualOpeningUnavailable" = "Opening via Bluetooth is currently unavailable.";
+"settings.bluetoothKey.nearer" = "Nearer";
+"settings.bluetoothKey.notIssuedMessage" = "Submit a request to get a key.";
+"settings.bluetoothKey.notIssuedTitle" = "No Bluetooth key";
+"settings.bluetoothKey.openSettings" = "Open Settings";
+"settings.bluetoothKey.showOpenOnHome" = "Show the open button on the home screen";
+"settings.bluetoothKey.title" = "Bluetooth key";
+
 "settings.common.calls" = "Calls";
 "settings.common.deleteAccountButton" = "Delete account";
 "settings.common.language" = "App language";

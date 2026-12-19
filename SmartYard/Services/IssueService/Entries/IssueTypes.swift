@@ -14,11 +14,11 @@ struct Issue {
     let customFields: [String: String]
     let actions: [String]
     
-    init(issueType: IssueType) {
+    init(issueType: IssueType, topic: String? = nil) {
         issueFields = [
             "project": issueType.project,
             "summary": issueType.summary,
-            "description": issueType.description,
+            "description": [issueType.description, topic].compactMap { $0 }.joined(separator: "\n"),
             "type": issueType.type
         ]
         

@@ -12,6 +12,7 @@ enum SYFormModal {
     static let sectionSpacing: CGFloat = 20
     static let titleSize: CGFloat = 28
     static let buttonHeight: CGFloat = 52
+    static let layoutAnimationDuration: TimeInterval = 0.28
 
     static func configurePresentation(of controller: UIViewController) {
         controller.modalPresentationStyle = .overFullScreen
@@ -25,7 +26,7 @@ enum SYFormModal {
     ) {
         view.layoutIfNeeded()
         UIView.animate(
-            withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.28,
+            withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : layoutAnimationDuration,
             delay: 0,
             options: [.curveEaseInOut, .beginFromCurrentState],
             animations: {

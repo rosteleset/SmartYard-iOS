@@ -73,9 +73,10 @@ final class OptionsService: OptionsServicing, HasDisposeBag {
         networkStateProvider.state
             .distinctUntilChanged()
             .filter { $0 == .online }
-            .subscribe(onNext: { [weak self] _ in
-                self?.loadIfNeeded(reason: .becameOnline)
-            })
+            .observe(on: MainScheduler.asyncInstance)
+            .subscribe(with: self) { owner, _ in
+                owner.loadIfNeeded(reason: .becameOnline)
+            }
             .disposed(by: disposeBag)
     }
 
@@ -101,30 +102,35 @@ final class OptionsService: OptionsServicing, HasDisposeBag {
     }
 
     private func load(reason: OptionsLoadReason) {
+        let requestToken = accessService.accessToken
+        let requestBackendURL = accessService.backendURL
         isLoadingRelay.accept(true)
 
         apiWrapper.getOptions()
             .timeout(.seconds(5), scheduler: MainScheduler.instance)
             .catchAndReturn(nil)
+            .observe(on: MainScheduler.asyncInstance)
             .subscribe(
-                onSuccess: { [weak self] response in
-                    guard let self else { return }
-                    self.isLoadingRelay.accept(false)
+                with: self,
+                onSuccess: { owner, response in
+                    owner.isLoadingRelay.accept(false)
 
-                    guard let response else {
-                        self.needsRefresh = true
+                    guard owner.accessService.accessToken == requestToken,
+                          owner.accessService.backendURL == requestBackendURL else {
+                        owner.forceReload(reason: reason)
                         return
                     }
 
-                    self.apply(response)
-                    self.didLoadOnce = true
-                    self.needsRefresh = false
-                    self.lastLoadedAt = Date()
-                    self.optionsUpdatedRelay.accept(())
-                },
-                onFailure: { [weak self] _ in
-                    self?.isLoadingRelay.accept(false)
-                    self?.needsRefresh = true
+                    guard let response else {
+                        owner.needsRefresh = true
+                        return
+                    }
+
+                    owner.apply(response)
+                    owner.didLoadOnce = true
+                    owner.needsRefresh = false
+                    owner.lastLoadedAt = Date()
+                    owner.optionsUpdatedRelay.accept(())
                 }
             )
             .disposed(by: disposeBag)
@@ -137,6 +143,7 @@ final class OptionsService: OptionsServicing, HasDisposeBag {
         if let eventsTracking = response.eventsTracking { accessService.eventsTrackingEnabled = eventsTracking }
         accessService.faceGroupsEnabled = response.faceGroups ?? false
         accessService.faceClusteringEnabled = response.faceClustering ?? false
+        accessService.setBluetoothKeyEnabled(response.bluetoothKeyEnabled)
         if let stories = response.stories { accessService.showStories = stories }
         if let timeZone = response.timeZone { accessService.timeZone = timeZone }
         if let deliveryTabsConfig = response.deliveryTabsConfig { accessService.deliveryTabsConfig = deliveryTabsConfig }

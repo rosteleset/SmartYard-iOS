@@ -37,14 +37,16 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Bluetooth is used to open doors with your Bluetooth key.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Доступ к камере нужен для возможности сканирования QR-кодов</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Доступ к списку контактов нужен для отображения имен и фотографий людей, на чьи номера выделен доступ к адресу</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Доступ к местоположению позволит отобразить Вашу позицию на карте</string>
+	<string>Геопозиция нужна для отображения на карте и обнаружения домофона Bluetooth-ключом, в том числе в фоне.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Доступ к местоположению позволит отобразить Вашу позицию на карте</string>
+	<string>Геопозиция нужна для отображения на карте и обнаружения домофона Bluetooth-ключом, в том числе в фоне.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Доступ к микрофону нужен для передачи звука во время звонка</string>
 	<key>NSUserActivityTypes</key>

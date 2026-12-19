@@ -9,8 +9,9 @@
 "CFBundleDisplayName" = "Teledom";
 "UILaunchStoryboardName" = "LaunchScreen_en";
 
+"NSBluetoothAlwaysUsageDescription" = "Bluetooth is used to open doors with your Bluetooth key.";
 "NSCameraUsageDescription" = "Access to the camera is required to scan QR codes";
 "NSContactsUsageDescription" = "Access to the contact list is needed to display the names and photographs of people whose numbers have been allocated access to the address";
-"NSLocationWhenInUseUsageDescription" = "Access to location will allow you to display your position on the map";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Access to location will allow you to display your position on the map";
+"NSLocationWhenInUseUsageDescription" = "Location shows your position on the map and helps your Bluetooth key detect nearby intercoms, including in the background.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Location shows your position on the map and helps your Bluetooth key detect nearby intercoms, including in the background.";
 "NSMicrophoneUsageDescription" = "Access to the microphone is needed to transmit audio during a call";

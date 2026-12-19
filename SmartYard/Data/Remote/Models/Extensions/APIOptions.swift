@@ -30,6 +30,7 @@ struct APIOptions: Decodable, EmptyDataInitializable {
     let eventsTracking: Bool?
     let faceGroups: Bool?
     let faceClustering: Bool?
+    let bluetoothKeyEnabled: Bool
     let stories: Bool?
     let stunUrl: String?
     let privacyPolicy: String?
@@ -58,6 +59,7 @@ struct APIOptions: Decodable, EmptyDataInitializable {
         case eventsTracking
         case faceGroups
         case faceClustering
+        case ble
         case stories
         case stunUrl
         case privacyPolicy
@@ -111,6 +113,7 @@ struct APIOptions: Decodable, EmptyDataInitializable {
         eventsTracking = Self.decodeFlag(.eventsTracking, from: container)
         faceGroups = Self.decodeFlag(.faceGroups, from: container)
         faceClustering = Self.decodeFlag(.faceClustering, from: container)
+        bluetoothKeyEnabled = (try? container.decode(String.self, forKey: .ble)) == "t"
         stories = Self.decodeFlag(.stories, from: container)
         stunUrl = try? container.decode(String.self, forKey: .stunUrl)
         privacyPolicy = try? container.decode(String.self, forKey: .privacyPolicy)
@@ -148,6 +151,7 @@ struct APIOptions: Decodable, EmptyDataInitializable {
         eventsTracking = nil
         faceGroups = nil
         faceClustering = nil
+        bluetoothKeyEnabled = false
         stories = nil
         stunUrl = nil
         privacyPolicy = nil

@@ -798,6 +798,32 @@ extension L10n {
             }
         }
 
+        enum BluetoothKey {
+            static let applyFailed = tr("settings.bluetoothKey.applyFailed")
+            static let locationDeniedMessage = tr("settings.bluetoothKey.locationDeniedMessage")
+            static let locationDeniedTitle = tr("settings.bluetoothKey.locationDeniedTitle")
+            static let refreshFailed = tr("settings.bluetoothKey.refreshFailed")
+            static let requestMessage = tr("settings.bluetoothKey.requestMessage")
+            static let retry = tr("settings.bluetoothKey.retry")
+            static let sent = tr("settings.bluetoothKey.sent")
+            static let activationDistance = tr("settings.bluetoothKey.activationDistance")
+            static let automaticOpening = tr("settings.bluetoothKey.automaticOpening")
+            static let bluetoothDeniedMessage = tr("settings.bluetoothKey.bluetoothDeniedMessage")
+            static let bluetoothDeniedTitle = tr("settings.bluetoothKey.bluetoothDeniedTitle")
+            static let bluetoothOffMessage = tr("settings.bluetoothKey.bluetoothOffMessage")
+            static let bluetoothOffTitle = tr("settings.bluetoothKey.bluetoothOffTitle")
+            static let farther = tr("settings.bluetoothKey.farther")
+            static let homeOpeningAction = tr("settings.bluetoothKey.homeOpeningAction")
+            static let manualOpening = tr("settings.bluetoothKey.manualOpening")
+            static let manualOpeningUnavailable = tr("settings.bluetoothKey.manualOpeningUnavailable")
+            static let nearer = tr("settings.bluetoothKey.nearer")
+            static let notIssuedMessage = tr("settings.bluetoothKey.notIssuedMessage")
+            static let notIssuedTitle = tr("settings.bluetoothKey.notIssuedTitle")
+            static let openSettings = tr("settings.bluetoothKey.openSettings")
+            static let showOpenOnHome = tr("settings.bluetoothKey.showOpenOnHome")
+            static let title = tr("settings.bluetoothKey.title")
+        }
+
         enum Common {
             static let calls = tr("settings.common.calls")
             static let deleteAccountButton = tr("settings.common.deleteAccountButton")

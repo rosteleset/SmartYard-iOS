@@ -68,6 +68,7 @@ final class AddressesListViewController: BaseViewController, LoaderPresentable {
     let qrCodeTapped = PublishSubject<Void>()
     private var selectedDoorPreviewIdentityByAddressId: [String: AddressesListDataItemIdentity] = [:]
     
+    var onVisibilityChanged: ((Bool) -> Void)?
     var loader: JGProgressHUD?
     
     init(viewModel: AddressesListViewModel) {
@@ -88,6 +89,16 @@ final class AddressesListViewController: BaseViewController, LoaderPresentable {
         bind()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        onVisibilityChanged?(true)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        onVisibilityChanged?(false)
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
