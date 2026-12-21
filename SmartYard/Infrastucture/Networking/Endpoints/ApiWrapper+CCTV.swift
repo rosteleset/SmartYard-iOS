@@ -108,6 +108,26 @@ extension APIWrapper {
         }
     }
     
+    func getMotionEvents(cameraId: Int, from: Date, to: Date) -> Single<[APIMotionEvent]?> {
+        guard let accessToken = accessService.accessToken else {
+            return .error(NSError.APIWrapperError.accessTokenMissingError)
+        }
+        
+        let request = MotionEventsRequest(
+            accessToken: accessToken,
+            cameraId: cameraId,
+            from: from.apiString,
+            to: to.apiString
+        )
+        
+        return provider.rx
+            .request(.motionEvents(request: request))
+            .convertNoConnectionError()
+            .trackBackend(backend, internet)
+            .mapAsDefaultResponse()
+            .mapToOptional()
+    }
+    
     func getOverviewCCTV(forceRefresh: Bool = false) -> Single<OverviewCCTVResponseData?> {
         guard let accessToken = accessService.accessToken else {
             return .error(NSError.APIWrapperError.accessTokenMissingError)

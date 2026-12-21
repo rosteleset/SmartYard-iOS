@@ -39,7 +39,8 @@ enum HomeRoute: Route {
     )
     case yardCamerasMap(houseId: String, address: String, cameras: [CameraObject]?)
     case yardCamerasList(houseId: String, address: String, tree: CamerasTree, path: [Int])
-    case playArchiveVideo(camera: CameraObject, date: Date, availableRanges: [APIArchiveRange])
+    case playArchiveVideo(camera: CameraObject, date: Date, availableRanges: [APIArchiveRange], initialPosition: Date? = nil)
+    case motionEventArchive(houseId: String, cameraId: CameraID, date: Date)
     case history(houseId: String, address: String)
     case storyWebPopup(url: URL)
     case storyWebView(url: URL)
@@ -63,6 +64,7 @@ final class HomeCoordinator: NavigationCoordinator<HomeRoute>, HasDisposeBag {
     private let offlineAddressListDataSource: OfflineAddressListDataSource
     private let networkStateProvider: NetworkStateProviding
     private let addressesVisibilityChanged: (Bool) -> Void
+    private lazy var motionEventArchiveOpener = MotionEventArchiveOpener(apiWrapper: apiWrapper)
 
     init(
         apiWrapper: APIWrapper,
@@ -402,18 +404,25 @@ private extension HomeCoordinator {
 
             return .present(vc)
             
-        case let .playArchiveVideo(camera, date, availableRanges):
+        case let .playArchiveVideo(camera, date, availableRanges, initialPosition):
             let vm = PlayArchiveVideoViewModel(
                 apiWrapper: apiWrapper,
                 camera: camera,
                 date: date,
                 availableRanges: availableRanges,
+                initialPosition: initialPosition,
                 router: weakRouter
             )
             
             let vc = PlayArchiveVideoViewController(viewModel: vm)
             
             return .push(vc)
+            
+        case let .motionEventArchive(houseId, cameraId, date):
+            motionEventArchiveOpener.open(houseId: houseId, cameraId: cameraId, date: date) { [weak self] route in
+                self?.trigger(route)
+            }
+            return .none()
             
         case let .history(houseId, address):
             

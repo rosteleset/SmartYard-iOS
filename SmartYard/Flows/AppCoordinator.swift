@@ -378,6 +378,12 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
         }
     }
 
+    func openMotionEvent(_ payload: MotionPushPayload) {
+        openViaMainTabBarCoordinator { coordinator in
+            coordinator.openMotionEvent(payload)
+        }
+    }
+
     func openFirstAddressCameras() {
         openViaMainTabBarCoordinator { coordinator in
             coordinator.openFirstAddressCameras()

@@ -44,6 +44,7 @@ struct APICCTV: Decodable {
     let serverType: DVRServerType?
     let hlsMode: DVRHLSMode
     let hasSound: Bool
+    let hasMotionDetection: Bool
     
     private enum CodingKeys: String, CodingKey {
         case houseId
@@ -57,6 +58,7 @@ struct APICCTV: Decodable {
         case hlsMode
         case hasSound
         case parking
+        case hasMotionDetection
     }
     
     init(from decoder: Decoder) throws {
@@ -91,5 +93,6 @@ struct APICCTV: Decodable {
         serverType = try? container.decode(DVRServerType.self, forKey: .serverType)
         hlsMode = (try? container.decode(DVRHLSMode.self, forKey: .hlsMode)) ?? .fmp4
         hasSound = (try? container.decode(Bool.self, forKey: .hasSound)) ?? false
+        hasMotionDetection = (try? container.decode(Bool.self, forKey: .hasMotionDetection)) ?? false
     }
 }

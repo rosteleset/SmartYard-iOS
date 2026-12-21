@@ -181,6 +181,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     
     // MARK: Чтобы отображались пуши, если приложение в данный момент активно (в foreground)
     
+    // swiftlint:disable:next function_body_length
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
@@ -203,6 +204,11 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             notificationBody: notification.request.content.body
         ) {
             completionHandler([])
+            return
+        }
+
+        if MotionPushPayload(userInfo: userInfo) != nil {
+            completionHandler([.alert, .badge, .sound])
             return
         }
         
@@ -254,6 +260,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     // MARK: Чтобы при нажатии на пуш происходило какое-то действие
     // (в т.ч. обработка  push, когда приложение в background)
     
+    // swiftlint:disable:next function_body_length
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
@@ -281,6 +288,12 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             notificationTitle: response.notification.request.content.title,
             notificationBody: response.notification.request.content.body
         ) {
+            completionHandler()
+            return
+        }
+
+        if let motionPayload = MotionPushPayload(userInfo: userInfo) {
+            appCoordinator.openMotionEvent(motionPayload)
             completionHandler()
             return
         }
@@ -386,6 +399,10 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
 
         if CallPayload(pushNotificationPayload: userInfo, useCallKit: false) != nil {
             return "call"
+        }
+
+        if MotionPushPayload(userInfo: userInfo) != nil {
+            return "event"
         }
 
         guard let rawAction = userInfo["action"] as? String,

@@ -578,7 +578,8 @@ final class AddressesListViewModel: BaseViewModel {
                                                 token: element.token,
                                                 serverType: element.serverType,
                                                 hlsMode: element.hlsMode,
-                                                hasSound: element.hasSound
+                                                hasSound: element.hasSound,
+                                                hasMotionDetection: element.hasMotionDetection
                                             )
                                         }
                                     }()

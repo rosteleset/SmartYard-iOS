@@ -190,6 +190,7 @@
 		844AC3C823EBFC4B0066006D /* MainTabBarCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844AC3C723EBFC4B0066006D /* MainTabBarCoordinator.swift */; };
 		27CB3F447B6B4895B7491611 /* SYBluetoothTabPreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A5341308BB4925AD870117 /* SYBluetoothTabPreviewController.swift */; };
 		844AC3CF23EBFD220066006D /* HomeCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844AC3CE23EBFD220066006D /* HomeCoordinator.swift */; };
+		E7A1C0DE0000000000000003 /* MotionEventArchiveOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1C0DE0000000000000004 /* MotionEventArchiveOpener.swift */; };
 		844AC3D523EBFDAF0066006D /* AddressesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844AC3D423EBFDAF0066006D /* AddressesListViewModel.swift */; };
 		844AC3D823EBFE060066006D /* ChatCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844AC3D723EBFE060066006D /* ChatCoordinator.swift */; };
 		844AC3DB23EBFE140066006D /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844AC3D923EBFE140066006D /* ChatViewController.swift */; };
@@ -269,9 +270,12 @@
 		84963950247BFAE20086B6E9 /* UIViewController+Top.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8496394F247BFAE20086B6E9 /* UIViewController+Top.swift */; };
 		8496396B248667040086B6E9 /* PlayArchiveVideoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8496396A248667040086B6E9 /* PlayArchiveVideoViewModel.swift */; };
 		8496396E248667300086B6E9 /* PlayArchiveVideoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8496396C248667300086B6E9 /* PlayArchiveVideoViewController.swift */; };
+		172D2A97DD157CB352DC1AB0 /* MotionEventCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26F35E31F35DB29C69EFB6B /* MotionEventCell.swift */; };
+		6CFF8A6CF0BAB6EFC328FD6D /* MotionEventPreviewLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6286C4FF7352E3DEA71D29C6 /* MotionEventPreviewLoader.swift */; };
 		84963973248680C10086B6E9 /* VideoPeriodPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84963971248680C10086B6E9 /* VideoPeriodPickerCell.swift */; };
 		84963974248680C10086B6E9 /* VideoPeriodPickerCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84963972248680C10086B6E9 /* VideoPeriodPickerCell.xib */; };
 		8496398B2487ED5D0086B6E9 /* ArchiveVideoHourPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8496398A2487ED5D0086B6E9 /* ArchiveVideoHourPeriod.swift */; };
+		5D8A7F6BF6C56509A352DF94 /* ArchiveMotionEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E55EF616E1C07F38A49A0 /* ArchiveMotionEvent.swift */; };
 		849652CC2472AF44000E1375 /* SmartYardSharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849652BF2472AF3B000E1375 /* SmartYardSharedData.swift */; };
 		849652CD2472AF47000E1375 /* SmartYardSharedDataFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = 849652C02472AF3B000E1375 /* SmartYardSharedDataFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		849652CE2472AF4A000E1375 /* SmartYardSharedObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849652C12472AF3B000E1375 /* SmartYardSharedObject.swift */; };
@@ -495,6 +499,7 @@
 		8B714E422EFACCAD0099703B /* APIWrapper+Payment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DA12EFACCAD0099703B /* APIWrapper+Payment.swift */; };
 		8B714E432EFACCAD0099703B /* WebRTCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DE52EFACCAD0099703B /* WebRTCService.swift */; };
 		8B714E442EFACCAD0099703B /* PushNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DD92EFACCAD0099703B /* PushNotificationService.swift */; };
+		E7A1C0DE0000000000000001 /* MotionPushPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1C0DE0000000000000002 /* MotionPushPayload.swift */; };
 		8B714E452EFACCAD0099703B /* APIProvidersListResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714CDE2EFACCAD0099703B /* APIProvidersListResult.swift */; };
 		8B714E462EFACCAD0099703B /* APIPlog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714CBE2EFACCAD0099703B /* APIPlog.swift */; };
 		8B714E472EFACCAD0099703B /* ForpostService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DC32EFACCAD0099703B /* ForpostService.swift */; };
@@ -569,6 +574,7 @@
 		8B714E8C2EFACCAD0099703B /* ConfirmCodeResponseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714D752EFACCAD0099703B /* ConfirmCodeResponseData.swift */; };
 		8B714E8D2EFACCAD0099703B /* RestoreResponseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714D872EFACCAD0099703B /* RestoreResponseData.swift */; };
 		8B714E8E2EFACCAD0099703B /* RecPrepareRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714D112EFACCAD0099703B /* RecPrepareRequest.swift */; };
+		02A145ABF10ADB3937D1AD8D /* MotionEventsRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62507A9A8F8300A34BF9442A /* MotionEventsRequest.swift */; };
 		8B714E8F2EFACCAD0099703B /* AlertService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DC12EFACCAD0099703B /* AlertService.swift */; };
 		8B714E902EFACCAD0099703B /* CachedAddress+CoreData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714CB02EFACCAD0099703B /* CachedAddress+CoreData.swift */; };
 		8B714E912EFACCAD0099703B /* Response+BaseAPIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DA72EFACCAD0099703B /* Response+BaseAPIError.swift */; };
@@ -577,6 +583,7 @@
 		8B714E942EFACCAD0099703B /* RestoreRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714D862EFACCAD0099703B /* RestoreRequest.swift */; };
 		8B714E952EFACCAD0099703B /* NetworkState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DB32EFACCAD0099703B /* NetworkState.swift */; };
 		8B714E962EFACCAD0099703B /* APIArchiveRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714CC32EFACCAD0099703B /* APIArchiveRange.swift */; };
+		D1E0174D987D6CFEFC59FBB1 /* APIMotionEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5798BEA7846D9B12743B279C /* APIMotionEvent.swift */; };
 		8B714E972EFACCAD0099703B /* RemovePersonFaceRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714D292EFACCAD0099703B /* RemovePersonFaceRequest.swift */; };
 		8B714E982EFACCAD0099703B /* CachedDoor+CoreData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714CB12EFACCAD0099703B /* CachedDoor+CoreData.swift */; };
 		8B714E992EFACCAD0099703B /* SipConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B714DD02EFACCAD0099703B /* SipConfig.swift */; };
@@ -1229,6 +1236,7 @@
 		844AC3C723EBFC4B0066006D /* MainTabBarCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarCoordinator.swift; sourceTree = "<group>"; };
 		A9A5341308BB4925AD870117 /* SYBluetoothTabPreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SYBluetoothTabPreviewController.swift; sourceTree = "<group>"; };
 		844AC3CE23EBFD220066006D /* HomeCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCoordinator.swift; sourceTree = "<group>"; };
+		E7A1C0DE0000000000000004 /* MotionEventArchiveOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionEventArchiveOpener.swift; sourceTree = "<group>"; };
 		844AC3D423EBFDAF0066006D /* AddressesListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressesListViewModel.swift; sourceTree = "<group>"; };
 		844AC3D723EBFE060066006D /* ChatCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatCoordinator.swift; sourceTree = "<group>"; };
 		844AC3D923EBFE140066006D /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
@@ -1303,9 +1311,12 @@
 		8496394F247BFAE20086B6E9 /* UIViewController+Top.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Top.swift"; sourceTree = "<group>"; };
 		8496396A248667040086B6E9 /* PlayArchiveVideoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayArchiveVideoViewModel.swift; sourceTree = "<group>"; };
 		8496396C248667300086B6E9 /* PlayArchiveVideoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayArchiveVideoViewController.swift; sourceTree = "<group>"; };
+		B26F35E31F35DB29C69EFB6B /* MotionEventCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionEventCell.swift; sourceTree = "<group>"; };
+		6286C4FF7352E3DEA71D29C6 /* MotionEventPreviewLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionEventPreviewLoader.swift; sourceTree = "<group>"; };
 		84963971248680C10086B6E9 /* VideoPeriodPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPeriodPickerCell.swift; sourceTree = "<group>"; };
 		84963972248680C10086B6E9 /* VideoPeriodPickerCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VideoPeriodPickerCell.xib; sourceTree = "<group>"; };
 		8496398A2487ED5D0086B6E9 /* ArchiveVideoHourPeriod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveVideoHourPeriod.swift; sourceTree = "<group>"; };
+		DF8E55EF616E1C07F38A49A0 /* ArchiveMotionEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveMotionEvent.swift; sourceTree = "<group>"; };
 		849652BF2472AF3B000E1375 /* SmartYardSharedData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SmartYardSharedData.swift; sourceTree = "<group>"; };
 		849652C02472AF3B000E1375 /* SmartYardSharedDataFramework.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SmartYardSharedDataFramework.h; sourceTree = "<group>"; };
 		849652C12472AF3B000E1375 /* SmartYardSharedObject.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SmartYardSharedObject.swift; sourceTree = "<group>"; };
@@ -1461,6 +1472,7 @@
 		8B714CC02EFACCAD0099703B /* APIRoommate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIRoommate.swift; sourceTree = "<group>"; };
 		8B714CC12EFACCAD0099703B /* APISettingsAddress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APISettingsAddress.swift; sourceTree = "<group>"; };
 		8B714CC32EFACCAD0099703B /* APIArchiveRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIArchiveRange.swift; sourceTree = "<group>"; };
+		5798BEA7846D9B12743B279C /* APIMotionEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIMotionEvent.swift; sourceTree = "<group>"; };
 		8B714CC42EFACCAD0099703B /* APIArchiveStreamInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIArchiveStreamInfo.swift; sourceTree = "<group>"; };
 		8B714CC52EFACCAD0099703B /* APICamMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APICamMap.swift; sourceTree = "<group>"; };
 		8B714CC62EFACCAD0099703B /* APICCTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APICCTV.swift; sourceTree = "<group>"; };
@@ -1515,6 +1527,7 @@
 		8B714D0E2EFACCAD0099703B /* RecDownloadRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecDownloadRequest.swift; sourceTree = "<group>"; };
 		8B714D0F2EFACCAD0099703B /* RecDownloadResponseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecDownloadResponseData.swift; sourceTree = "<group>"; };
 		8B714D112EFACCAD0099703B /* RecPrepareRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecPrepareRequest.swift; sourceTree = "<group>"; };
+		62507A9A8F8300A34BF9442A /* MotionEventsRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionEventsRequest.swift; sourceTree = "<group>"; };
 		8B714D132EFACCAD0099703B /* RangesRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangesRequest.swift; sourceTree = "<group>"; };
 		8B714D142EFACCAD0099703B /* StreamInfoRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamInfoRequest.swift; sourceTree = "<group>"; };
 		8B714D152EFACCAD0099703B /* StreamInfoResponseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamInfoResponseData.swift; sourceTree = "<group>"; };
@@ -1637,6 +1650,7 @@
 		8B714DD62EFACCAD0099703B /* PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionService.swift; sourceTree = "<group>"; };
 		8B714DD82EFACCAD0099703B /* MessageType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageType.swift; sourceTree = "<group>"; };
 		8B714DD92EFACCAD0099703B /* PushNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationService.swift; sourceTree = "<group>"; };
+		E7A1C0DE0000000000000002 /* MotionPushPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionPushPayload.swift; sourceTree = "<group>"; };
 		8B714DDB2EFACCAD0099703B /* SignalingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingClient.swift; sourceTree = "<group>"; };
 		8B714DDC2EFACCAD0099703B /* WebRTCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCClient.swift; sourceTree = "<group>"; };
 		8B714DDE2EFACCAD0099703B /* IceCandidate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceCandidate.swift; sourceTree = "<group>"; };
@@ -2600,6 +2614,7 @@
 			isa = PBXGroup;
 			children = (
 				844AC3CE23EBFD220066006D /* HomeCoordinator.swift */,
+				E7A1C0DE0000000000000004 /* MotionEventArchiveOpener.swift */,
 				844AC3CD23EBFD0A0066006D /* AddressesList */,
 				84F64922247402DB000C0028 /* Cameras */,
 				3AC5C6152608F0D3008D74DE /* History */,
@@ -3086,6 +3101,8 @@
 			children = (
 				849639702486809D0086B6E9 /* PeriodPickerCell */,
 				8496396C248667300086B6E9 /* PlayArchiveVideoViewController.swift */,
+				B26F35E31F35DB29C69EFB6B /* MotionEventCell.swift */,
+				6286C4FF7352E3DEA71D29C6 /* MotionEventPreviewLoader.swift */,
 				3A8FC6F52B0661B700F90D73 /* PlayArchiveVideoViewController.xib */,
 			);
 			path = View;
@@ -3112,6 +3129,7 @@
 			isa = PBXGroup;
 			children = (
 				8496398A2487ED5D0086B6E9 /* ArchiveVideoHourPeriod.swift */,
+				DF8E55EF616E1C07F38A49A0 /* ArchiveMotionEvent.swift */,
 				846DC64C24B3143B00A11914 /* ArchiveVideoPlaybackSpeed.swift */,
 				846DC70124B7397800A11914 /* VideoThumbnailConfiguration.swift */,
 			);
@@ -4071,6 +4089,7 @@
 			isa = PBXGroup;
 			children = (
 				8B714CC32EFACCAD0099703B /* APIArchiveRange.swift */,
+				5798BEA7846D9B12743B279C /* APIMotionEvent.swift */,
 				8B714CC42EFACCAD0099703B /* APIArchiveStreamInfo.swift */,
 				8B714CC52EFACCAD0099703B /* APICamMap.swift */,
 				45D7AC45E9288544F9CA5534 /* APIParking.swift */,
@@ -4320,6 +4339,14 @@
 			path = RecPrepare;
 			sourceTree = "<group>";
 		};
+		E04CFD216D52AD23D99EC67F /* MotionEvents */ = {
+			isa = PBXGroup;
+			children = (
+				62507A9A8F8300A34BF9442A /* MotionEventsRequest.swift */,
+			);
+			path = MotionEvents;
+			sourceTree = "<group>";
+		};
 		8B714D162EFACCAD0099703B /* StreamInfo */ = {
 			isa = PBXGroup;
 			children = (
@@ -4338,6 +4365,7 @@
 				8B714D082EFACCAD0099703B /* CamMap */,
 				8B714D0D2EFACCAD0099703B /* Overview */,
 				8B714D102EFACCAD0099703B /* RecDownload */,
+				E04CFD216D52AD23D99EC67F /* MotionEvents */,
 				8B714D122EFACCAD0099703B /* RecPrepare */,
 				8B714D162EFACCAD0099703B /* StreamInfo */,
 			);
@@ -5070,6 +5098,7 @@
 				C0D3B1000000000000000005 /* MessagePushRoutingPolicy.swift */,
 				8B714DD92EFACCAD0099703B /* PushNotificationService.swift */,
 				C0D3A1000000000000000011 /* ParanoidPushPayload.swift */,
+				E7A1C0DE0000000000000002 /* MotionPushPayload.swift */,
 			);
 			path = PushNotificationService;
 			sourceTree = "<group>";
@@ -6883,6 +6912,8 @@
 				3A8B94FA25D92E6F007CDD3C /* CityMapViewController.swift in Sources */,
 				846DC70224B7397800A11914 /* VideoThumbnailConfiguration.swift in Sources */,
 				8496396E248667300086B6E9 /* PlayArchiveVideoViewController.swift in Sources */,
+				172D2A97DD157CB352DC1AB0 /* MotionEventCell.swift in Sources */,
+				6CFF8A6CF0BAB6EFC328FD6D /* MotionEventPreviewLoader.swift in Sources */,
 				84EEBC9423F3F44300C9557F /* SettingsServiceType.swift in Sources */,
 				844AC3ED23EBFF0E0066006D /* PaymentsCoordinator.swift in Sources */,
 				844AC3BC23EB15ED0066006D /* UIFont+Extensions.swift in Sources */,
@@ -6963,6 +6994,7 @@
 				84D29B9824B79B5400CFBE6B /* Calendar+Moscow.swift in Sources */,
 				843C38E8242A6E490035BF80 /* QRCodeScanViewModel.swift in Sources */,
 				844AC3CF23EBFD220066006D /* HomeCoordinator.swift in Sources */,
+				E7A1C0DE0000000000000003 /* MotionEventArchiveOpener.swift in Sources */,
 				E94057F423F56BF800623746 /* IssueDeliveryType.swift in Sources */,
 				846DC6E724B33E1C00A11914 /* PickerDismissAnimator.swift in Sources */,
 				3A200B0B27297EAC0022A0EC /* PeriodPicker.swift in Sources */,
@@ -7142,6 +7174,7 @@
 				8B714E422EFACCAD0099703B /* APIWrapper+Payment.swift in Sources */,
 				8B714E432EFACCAD0099703B /* WebRTCService.swift in Sources */,
 				8B714E442EFACCAD0099703B /* PushNotificationService.swift in Sources */,
+				E7A1C0DE0000000000000001 /* MotionPushPayload.swift in Sources */,
 				8BF6C5F92F25520A008AA137 /* CameraViewCellModel.swift in Sources */,
 				8BF6C5FB2F25520A008AA137 /* OnlineSectionModel.swift in Sources */,
 				8B3ADCF72F519987002FFED1 /* AppShortcutType.swift in Sources */,
@@ -7254,6 +7287,7 @@
 				8B714E8C2EFACCAD0099703B /* ConfirmCodeResponseData.swift in Sources */,
 				8B714E8D2EFACCAD0099703B /* RestoreResponseData.swift in Sources */,
 				8B714E8E2EFACCAD0099703B /* RecPrepareRequest.swift in Sources */,
+				02A145ABF10ADB3937D1AD8D /* MotionEventsRequest.swift in Sources */,
 				8B714E8F2EFACCAD0099703B /* AlertService.swift in Sources */,
 				8B714E902EFACCAD0099703B /* CachedAddress+CoreData.swift in Sources */,
 				8B714E912EFACCAD0099703B /* Response+BaseAPIError.swift in Sources */,
@@ -7262,6 +7296,7 @@
 				8B714E942EFACCAD0099703B /* RestoreRequest.swift in Sources */,
 				8B714E952EFACCAD0099703B /* NetworkState.swift in Sources */,
 				8B714E962EFACCAD0099703B /* APIArchiveRange.swift in Sources */,
+				D1E0174D987D6CFEFC59FBB1 /* APIMotionEvent.swift in Sources */,
 				8B714E972EFACCAD0099703B /* RemovePersonFaceRequest.swift in Sources */,
 				8B714E982EFACCAD0099703B /* CachedDoor+CoreData.swift in Sources */,
 				8B714E992EFACCAD0099703B /* SipConfig.swift in Sources */,
@@ -7370,6 +7405,7 @@
 				3A7CD54C28577955003CDDC7 /* ProviderCellModel.swift in Sources */,
 				8BC766D92E311F160065546B /* DetailGateAccessAddCell.swift in Sources */,
 				8496398B2487ED5D0086B6E9 /* ArchiveVideoHourPeriod.swift in Sources */,
+				5D8A7F6BF6C56509A352DF94 /* ArchiveMotionEvent.swift in Sources */,
 				E9E4271523F40DAF00F5D593 /* SmartYardCheckBoxView.swift in Sources */,
 				845E9EE324895AE4000CBBC6 /* SimpleVideoRangeSlider.swift in Sources */,
 				E92EFBEC242A2507003AF7FE /* NotificationName+Extensions.swift in Sources */,

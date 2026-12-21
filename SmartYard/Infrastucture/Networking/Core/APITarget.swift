@@ -39,6 +39,7 @@ enum APITarget {
     case streamInfo(request: StreamInfoRequest)
     case getCamMap(request: CamMapCCTVRequest)
     case ranges(request: RangesRequest)
+    case motionEvents(request: MotionEventsRequest)
     
     case getAddress(request: GetAddressRequest)
     case getGeoCoder(request: GeoCoderRequest)
@@ -148,6 +149,7 @@ extension APITarget: TargetType {
         case .getCamMap: return "cctv/camMap"
         case .streamInfo: return "recording_status.json"
         case .ranges: return "cctv/ranges"
+        case .motionEvents: return "cctv/motion-events"
             
         case .getAddress: return "geo/address"
         case .getGeoCoder: return "geo/coder"
@@ -252,6 +254,7 @@ extension APITarget: TargetType {
             case .recDownload(let request): return (request.accessToken, false)
             case .getCamMap(let request): return (request.accessToken, false)
             case .ranges(let request): return (request.accessToken, false)
+            case .motionEvents(let request): return (request.accessToken, false)
             
             case .getAddress(let request): return (request.accessToken, false)
             case .getGeoCoder(let request): return (request.accessToken, false)
@@ -364,6 +367,7 @@ extension APITarget: TargetType {
         case .getCamMap(let request): return request.requestParameters
         case .streamInfo(let request): return request.requestParameters
         case .ranges(let request): return request.requestParameters
+        case .motionEvents(let request): return request.requestParameters
             
         case .getAddress(let request): return request.requestParameters
         case .getGeoCoder(let request): return request.requestParameters

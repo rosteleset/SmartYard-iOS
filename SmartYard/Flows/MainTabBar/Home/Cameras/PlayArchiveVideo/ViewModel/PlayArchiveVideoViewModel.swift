@@ -19,6 +19,7 @@ final class PlayArchiveVideoViewModel: BaseViewModel {
     private let date: Date
     private let ranges: [APIArchiveRange]
     private let camera: CameraObject
+    private let initialPosition: Date?
     
     private let selectedStartEnd = BehaviorSubject<(Date, Date)?>(value: nil)
     private let selectedPeriod = BehaviorSubject<ArchiveVideoPreviewPeriod?>(value: nil)
@@ -29,6 +30,7 @@ final class PlayArchiveVideoViewModel: BaseViewModel {
         camera: CameraObject,
         date: Date,
         availableRanges: [APIArchiveRange],
+        initialPosition: Date? = nil,
         router: WeakRouter<HomeRoute>
     ) {
         self.apiWrapper = apiWrapper
@@ -37,6 +39,7 @@ final class PlayArchiveVideoViewModel: BaseViewModel {
         self.camera = camera
         self.date = date
         self.ranges = availableRanges
+        self.initialPosition = initialPosition
     }
     
     // swiftlint:disable:next function_body_length
@@ -175,13 +178,15 @@ final class PlayArchiveVideoViewModel: BaseViewModel {
 
         return Output(
             date: .just(date),
+            initialPosition: initialPosition,
             periodConfiguration: periodsSubject.asDriverOnErrorJustComplete(), // .just(periods),
             rangeBounds: rangeBoundsSubject.asDriverOnErrorJustComplete(), // .just(rangeBounds),
             videoData: videoData,
             screenshotURL: screenshotURL,
             isLoading: activityTracker.asDriver(),
             isVideoLoading: activityVideoTracker.asDriver(),
-            hasSound: hasSound.asDriverOnErrorJustComplete()
+            hasSound: hasSound.asDriverOnErrorJustComplete(),
+            motionEvents: motionEventsForSelectedPeriod()
         )
     }
 
@@ -201,6 +206,7 @@ extension PlayArchiveVideoViewModel {
 
     struct Output {
         let date: Driver<Date?>
+        let initialPosition: Date?
         let periodConfiguration: Driver<[ArchiveVideoPreviewPeriod]>
         let rangeBounds: Driver<(lower: Date, upper: Date)?>
         let videoData: Driver<([URL], VideoThumbnailConfiguration?)?>
@@ -208,6 +214,7 @@ extension PlayArchiveVideoViewModel {
         let isLoading: Driver<Bool>
         let isVideoLoading: Driver<Bool>
         let hasSound: Driver<Bool>
+        let motionEvents: Driver<[ArchiveMotionEvent]>
     }
 
 }
@@ -309,6 +316,45 @@ extension PlayArchiveVideoViewModel {
             .ignoreNil()
     }
 
+    private func motionEventsForSelectedPeriod() -> Driver<[ArchiveMotionEvent]> {
+        guard camera.hasMotionDetection else {
+            return .just([])
+        }
+        
+        return selectedPeriod
+            .asDriver(onErrorJustReturn: nil)
+            .ignoreNil()
+            .distinctUntilChanged { $0.startDate == $1.startDate && $0.endDate == $1.endDate }
+            .flatMapLatest { [weak self] period -> Driver<[ArchiveMotionEvent]> in
+                guard let self else {
+                    return .just([])
+                }
+                
+                let camera = self.camera
+                
+                return self.apiWrapper
+                    .getMotionEvents(cameraId: camera.id, from: period.startDate, to: period.endDate)
+                    .map { events in
+                        (events ?? []).compactMap { event -> ArchiveMotionEvent? in
+                            guard let startDate = event.startDate else {
+                                return nil
+                            }
+                            
+                            let previewDate = startDate.addingTimeInterval(TimeInterval(event.duration) / 2)
+                            
+                            return ArchiveMotionEvent(
+                                startDate: startDate,
+                                endDate: startDate.addingTimeInterval(TimeInterval(event.duration)),
+                                previewURL: URL(string: camera.previewURL(previewDate)),
+                                previewType: camera.screenshotsType
+                            )
+                        }
+                    }
+                    .asDriver(onErrorJustReturn: [])
+                    .startWith([])
+            }
+    }
+    
     private func loadAvailablePeriods(
         bounds: BehaviorSubject<(lower: Date, upper: Date)?>,
         periods periodsOutput: BehaviorSubject<[ArchiveVideoPreviewPeriod]>
