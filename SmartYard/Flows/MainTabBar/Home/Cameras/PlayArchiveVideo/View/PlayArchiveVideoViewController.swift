@@ -739,6 +739,7 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
                 }
                 
                 let dateFormatter = DateFormatter()
+                dateFormatter.timeZone = Calendar.serverCalendar.timeZone
                 dateFormatter.dateFormat = "dd.MM.yy"
                 
                 return "\(L10n.Camera.ArchivePlayer.videoDated) \(dateFormatter.string(from: date))"
