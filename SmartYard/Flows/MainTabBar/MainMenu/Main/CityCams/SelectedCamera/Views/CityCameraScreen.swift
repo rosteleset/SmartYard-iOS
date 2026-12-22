@@ -102,7 +102,7 @@ struct CityCameraScreen: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
                 .allowsTightening(true)
-                .padding(.top, 12)
+                .padding(.top, SYScreenHeaderLayout.titleTopSpacing)
             Text(verbatim: title.address)
                 .font(SYFont.regular(size: 14))
                 .lineLimit(1)

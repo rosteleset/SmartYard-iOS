@@ -31,6 +31,11 @@
                     <constraints>
                         <constraint firstAttribute="height" priority="1" constant="44" id="173-8P-g4u"/>
                     </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="titleTopInset">
+                            <real key="value" value="16"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3L0-2f-AcY">
                     <rect key="frame" x="0.0" y="162" width="393" height="690"/>

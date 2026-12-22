@@ -168,7 +168,7 @@ final class TrackedEventsView: UIView {
             fakeNavBar.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor),
             fakeNavBar.heightAnchor.constraint(equalToConstant: 44),
 
-            titleLabel.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 56),
+            titleLabel.topAnchor.constraint(equalTo: fakeNavBar.bottomAnchor, constant: SYScreenHeaderLayout.titleTopSpacing),
             titleLabel.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 16),
             titleLabel.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -16),
 

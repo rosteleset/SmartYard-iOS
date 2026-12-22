@@ -29,7 +29,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" verticalCompressionResistancePriority="751" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Y9v-vK-tKq">
-                    <rect key="frame" x="0.0" y="252" width="393" height="588"/>
+                    <rect key="frame" x="0.0" y="259" width="393" height="581"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="390" id="45S-s9-ddg"/>
@@ -42,7 +42,7 @@
                     </collectionViewFlowLayout>
                 </collectionView>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="г. Тамбов, ул. Советская, 16, кв.4" lineBreakMode="headTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="th5-XX-p46">
-                    <rect key="frame" x="16" y="167" width="361" height="80"/>
+                    <rect key="frame" x="16" y="174" width="361" height="80"/>
                     <constraints>
                         <constraint firstAttribute="height" relation="lessThanOrEqual" constant="80" id="Hlx-M2-he5"/>
                     </constraints>
@@ -65,7 +65,7 @@
                 <constraint firstAttribute="bottom" secondItem="Y9v-vK-tKq" secondAttribute="bottom" constant="12" id="QO1-xc-D6M"/>
                 <constraint firstItem="th5-XX-p46" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="WuC-Bt-ygU"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Y9v-vK-tKq" secondAttribute="trailing" id="XHs-rM-48r"/>
-                <constraint firstItem="th5-XX-p46" firstAttribute="top" secondItem="ux0-uJ-U1O" secondAttribute="bottom" constant="5" id="ZOx-3X-cAh"/>
+                <constraint firstItem="th5-XX-p46" firstAttribute="top" secondItem="ux0-uJ-U1O" secondAttribute="bottom" constant="12" id="ZOx-3X-cAh"/>
                 <constraint firstAttribute="trailing" secondItem="ux0-uJ-U1O" secondAttribute="trailing" id="bfS-EF-5ej"/>
                 <constraint firstItem="Y9v-vK-tKq" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="gWt-fi-kW6"/>
                 <constraint firstItem="ux0-uJ-U1O" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="yW7-qW-Fu0"/>

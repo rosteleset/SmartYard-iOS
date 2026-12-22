@@ -72,7 +72,7 @@ struct FacesSettingsScreen: View {
                     .frame(maxWidth: .infinity)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.horizontal, 16)
-                    .padding(.top, 12)
+                    .padding(.top, SYScreenHeaderLayout.titleTopSpacing)
                     .padding(.bottom, 19)
                 ZStack(alignment: .top) {
                     UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .circular)

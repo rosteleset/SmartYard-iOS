@@ -168,7 +168,8 @@ struct SYBluetoothKeyScreen: View {
                 .font(SYFont.bold(size: 32))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-                .padding(16)
+                .padding(.top, SYScreenHeaderLayout.titleTopSpacing)
+                .padding([.horizontal, .bottom], 16)
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, alignment: .leading)
