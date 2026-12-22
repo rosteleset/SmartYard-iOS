@@ -8,6 +8,7 @@
 
 import Foundation
 import RxMoya
+import UIKit
 import RxSwift
 import RxCocoa
 
@@ -122,6 +123,38 @@ extension APIWrapper {
             .mapToOptional()
     }
     
+    func getParking(cameraID: Int) -> Single<ParkingDetail?> {
+        guard let token = accessService.accessToken else {
+            return .error(NSError.APIWrapperError.accessTokenMissingError)
+        }
+        return provider.rx.request(.parking(cameraID: cameraID, accessToken: token))
+            .convertNoConnectionError()
+            .trackBackend(backend, internet)
+            .flatMap { response -> Single<ParkingDetail?> in
+                if response.statusCode == 404 { return .just(nil) }
+                let detail: Single<ParkingDetail> = Single.just(response).mapAsDefaultResponse()
+                return detail.mapToOptional()
+            }
+    }
+
+    func getParkingFrame(id: String) -> Single<UIImage?> {
+        guard let token = accessService.accessToken else {
+            return .error(NSError.APIWrapperError.accessTokenMissingError)
+        }
+        return provider.rx.request(.parkingFrame(id: id, accessToken: token))
+            .trackBackend(backend, internet)
+            .observe(on: ConcurrentDispatchQueueScheduler(qos: .userInitiated))
+            .map { response -> UIImage? in
+                if response.statusCode == 404 { return nil }
+                let data = try response.filterSuccessfulStatusCodes().data
+                guard let image = UIImage(data: data)?.preparingForDisplay() else {
+                    throw NSError.APIWrapperError.baseResponseMappingError
+                }
+                return image
+            }
+            .observe(on: MainScheduler.instance)
+    }
+
     func getYouTubeVideo(cameraId: Int?, forceRefresh: Bool = false) -> Single<YouTubeResponseData?> {
         guard let accessToken = accessService.accessToken else {
             return .error(NSError.APIWrapperError.accessTokenMissingError)

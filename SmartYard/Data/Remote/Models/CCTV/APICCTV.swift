@@ -37,6 +37,8 @@ struct APICCTV: Decodable {
     let lat: String
     let lon: String
     let coordinate: CLLocationCoordinate2D
+    let sourceCoordinate: CLLocationCoordinate2D?
+    let parking: ParkingSummary?
     let video: String
     let token: String
     let serverType: DVRServerType?
@@ -54,6 +56,7 @@ struct APICCTV: Decodable {
         case serverType
         case hlsMode
         case hasSound
+        case parking
     }
     
     init(from decoder: Decoder) throws {
@@ -64,20 +67,25 @@ struct APICCTV: Decodable {
         id = try container.decode(Int.self, forKey: .id)
         name = try container.decode(String.self, forKey: .name)
         
-        let latRaw = try? container.decode(String.self, forKey: .lat)
-        let lonRaw = try? container.decode(String.self, forKey: .lon)
-        
-        if let latRaw = latRaw, let lonRaw = lonRaw,
-            let latDouble = Double(latRaw), let lonDouble = Double(lonRaw) {
+        let latRaw = (try? container.decode(String.self, forKey: .lat))
+            ?? (try? container.decode(Double.self, forKey: .lat)).map { String($0) }
+        let lonRaw = (try? container.decode(String.self, forKey: .lon))
+            ?? (try? container.decode(Double.self, forKey: .lon)).map { String($0) }
+
+        if let latRaw, let lonRaw, let latitude = Double(latRaw), let longitude = Double(lonRaw),
+           CLLocationCoordinate2DIsValid(.init(latitude: latitude, longitude: longitude)) {
             lat = latRaw
             lon = lonRaw
-            coordinate = CLLocationCoordinate2D(latitude: latDouble, longitude: lonDouble)
+            coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+            sourceCoordinate = coordinate
         } else {
             lat = Constants.defaultMapCenterCoordinates.latitude.string
             lon = Constants.defaultMapCenterCoordinates.longitude.string
             coordinate = Constants.defaultMapCenterCoordinates
+            sourceCoordinate = nil
         }
-        
+
+        parking = try? container.decode(ParkingSummary.self, forKey: .parking)
         video = try container.decode(String.self, forKey: .url)
         token = try container.decode(String.self, forKey: .token)
         serverType = try? container.decode(DVRServerType.self, forKey: .serverType)

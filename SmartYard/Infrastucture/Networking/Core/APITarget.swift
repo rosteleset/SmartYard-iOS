@@ -30,6 +30,8 @@ enum APITarget {
     
     case allCCTV(request: AllCCTVRequest)
     case allCCTVTree(request: AllCCTVRequest)
+    case parking(cameraID: Int, accessToken: String)
+    case parkingFrame(id: String, accessToken: String)
     case overviewCCTV(request: OverviewCCTVRequest)
     case youtube(request: YouTubeRequest)
     case recPrepare(request: RecPrepareRequest)
@@ -137,6 +139,8 @@ extension APITarget: TargetType {
         
         case .allCCTV: return "cctv/all"
         case .allCCTVTree: return "cctv/allTree"
+        case .parking: return "cctv/parking"
+        case .parkingFrame(let id, _): return "cctv/parkingFrame/" + id
         case .overviewCCTV: return "cctv/overview"
         case .youtube: return "cctv/youtube"
         case .recPrepare: return "cctv/recPrepare"
@@ -207,7 +211,7 @@ extension APITarget: TargetType {
     
     var method: Moya.Method {
         switch self {
-        case .streamInfo, .getProvidersList: return .get
+        case .streamInfo, .getProvidersList, .parkingFrame: return .get
         default: return .post
         }
     }
@@ -240,6 +244,8 @@ extension APITarget: TargetType {
             
             case .allCCTV(let request): return (request.accessToken, request.forceRefresh)
             case .allCCTVTree(let request): return (request.accessToken, request.forceRefresh)
+            case .parking(_, let token): return (token, true)
+            case .parkingFrame(_, let token): return (token, false)
             case .overviewCCTV(let request): return (request.accessToken, request.forceRefresh)
             case .youtube(let request): return (request.accessToken, request.forceRefresh)
             case .recPrepare(let request): return (request.accessToken, false)
@@ -320,7 +326,7 @@ extension APITarget: TargetType {
     
     var task: Task {
         switch self {
-        case .streamInfo, .getProvidersList:
+        case .streamInfo, .getProvidersList, .parkingFrame:
             return .requestParameters(parameters: requestParameters, encoding: URLEncoding.default)
         default:
             return .requestParameters(parameters: requestParameters, encoding: JSONEncoding.default)
@@ -349,6 +355,8 @@ extension APITarget: TargetType {
         
         case .allCCTV(let request): return request.requestParameters
         case .allCCTVTree(let request): return request.requestParameters
+        case .parking(let cameraID, _): return ["cameraId": cameraID]
+        case .parkingFrame: return [:]
         case .overviewCCTV(let request): return request.requestParameters
         case .youtube(let request): return request.requestParameters
         case .recPrepare(let request): return request.requestParameters
