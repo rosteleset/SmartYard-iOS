@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "Google Карты";
 "camera.city.parking.live" = "Прямой эфир";
 "camera.city.parking.loadFailed" = "Не удалось обновить данные. Потяните вниз, чтобы повторить.";
+"camera.city.parking.mapButton" = "Парковки";
 "camera.city.parking.noFreeSpaces" = "Свободных мест нет";
 "camera.city.parking.parking" = "Парковка";
 "camera.city.parking.route" = "Построить маршрут";

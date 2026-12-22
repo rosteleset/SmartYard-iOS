@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "Google Maps";
 "camera.city.parking.live" = "Live video";
 "camera.city.parking.loadFailed" = "Couldn’t refresh parking data. Pull down to try again.";
+"camera.city.parking.mapButton" = "Parking";
 "camera.city.parking.noFreeSpaces" = "No spaces available";
 "camera.city.parking.parking" = "Parking";
 "camera.city.parking.route" = "Get directions";

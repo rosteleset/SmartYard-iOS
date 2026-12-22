@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "خرائط Google";
 "camera.city.parking.live" = "بث مباشر";
 "camera.city.parking.loadFailed" = "تعذّر تحديث البيانات. اسحب لأسفل للمحاولة مرة أخرى.";
+"camera.city.parking.mapButton" = "مواقف السيارات";
 "camera.city.parking.noFreeSpaces" = "لا توجد أماكن متاحة";
 "camera.city.parking.parking" = "موقف السيارات";
 "camera.city.parking.route" = "الحصول على الاتجاهات";

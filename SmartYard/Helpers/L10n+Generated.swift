@@ -218,6 +218,7 @@ extension L10n {
                 static let googleMaps = tr("camera.city.parking.googleMaps")
                 static let live = tr("camera.city.parking.live")
                 static let loadFailed = tr("camera.city.parking.loadFailed")
+                static let mapButton = tr("camera.city.parking.mapButton")
                 static let noFreeSpaces = tr("camera.city.parking.noFreeSpaces")
                 static let parking = tr("camera.city.parking.parking")
                 static let route = tr("camera.city.parking.route")

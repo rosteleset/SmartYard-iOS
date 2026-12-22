@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "Google Карталар";
 "camera.city.parking.live" = "Тікелей эфир";
 "camera.city.parking.loadFailed" = "Деректерді жаңарту мүмкін болмады. Қайталап көру үшін төмен тартыңыз.";
+"camera.city.parking.mapButton" = "Тұрақтар";
 "camera.city.parking.noFreeSpaces" = "Бос орын жоқ";
 "camera.city.parking.parking" = "Тұрақ";
 "camera.city.parking.route" = "Бағыт құру";

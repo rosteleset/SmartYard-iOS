@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "Google Xaritalar";
 "camera.city.parking.live" = "Jonli efir";
 "camera.city.parking.loadFailed" = "Maʼlumotlarni yangilab bo‘lmadi. Qayta urinish uchun pastga torting.";
+"camera.city.parking.mapButton" = "Avtoturargohlar";
 "camera.city.parking.noFreeSpaces" = "Bo‘sh joy yo‘q";
 "camera.city.parking.parking" = "Avtoturargoh";
 "camera.city.parking.route" = "Yo‘nalish qurish";

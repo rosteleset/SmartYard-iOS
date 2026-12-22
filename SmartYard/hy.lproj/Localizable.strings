@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "Google Քարտեզներ";
 "camera.city.parking.live" = "Ուղիղ եթեր";
 "camera.city.parking.loadFailed" = "Չհաջողվեց թարմացնել տվյալները։ Կրկին փորձելու համար քաշեք ներքև։";
+"camera.city.parking.mapButton" = "Կայանատեղիներ";
 "camera.city.parking.noFreeSpaces" = "Ազատ տեղեր չկան";
 "camera.city.parking.parking" = "Կայանատեղի";
 "camera.city.parking.route" = "Կառուցել երթուղի";

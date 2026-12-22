@@ -161,6 +161,7 @@
 "camera.city.parking.googleMaps" = "Google Карти";
 "camera.city.parking.live" = "На живо";
 "camera.city.parking.loadFailed" = "Неуспешно обновяване на данните. Издърпайте надолу, за да опитате отново.";
+"camera.city.parking.mapButton" = "Паркинги";
 "camera.city.parking.noFreeSpaces" = "Няма свободни места";
 "camera.city.parking.parking" = "Паркинг";
 "camera.city.parking.route" = "Покажи маршрут";
