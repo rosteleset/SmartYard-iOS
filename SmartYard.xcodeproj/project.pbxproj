@@ -926,6 +926,9 @@
 		BA3E9F8C49DEFE9E2E2FF481 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = EB50E3FDE07A65C558CE534E /* RxSwift */; };
 		E9E0894CB688399365970F99 /* APIParking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D7AC45E9288544F9CA5534 /* APIParking.swift */; };
 		0919C87EE34A31408195E550 /* APIParking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D7AC45E9288544F9CA5534 /* APIParking.swift */; };
+		D5AF98F66B483AEA2C2CE52A /* ParkingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A565A683BDAED8F1BA02BC /* ParkingStore.swift */; };
+		0A89E43D2D2850D93C6E9EB6 /* ParkingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A565A683BDAED8F1BA02BC /* ParkingStore.swift */; };
+		597941AEBE526B7D65B88E91 /* ParkingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16CD0A2E50863D01B223018 /* ParkingTests.swift */; };
 		BC1E260BDDEBB789A99EE001 /* SYBluetoothShortcutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E260BDDEBB789A99EE002 /* SYBluetoothShortcutStore.swift */; };
 		BC1E260BDDEBB789A99EE011 /* SYBluetoothKeyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E260BDDEBB789A99EE012 /* SYBluetoothKeyCache.swift */; };
 		BC1E260BDDEBB789A99EE032 /* BluetoothAccess in Frameworks */ = {isa = PBXBuildFile; productRef = BC1E260BDDEBB789A99EE031 /* BluetoothAccess */; };
@@ -1914,6 +1917,8 @@
 		663D630A2FC0000000A70101 /* UserNameAgreement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserNameAgreement.swift; sourceTree = "<group>"; };
 		1967D57E6CBB4D0AB862FA48 /* UserNameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserNameStore.swift; sourceTree = "<group>"; };
 		45D7AC45E9288544F9CA5534 /* APIParking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIParking.swift; sourceTree = "<group>"; };
+		25A565A683BDAED8F1BA02BC /* ParkingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingStore.swift; sourceTree = "<group>"; };
+		F16CD0A2E50863D01B223018 /* ParkingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingTests.swift; sourceTree = "<group>"; };
 		BC1E260BDDEBB789A99EE002 /* SYBluetoothShortcutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SYBluetoothShortcutStore.swift; sourceTree = "<group>"; };
 		BC1E260BDDEBB789A99EE012 /* SYBluetoothKeyCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SYBluetoothKeyCache.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -2272,6 +2277,7 @@
 			isa = PBXGroup;
 			children = (
 				3A003CE425E045FD002F193B /* RequestRecord */,
+				C42F5F09F48897788A65DB83 /* Parking */,
 				3A8B952925D9336D007CDD3C /* CityCamsCoordinator.swift */,
 				3AB41E0825C2008800AEC8C3 /* CityMap */,
 				3A18346C25D9ACE700139385 /* SelectedCamera */,
@@ -5504,6 +5510,7 @@
 				C0D3B1000000000000000004 /* AddressListTransformerTests.swift */,
 				C0D3B1000000000000000006 /* MessagePushRoutingPolicyTests.swift */,
 				C0D3B1000000000000000008 /* IncomingCallRoutingPolicyTests.swift */,
+				F16CD0A2E50863D01B223018 /* ParkingTests.swift */,
 				C0D3C1000000000000000012 /* SessionStoreTests.swift */,
 				C0D3D1000000000000000013 /* OperatorConfigurationTests.swift */,
 				C0D3F4000000000000000009 /* MockFacesRepositoryTests.swift */,
@@ -6137,6 +6144,22 @@
 			isa = PBXGroup;
 			children = (
 				1967D57E6CBB4D0AB862FA48 /* UserNameStore.swift */,
+			);
+			path = Stores;
+			sourceTree = "<group>";
+		};
+		C42F5F09F48897788A65DB83 /* Parking */ = {
+			isa = PBXGroup;
+			children = (
+				CE8FF34C552CB5ED2089BD5E /* Stores */,
+			);
+			path = Parking;
+			sourceTree = "<group>";
+		};
+		CE8FF34C552CB5ED2089BD5E /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				25A565A683BDAED8F1BA02BC /* ParkingStore.swift */,
 			);
 			path = Stores;
 			sourceTree = "<group>";
@@ -6940,6 +6963,7 @@
 				8BF854D92E9009710074F080 /* SharedWebKit.swift in Sources */,
 				84F64936247402DC000C0028 /* SelectCameraContainerViewModel.swift in Sources */,
 				E9E0894CB688399365970F99 /* APIParking.swift in Sources */,
+				D5AF98F66B483AEA2C2CE52A /* ParkingStore.swift in Sources */,
 				3A8B952A25D9336D007CDD3C /* CityCamsCoordinator.swift in Sources */,
 				8B9658B32E81702900C9F9DA /* NameValidationPattern.swift in Sources */,
 				3AC5C71626131D4A008D74DE /* HistoryLoadingTableViewCell.swift in Sources */,
@@ -7473,6 +7497,8 @@
 				C0D3C1000000000000000002 /* SessionStore.swift in Sources */,
 				C0D3C1000000000000000003 /* APIClientName.swift in Sources */,
 				0919C87EE34A31408195E550 /* APIParking.swift in Sources */,
+				0A89E43D2D2850D93C6E9EB6 /* ParkingStore.swift in Sources */,
+				597941AEBE526B7D65B88E91 /* ParkingTests.swift in Sources */,
 				C0D3C1000000000000000004 /* SessionStoreTests.swift in Sources */,
 				C0D3A1000000000000000003 /* ParanoidPushPayload.swift in Sources */,
 				C0D3A1000000000000000004 /* AuthorizationErrorClassifier.swift in Sources */,
