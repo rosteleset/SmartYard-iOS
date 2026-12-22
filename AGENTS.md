@@ -6,7 +6,7 @@
 - Do not ask the user to run a build that Codex can run directly.
 - Verify changes with static analysis and an appropriate targeted build.
 - If a build fails, inspect the error and fix issues related to the current task.
-- Push the `Sesame` branch only to the `gitap` remote.
+- Push the `Sesame` branch only to its designated private upstream. Never push it to `PUBLIC`.
 - Push the `Teledom(OEM-version)` branch only to the `PUBLIC` GitHub remote.
 - Use this commit message format:
 
