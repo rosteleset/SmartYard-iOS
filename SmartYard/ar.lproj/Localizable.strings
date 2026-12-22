@@ -153,6 +153,19 @@
 
 "camera.city.detail.addressPlaceholder" = "تامبوف، شارع سوفيتسكايا، 16";
 "camera.city.detail.title" = "الكاميرا ";
+"camera.city.parking.appleMaps" = "خرائط Apple";
+"camera.city.parking.areaFree" = "%1$@ — المتاح %2$d من أصل %3$d";
+"camera.city.parking.areas" = "مناطق وقوف السيارات (%d)";
+"camera.city.parking.free" = "المتاح %1$d من أصل %2$d";
+"camera.city.parking.freeSpaces" = "الأماكن المتاحة";
+"camera.city.parking.googleMaps" = "خرائط Google";
+"camera.city.parking.live" = "بث مباشر";
+"camera.city.parking.loadFailed" = "تعذّر تحديث البيانات. اسحب لأسفل للمحاولة مرة أخرى.";
+"camera.city.parking.noFreeSpaces" = "لا توجد أماكن متاحة";
+"camera.city.parking.parking" = "موقف السيارات";
+"camera.city.parking.route" = "الحصول على الاتجاهات";
+"camera.city.parking.unavailable" = "بيانات مواقف السيارات غير متاحة حاليًا";
+"camera.city.parking.yandexMaps" = "خرائط ياندكس";
 
 "camera.online.title" = "متصل";
 

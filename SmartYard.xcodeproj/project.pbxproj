@@ -20,8 +20,8 @@
 		3A0275662707000B00FD7854 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A4D47B23EC19110070A591 /* Constants.swift */; };
 		3A0275672707000F00FD7854 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A4D47B23EC19110070A591 /* Constants.swift */; };
 		3A03FCF925DD5AA500B8488A /* YTVideoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A03FCF825DD5AA500B8488A /* YTVideoModel.swift */; };
-		3A03FD0125DD5D5700B8488A /* YTCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A03FCFF25DD5D5700B8488A /* YTCollectionViewCell.swift */; };
-		3A03FD0225DD5D5700B8488A /* YTCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A03FD0025DD5D5700B8488A /* YTCollectionViewCell.xib */; };
+		3A03FD0125DD5D5700B8488A /* CityCameraScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A03FCFF25DD5D5700B8488A /* CityCameraScreen.swift */; };
+		D24AF334CC4511B1A37B0102 /* CityCameraStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24AF334CC4511B1A37B0103 /* CityCameraStore.swift */; };
 		3A114809295B0D8E00AAD2D6 /* PhoneField.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A114808295B0D8E00AAD2D6 /* PhoneField.xib */; };
 		3A11480B295B0DA900AAD2D6 /* PhoneField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A11480A295B0DA900AAD2D6 /* PhoneField.swift */; };
 		3A114812296EC3A300AAD2D6 /* InputAddressViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A114814296EC3A300AAD2D6 /* InputAddressViewController.xib */; };
@@ -124,7 +124,6 @@
 		3A8FC7432B09EA8700F90D73 /* ServiceUnavailableViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC7452B09EA8700F90D73 /* ServiceUnavailableViewController.xib */; };
 		3A8FC7482B09ED7B00F90D73 /* RequestRecordViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC74A2B09ED7B00F90D73 /* RequestRecordViewController.xib */; };
 		3A8FC74D2B09F0F400F90D73 /* CityMapViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC74F2B09F0F400F90D73 /* CityMapViewController.xib */; };
-		3A8FC7522B09F11400F90D73 /* CityCameraViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC7542B09F11400F90D73 /* CityCameraViewController.xib */; };
 		3A8FC75C2B09F1E300F90D73 /* MainMenuViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC75E2B09F1E300F90D73 /* MainMenuViewController.xib */; };
 		3A8FC7612B09F21F00F90D73 /* ServicesActivationRequestViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC7632B09F21F00F90D73 /* ServicesActivationRequestViewController.xib */; };
 		3A8FC7702B09F97C00F90D73 /* QRCodeScanViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3A8FC7722B09F97C00F90D73 /* QRCodeScanViewController.xib */; };
@@ -928,6 +927,11 @@
 		0919C87EE34A31408195E550 /* APIParking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D7AC45E9288544F9CA5534 /* APIParking.swift */; };
 		D5AF98F66B483AEA2C2CE52A /* ParkingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A565A683BDAED8F1BA02BC /* ParkingStore.swift */; };
 		0A89E43D2D2850D93C6E9EB6 /* ParkingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A565A683BDAED8F1BA02BC /* ParkingStore.swift */; };
+		284107D30737EB815FEB8550 /* ParkingSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79D3813057E9ABB26A82F4F9 /* ParkingSummaryView.swift */; };
+		B73E3206B63A8018A788C210 /* ParkingFrameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38A3C0353A5C7C03AC8D7C59 /* ParkingFrameView.swift */; };
+		A90AE91294D8347D15DB795A /* ParkingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 323E9A28FD903D59D4080B43 /* ParkingPanel.swift */; };
+		D24AF334CC4511B1A37B0100 /* ParkingZonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24AF334CC4511B1A37B0101 /* ParkingZonesView.swift */; };
+		8DA3C35ED6EE4A2CBF8AB714 /* ParkingMediaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB9F15E0E204572839C12B3 /* ParkingMediaView.swift */; };
 		597941AEBE526B7D65B88E91 /* ParkingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F16CD0A2E50863D01B223018 /* ParkingTests.swift */; };
 		BC1E260BDDEBB789A99EE001 /* SYBluetoothShortcutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E260BDDEBB789A99EE002 /* SYBluetoothShortcutStore.swift */; };
 		BC1E260BDDEBB789A99EE011 /* SYBluetoothKeyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E260BDDEBB789A99EE012 /* SYBluetoothKeyCache.swift */; };
@@ -1028,8 +1032,8 @@
 		3A003CE525E0466C002F193B /* RequestRecordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestRecordViewModel.swift; sourceTree = "<group>"; };
 		3A003CF025E04EE3002F193B /* RequestRecordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestRecordViewController.swift; sourceTree = "<group>"; };
 		3A03FCF825DD5AA500B8488A /* YTVideoModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTVideoModel.swift; sourceTree = "<group>"; };
-		3A03FCFF25DD5D5700B8488A /* YTCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTCollectionViewCell.swift; sourceTree = "<group>"; };
-		3A03FD0025DD5D5700B8488A /* YTCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YTCollectionViewCell.xib; sourceTree = "<group>"; };
+		3A03FCFF25DD5D5700B8488A /* CityCameraScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityCameraScreen.swift; sourceTree = "<group>"; };
+		D24AF334CC4511B1A37B0103 /* CityCameraStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityCameraStore.swift; sourceTree = "<group>"; };
 		3A114808295B0D8E00AAD2D6 /* PhoneField.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PhoneField.xib; sourceTree = "<group>"; };
 		3A11480A295B0DA900AAD2D6 /* PhoneField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneField.swift; sourceTree = "<group>"; };
 		3A11480F296EC23100AAD2D6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Intents.strings; sourceTree = "<group>"; };
@@ -1135,7 +1139,6 @@
 		3A8FC7442B09EA8700F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/ServiceUnavailableViewController.xib; sourceTree = "<group>"; };
 		3A8FC7492B09ED7B00F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/RequestRecordViewController.xib; sourceTree = "<group>"; };
 		3A8FC74E2B09F0F400F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/CityMapViewController.xib; sourceTree = "<group>"; };
-		3A8FC7532B09F11400F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/CityCameraViewController.xib; sourceTree = "<group>"; };
 		3A8FC75D2B09F1E300F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenuViewController.xib; sourceTree = "<group>"; };
 		3A8FC7622B09F21F00F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/ServicesActivationRequestViewController.xib; sourceTree = "<group>"; };
 		3A8FC7712B09F97C00F90D73 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/QRCodeScanViewController.xib; sourceTree = "<group>"; };
@@ -1918,6 +1921,11 @@
 		1967D57E6CBB4D0AB862FA48 /* UserNameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserNameStore.swift; sourceTree = "<group>"; };
 		45D7AC45E9288544F9CA5534 /* APIParking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIParking.swift; sourceTree = "<group>"; };
 		25A565A683BDAED8F1BA02BC /* ParkingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingStore.swift; sourceTree = "<group>"; };
+		79D3813057E9ABB26A82F4F9 /* ParkingSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingSummaryView.swift; sourceTree = "<group>"; };
+		38A3C0353A5C7C03AC8D7C59 /* ParkingFrameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingFrameView.swift; sourceTree = "<group>"; };
+		323E9A28FD903D59D4080B43 /* ParkingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingPanel.swift; sourceTree = "<group>"; };
+		D24AF334CC4511B1A37B0101 /* ParkingZonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingZonesView.swift; sourceTree = "<group>"; };
+		1FB9F15E0E204572839C12B3 /* ParkingMediaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingMediaView.swift; sourceTree = "<group>"; };
 		F16CD0A2E50863D01B223018 /* ParkingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingTests.swift; sourceTree = "<group>"; };
 		BC1E260BDDEBB789A99EE002 /* SYBluetoothShortcutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SYBluetoothShortcutStore.swift; sourceTree = "<group>"; };
 		BC1E260BDDEBB789A99EE012 /* SYBluetoothKeyCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SYBluetoothKeyCache.swift; sourceTree = "<group>"; };
@@ -2035,20 +2043,27 @@
 		3A03FCFE25DD5D0A00B8488A /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				3A03FCFF25DD5D5700B8488A /* YTCollectionViewCell.swift */,
-				3A03FD0025DD5D5700B8488A /* YTCollectionViewCell.xib */,
+				3A03FCFF25DD5D5700B8488A /* CityCameraScreen.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		D24AF334CC4511B1A37B0104 /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				D24AF334CC4511B1A37B0103 /* CityCameraStore.swift */,
+			);
+			path = Stores;
 			sourceTree = "<group>";
 		};
 		3A18346C25D9ACE700139385 /* SelectedCamera */ = {
 			isa = PBXGroup;
 			children = (
+				D24AF334CC4511B1A37B0104 /* Stores */,
 				3A03FCFE25DD5D0A00B8488A /* Views */,
 				3A03FCFD25DD5CF200B8488A /* Entries */,
 				3A18346E25D9AD8600139385 /* CityCameraViewController.swift */,
 				A649D4EAC77ABA9CAF49E771 /* CityCameraViewController+Playback.swift */,
-				3A8FC7542B09F11400F90D73 /* CityCameraViewController.xib */,
 				3A18346D25D9AD8600139385 /* CityCameraViewModel.swift */,
 			);
 			path = SelectedCamera;
@@ -6152,6 +6167,7 @@
 			isa = PBXGroup;
 			children = (
 				CE8FF34C552CB5ED2089BD5E /* Stores */,
+				E2D3384821EE547E2D5E3113 /* Views */,
 			);
 			path = Parking;
 			sourceTree = "<group>";
@@ -6162,6 +6178,18 @@
 				25A565A683BDAED8F1BA02BC /* ParkingStore.swift */,
 			);
 			path = Stores;
+			sourceTree = "<group>";
+		};
+		E2D3384821EE547E2D5E3113 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				79D3813057E9ABB26A82F4F9 /* ParkingSummaryView.swift */,
+				38A3C0353A5C7C03AC8D7C59 /* ParkingFrameView.swift */,
+				323E9A28FD903D59D4080B43 /* ParkingPanel.swift */,
+				D24AF334CC4511B1A37B0101 /* ParkingZonesView.swift */,
+				1FB9F15E0E204572839C12B3 /* ParkingMediaView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -6480,7 +6508,6 @@
 			files = (
 				3A8FC6EE2B06619A00F90D73 /* ArchivePageViewController.xib in Resources */,
 				3A8FC7962B0A09E400F90D73 /* AccessView.xib in Resources */,
-				3A8FC7522B09F11400F90D73 /* CityCameraViewController.xib in Resources */,
 				3A8FC6E42B06617500F90D73 /* CamerasListViewController.xib in Resources */,
 				3A8FC7432B09EA8700F90D73 /* ServiceUnavailableViewController.xib in Resources */,
 				3A8FC7612B09F21F00F90D73 /* ServicesActivationRequestViewController.xib in Resources */,
@@ -6515,7 +6542,6 @@
 				3A8FC72F2B09E51200F90D73 /* SettingsViewController.xib in Resources */,
 				84963974248680C10086B6E9 /* VideoPeriodPickerCell.xib in Resources */,
 				8B075A8F2DF2D6FC00114B5E /* GateAccessCell.xib in Resources */,
-				3A03FD0225DD5D5700B8488A /* YTCollectionViewCell.xib in Resources */,
 				84B9EC9623E0884400979C39 /* linphonerc_factory in Resources */,
 				845842D724223D7D0019635E /* AddressSettingsSkeletonView.xib in Resources */,
 				3A8FC68D2B065DB600F90D73 /* AvailableServicesViewController.xib in Resources */,
@@ -6964,6 +6990,11 @@
 				84F64936247402DC000C0028 /* SelectCameraContainerViewModel.swift in Sources */,
 				E9E0894CB688399365970F99 /* APIParking.swift in Sources */,
 				D5AF98F66B483AEA2C2CE52A /* ParkingStore.swift in Sources */,
+				284107D30737EB815FEB8550 /* ParkingSummaryView.swift in Sources */,
+				B73E3206B63A8018A788C210 /* ParkingFrameView.swift in Sources */,
+				A90AE91294D8347D15DB795A /* ParkingPanel.swift in Sources */,
+				D24AF334CC4511B1A37B0100 /* ParkingZonesView.swift in Sources */,
+				8DA3C35ED6EE4A2CBF8AB714 /* ParkingMediaView.swift in Sources */,
 				3A8B952A25D9336D007CDD3C /* CityCamsCoordinator.swift in Sources */,
 				8B9658B32E81702900C9F9DA /* NameValidationPattern.swift in Sources */,
 				3AC5C71626131D4A008D74DE /* HistoryLoadingTableViewCell.swift in Sources */,
@@ -7353,7 +7384,8 @@
 				84B89A9823F2FA97009692B4 /* ServiceIsActivatedViewController.swift in Sources */,
 				84D29BAD24BDCBC300CFBE6B /* IncomingCallStateContainer.swift in Sources */,
 				3A67173D2AE150F200D6B9C7 /* CamerasListViewModel.swift in Sources */,
-				3A03FD0125DD5D5700B8488A /* YTCollectionViewCell.swift in Sources */,
+				3A03FD0125DD5D5700B8488A /* CityCameraScreen.swift in Sources */,
+				D24AF334CC4511B1A37B0102 /* CityCameraStore.swift in Sources */,
 				844AC3C323EB1CCF0066006D /* NSAttributedString+Extensions.swift in Sources */,
 				3AB41E0A25C200B900AEC8C3 /* CityMapViewModel.swift in Sources */,
 				FA1A22A12CE3893800B8F919 /* ThemeManager.swift in Sources */,
@@ -7940,14 +7972,6 @@
 				3A8FC74E2B09F0F400F90D73 /* Base */,
 			);
 			name = CityMapViewController.xib;
-			sourceTree = "<group>";
-		};
-		3A8FC7542B09F11400F90D73 /* CityCameraViewController.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				3A8FC7532B09F11400F90D73 /* Base */,
-			);
-			name = CityCameraViewController.xib;
 			sourceTree = "<group>";
 		};
 		3A8FC75E2B09F1E300F90D73 /* MainMenuViewController.xib */ = {

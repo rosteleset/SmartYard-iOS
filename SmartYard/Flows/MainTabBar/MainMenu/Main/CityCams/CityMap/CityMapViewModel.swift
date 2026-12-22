@@ -78,24 +78,14 @@ final class CityMapViewModel: BaseViewModel {
     }
 
     private func loadCameras(errorTracker: ErrorTracker, activityTracker: ActivityTracker) {
-        apiWrapper.getOverviewCCTV()
+        apiWrapper.getOverviewCCTV(forceRefresh: true)
             .trackError(errorTracker)
             .trackActivity(activityTracker)
             .asDriver(onErrorJustReturn: nil)
             .ignoreNil()
             .map { response in
                 response.enumerated().map { offset, element in
-                    CityCameraObject(
-                        id: element.id,
-                        position: element.coordinate,
-                        cameraNumber: offset + 1,
-                        name: element.name,
-                        video: element.video,
-                        token: element.token,
-                        serverType: element.serverType,
-                        hlsMode: element.hlsMode,
-                        hasSound: element.hasSound
-                    )
+                    CityCameraObject(camera: element, number: offset + 1)
                 }
             }
             .drive(

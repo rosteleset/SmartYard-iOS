@@ -153,6 +153,19 @@
 
 "camera.city.detail.addressPlaceholder" = "Tambov, Sovetskaya St., 16";
 "camera.city.detail.title" = "Camera ";
+"camera.city.parking.appleMaps" = "Apple Maps";
+"camera.city.parking.areaFree" = "%1$@ — %2$d of %3$d free";
+"camera.city.parking.areas" = "Parking zones (%d)";
+"camera.city.parking.free" = "%1$d of %2$d spaces free";
+"camera.city.parking.freeSpaces" = "Available spaces";
+"camera.city.parking.googleMaps" = "Google Maps";
+"camera.city.parking.live" = "Live video";
+"camera.city.parking.loadFailed" = "Couldn’t refresh parking data. Pull down to try again.";
+"camera.city.parking.noFreeSpaces" = "No spaces available";
+"camera.city.parking.parking" = "Parking";
+"camera.city.parking.route" = "Get directions";
+"camera.city.parking.unavailable" = "Parking data is not available right now";
+"camera.city.parking.yandexMaps" = "Yandex Maps";
 
 "camera.online.title" = "Online";
 

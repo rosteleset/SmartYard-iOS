@@ -11,9 +11,11 @@ import SwiftUI
 /// The existing WhiteButtonWithBorder appearance.
 struct SYOutlineButtonStyle: ButtonStyle {
     private let font: Font
+    private let height: CGFloat
 
-    init(font: Font = SYFont.semibold(size: 18)) {
+    init(font: Font = SYFont.semibold(size: 18), height: CGFloat = 60) {
         self.font = font
+        self.height = height
     }
 
     @Environment(\.isEnabled)
@@ -30,7 +32,7 @@ struct SYOutlineButtonStyle: ButtonStyle {
             .foregroundStyle(foreground)
             .opacity(configuration.isPressed ? 0.3 : 1)
             .frame(maxWidth: .infinity)
-            .frame(height: 60)
+            .frame(height: height)
             .background(
                 SYColor.secondBackground,
                 in: RoundedRectangle(cornerRadius: 12, style: .circular)

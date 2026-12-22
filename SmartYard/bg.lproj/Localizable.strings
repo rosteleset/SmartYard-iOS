@@ -153,6 +153,19 @@
 
 "camera.city.detail.addressPlaceholder" = "г. Тамбов, ул. Советская, 16";
 "camera.city.detail.title" = "Камера ";
+"camera.city.parking.appleMaps" = "Apple Карти";
+"camera.city.parking.areaFree" = "%1$@ — свободни %2$d от %3$d";
+"camera.city.parking.areas" = "Зони за паркиране (%d)";
+"camera.city.parking.free" = "Свободни %1$d от %2$d";
+"camera.city.parking.freeSpaces" = "Свободни места";
+"camera.city.parking.googleMaps" = "Google Карти";
+"camera.city.parking.live" = "На живо";
+"camera.city.parking.loadFailed" = "Неуспешно обновяване на данните. Издърпайте надолу, за да опитате отново.";
+"camera.city.parking.noFreeSpaces" = "Няма свободни места";
+"camera.city.parking.parking" = "Паркинг";
+"camera.city.parking.route" = "Покажи маршрут";
+"camera.city.parking.unavailable" = "В момента няма данни за паркинга";
+"camera.city.parking.yandexMaps" = "Yandex Карти";
 
 "camera.online.title" = "Онлайн";
 

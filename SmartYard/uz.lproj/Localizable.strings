@@ -153,6 +153,19 @@
 
 "camera.city.detail.addressPlaceholder" = "Тамбов ш., Советская кўчаси, 16";
 "camera.city.detail.title" = "Kamera ";
+"camera.city.parking.appleMaps" = "Apple Xaritalar";
+"camera.city.parking.areaFree" = "%1$@ — %3$d tadan %2$d ta bo‘sh";
+"camera.city.parking.areas" = "Avtoturargoh zonalari (%d)";
+"camera.city.parking.free" = "%2$d tadan %1$d ta joy bo‘sh";
+"camera.city.parking.freeSpaces" = "Bo‘sh joylar";
+"camera.city.parking.googleMaps" = "Google Xaritalar";
+"camera.city.parking.live" = "Jonli efir";
+"camera.city.parking.loadFailed" = "Maʼlumotlarni yangilab bo‘lmadi. Qayta urinish uchun pastga torting.";
+"camera.city.parking.noFreeSpaces" = "Bo‘sh joy yo‘q";
+"camera.city.parking.parking" = "Avtoturargoh";
+"camera.city.parking.route" = "Yo‘nalish qurish";
+"camera.city.parking.unavailable" = "Avtoturargoh maʼlumotlari hozircha mavjud emas";
+"camera.city.parking.yandexMaps" = "Yandex Xaritalar";
 
 "camera.online.title" = "Onlayn";
 

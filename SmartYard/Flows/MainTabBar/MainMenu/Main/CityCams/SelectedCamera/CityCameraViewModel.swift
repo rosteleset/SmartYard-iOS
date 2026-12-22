@@ -17,34 +17,38 @@ final class CityCameraViewModel: BaseViewModel {
     private let apiWrapper: APIWrapper
     private let router: WeakRouter<CityCamsRoute>
     private let camera: CityCameraObject
-    private let youTubeVideos = PublishSubject<[YouTubeVideo]>()
+    let parkingStore: ParkingStore?
+    private let youTubeVideos = ReplaySubject<[YouTubeVideo]>.create(bufferSize: 1)
     private let reloadingFinishedSubject = PublishSubject<Void>()
     
     init(camera: CityCameraObject, apiWrapper: APIWrapper, router: WeakRouter<CityCamsRoute>) {
         self.camera = camera
         self.apiWrapper = apiWrapper
         self.router = router
+        guard UserDefaults.standard.showsParkingOnCityMap, camera.parking != nil else {
+            parkingStore = nil
+            return
+        }
+        parkingStore = ParkingStore(
+            detail: { apiWrapper.getParking(cameraID: camera.id) },
+            frame: apiWrapper.getParkingFrame,
+            onUpdate: { camera.parking = $0 }
+        )
     }
     
-    fileprivate func loadVideos(errorTracker: ErrorTracker, activityTracker: ActivityTracker, forceRefresh: Bool = false) {
+    fileprivate func loadVideos(errorTracker: ErrorTracker, forceRefresh: Bool = false) {
         apiWrapper.getYouTubeVideo(cameraId: camera.id, forceRefresh: forceRefresh)
             .trackError(errorTracker)
             .asDriver(onErrorJustReturn: nil)
-            .delay(.seconds(3))
-            .trackActivity(activityTracker)
-            .ignoreNil()
-            .drive(
-                onNext: { [weak self] videos in
-                    self?.youTubeVideos.onNext(videos)
-                    self?.reloadingFinishedSubject.onNext(())
-                }
-            )
+            .drive(with: self) { owner, videos in
+                owner.youTubeVideos.onNext(videos ?? [])
+                owner.reloadingFinishedSubject.onNext(())
+            }
             .disposed(by: disposeBag)
     }
     
     func transform(_ input: Input) -> Output {
         let errorTracker = ErrorTracker()
-        let activityTracker = ActivityTracker()
         
         errorTracker.asDriver()
             .drive(
@@ -67,19 +71,18 @@ final class CityCameraViewModel: BaseViewModel {
             )
             .disposed(by: disposeBag)
         
-        bindVideoActions(input, errorTracker: errorTracker, activityTracker: activityTracker)
+        bindVideoActions(input, errorTracker: errorTracker)
 
-        loadVideos(errorTracker: errorTracker, activityTracker: activityTracker)
+        loadVideos(errorTracker: errorTracker)
 
         return Output(
-            isLoading: activityTracker.asDriver(),
             reloadingFinished: reloadingFinishedSubject.asDriverOnErrorJustComplete(),
             camera: self.camera,
             videos: youTubeVideos.asDriver(onErrorJustReturn: [])
         )
     }
 
-    private func bindVideoActions(_ input: Input, errorTracker: ErrorTracker, activityTracker: ActivityTracker) {
+    private func bindVideoActions(_ input: Input, errorTracker: ErrorTracker) {
         input.videoTrigger
             .drive(
                 onNext: { [weak self] urlString in
@@ -106,7 +109,7 @@ final class CityCameraViewModel: BaseViewModel {
         input.refreshDataTrigger
             .drive(
                 onNext: { [weak self] in
-                    self?.loadVideos(errorTracker: errorTracker, activityTracker: activityTracker, forceRefresh: true)
+                    self?.loadVideos(errorTracker: errorTracker, forceRefresh: true)
                 }
             )
             .disposed(by: disposeBag)
@@ -124,7 +127,6 @@ extension CityCameraViewModel {
     }
     
     struct Output {
-        let isLoading: Driver<Bool>
         let reloadingFinished: Driver<Void>
         let camera: CityCameraObject
         let videos: Driver<[YouTubeVideo]>

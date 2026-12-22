@@ -146,13 +146,26 @@
 "camera.archivePlayer.selectFragmentButton" = "Выбрать фрагмент";
 "camera.archivePlayer.videoDated" = "Видео от";
 
-"camera.city.incidentsTitle" = "Проишествия";
+"camera.city.incidentsTitle" = "Происшествия";
 "camera.city.mapTitle" = "Карта";
 "camera.city.publicCamerasTitle" = "Городские камеры";
 "camera.city.requestRecordButton" = "Запросить запись";
 
 "camera.city.detail.addressPlaceholder" = "г. Тамбов, ул. Советская, 16";
 "camera.city.detail.title" = "Камера ";
+"camera.city.parking.appleMaps" = "Карты Apple";
+"camera.city.parking.areaFree" = "%1$@ — свободно %2$d из %3$d";
+"camera.city.parking.areas" = "Парковочные зоны (%d)";
+"camera.city.parking.free" = "Свободно %1$d из %2$d";
+"camera.city.parking.freeSpaces" = "Свободные места";
+"camera.city.parking.googleMaps" = "Google Карты";
+"camera.city.parking.live" = "Прямой эфир";
+"camera.city.parking.loadFailed" = "Не удалось обновить данные. Потяните вниз, чтобы повторить.";
+"camera.city.parking.noFreeSpaces" = "Свободных мест нет";
+"camera.city.parking.parking" = "Парковка";
+"camera.city.parking.route" = "Построить маршрут";
+"camera.city.parking.unavailable" = "Данные о парковке сейчас недоступны";
+"camera.city.parking.yandexMaps" = "Яндекс Карты";
 
 "camera.online.title" = "Онлайн";
 

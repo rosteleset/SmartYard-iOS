@@ -208,6 +208,22 @@ extension L10n {
                 static let addressPlaceholder = tr("camera.city.detail.addressPlaceholder")
                 static let title = tr("camera.city.detail.title")
             }
+
+            enum Parking {
+                static let appleMaps = tr("camera.city.parking.appleMaps")
+                static let areaFree = tr("camera.city.parking.areaFree")
+                static let areas = tr("camera.city.parking.areas")
+                static let free = tr("camera.city.parking.free")
+                static let freeSpaces = tr("camera.city.parking.freeSpaces")
+                static let googleMaps = tr("camera.city.parking.googleMaps")
+                static let live = tr("camera.city.parking.live")
+                static let loadFailed = tr("camera.city.parking.loadFailed")
+                static let noFreeSpaces = tr("camera.city.parking.noFreeSpaces")
+                static let parking = tr("camera.city.parking.parking")
+                static let route = tr("camera.city.parking.route")
+                static let unavailable = tr("camera.city.parking.unavailable")
+                static let yandexMaps = tr("camera.city.parking.yandexMaps")
+            }
         }
 
         enum Online {
