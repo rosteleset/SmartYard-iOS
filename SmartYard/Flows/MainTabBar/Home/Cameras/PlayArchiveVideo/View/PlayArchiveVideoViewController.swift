@@ -100,6 +100,17 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
     @IBOutlet private weak var screenshotImageView: UIImageView!
     @IBOutlet private weak var rangeSlider: SimpleVideoRangeSlider!
     
+    // MARK: Motion events
+    
+    @IBOutlet private weak var archiveScrollView: UIScrollView!
+    @IBOutlet private weak var motionEventsCollectionView: MotionEventsCollectionView!
+    @IBOutlet private var motionEventsTopConstraint: NSLayoutConstraint!
+    
+    private let motionEvents = BehaviorRelay<[ArchiveMotionEvent]>(value: [])
+    private let motionEventPreviewLoader = MotionEventPreviewLoader()
+    private var pendingMotionEventDate: Date?
+    private var isPeriodVideoLoaded = false
+    
     private let viewModel: PlayArchiveVideoViewModel
     
     private let periodsProxy = BehaviorSubject<[ArchiveVideoPreviewPeriod]>(value: [])
@@ -483,7 +494,9 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
                           let offset = arg.object as? Int else {
                           return
                     }
-                    let newPos = self.ranges.first!.startDate.addingTimeInterval(self.baseTimerShift + Double(offset))
+                    let playbackPosition = (try? self.currentPlaybackTime.value().seconds) ?? self.baseTimerShift
+                    let currentPosition = playbackPosition.isFinite ? playbackPosition : self.baseTimerShift
+                    let newPos = self.ranges.first!.startDate.addingTimeInterval(currentPosition + Double(offset))
                     self.seekToTrigger.onNext(newPos)
                     self.baseTimerShift = newPos.timeIntervalSince1970 - self.ranges.first!.startDate.timeIntervalSince1970
                     self.configurePeriodicTimeObserver(realVideoPlayer)
@@ -598,6 +611,7 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
                         return period.startDate
                     }()
                     
+                    self?.isPeriodVideoLoaded = false
                     self?.isVideoBeingLoaded.onNext(false)
                     self?.progressSlider.setRelativeStartDate(startDate)
                 }
@@ -715,6 +729,9 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
         
         let output = viewModel.transform(input)
         
+        pendingMotionEventDate = output.initialPosition
+        bindMotionEvents(output.motionEvents)
+        
         output.date
             .map { date -> String? in
                 guard let date = date else {
@@ -722,6 +739,7 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
                 }
                 
                 let dateFormatter = DateFormatter()
+                dateFormatter.timeZone = Calendar.serverCalendar.timeZone
                 dateFormatter.dateFormat = "dd.MM.yy"
                 
                 return "\(L10n.Camera.ArchivePlayer.videoDated) \(dateFormatter.string(from: date))"
@@ -834,6 +852,9 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
                                         count: 5,
                                         videoDuration: CMTimeGetSeconds(duration)
                                     )
+                                    
+                                    self.isPeriodVideoLoaded = true
+                                    self.openPendingMotionEventIfReady()
                                 }
                             }
                         }
@@ -979,7 +1000,8 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
         Driver
             .combineLatest(
                 output.rangeBounds,
-                periodSelectedTrigger.asDriverOnErrorJustComplete()
+                periodSelectedTrigger.asDriverOnErrorJustComplete(),
+                currentMode.asDriverOnErrorJustComplete().filter { $0 == .edit }
             )
             .withLatestFrom(currentPlaybackTimeDistinctSeconds) { ($0.0, $0.1, $1) }
             .drive(
@@ -1013,7 +1035,11 @@ final class PlayArchiveVideoViewController: BaseViewController, LoaderPresentabl
             return
         }
         
-        let indexPath = IndexPath(row: 0, section: 0)
+        let periods = (try? periodsProxy.value()) ?? []
+        let initialRow = pendingMotionEventDate.flatMap { position in
+            periods.firstIndex { $0.startDate <= position && position < $0.endDate }
+        }
+        let indexPath = IndexPath(row: initialRow ?? 0, section: 0)
         
         periodCollectionView.selectItem(
             at: indexPath,
@@ -1225,11 +1251,19 @@ extension PlayArchiveVideoViewController: SimpleVideoProgressSliderDelegate {
         // если попали на дырку в архиве перед элементом, то сдвигаемся на начало элемента следующего за дырой
         setPosition = (setPosition < 0) ? 0 : setPosition
         
+        // на паузе periodic observer не сработает до старта воспроизведения, а позицию читают смена скорости и выбор фрагмента
+        let targetPosition = self.ranges[destIndex!].startDate
+            .addingTimeInterval(setPosition)
+            .timeIntervalSince(self.ranges.first!.startDate)
+        currentPlaybackTime.onNext(CMTime(seconds: targetPosition, preferredTimescale: CMTimeScale(NSEC_PER_SEC)))
+        
         let asset = self.realVideoPlayer?.currentItem?.asset
         
         // для потоков, которые не умеют перематывать поток и не ориентируются во времени, приходится делать
         // запаснй вариант для реализации перемотки через перезапуск потока с нового места.
-        if asset?.duration.isIndefinite ?? true {
+        // после перезапуска (смена скорости) в плеере один ассет с позиции перезапуска, а не по ассету на каждый range
+        let isRestartedStream = baseTimerShift != 0 || assetArray.count != ranges.count
+        if asset?.duration.isIndefinite ?? true || isRestartedStream {
             let newPos = self.ranges[destIndex!].startDate.addingTimeInterval(setPosition)
             self.seekToTrigger.onNext(newPos)
             self.baseTimerShift = newPos.timeIntervalSince1970 - self.ranges.first!.startDate.timeIntervalSince1970
@@ -1278,6 +1312,193 @@ extension PlayArchiveVideoViewController: SimpleVideoProgressSliderDelegate {
             }
             
         }
+    }
+    
+}
+
+private extension PlayArchiveVideoViewController {
+    
+    static let motionEventPreroll: TimeInterval = 5
+    
+    func bindMotionEvents(_ events: Driver<[ArchiveMotionEvent]>) {
+        motionEventsCollectionView.register(cellWithClass: MotionEventCell.self)
+        bindMotionEventPreviews()
+        bindPlayingMotionEventHighlight()
+        
+        events
+            .do(
+                onNext: { [weak self] _ in
+                    self?.motionEventPreviewLoader.cancelAll()
+                },
+                afterNext: { [weak self] _ in
+                    self?.openPendingMotionEventIfReady()
+                }
+            )
+            .drive(motionEvents)
+            .disposed(by: disposeBag)
+        
+        motionEvents
+            .asDriver()
+            .drive(
+                motionEventsCollectionView.rx.items(
+                    cellIdentifier: String(describing: MotionEventCell.self),
+                    cellType: MotionEventCell.self
+                )
+            ) { _, event, cell in
+                cell.configure(with: event)
+            }
+            .disposed(by: disposeBag)
+        
+        Driver
+            .combineLatest(
+                currentMode.asDriverOnErrorJustComplete(),
+                motionEvents.asDriver()
+            )
+            .drive(
+                onNext: { [weak self] mode, events in
+                    let isVisible = mode == .preview && !events.isEmpty
+                    
+                    self?.motionEventsCollectionView.isHidden = !isVisible
+                    self?.motionEventsTopConstraint.constant = isVisible ? 20 : 0
+                }
+            )
+            .disposed(by: disposeBag)
+        
+        motionEventsCollectionView.rx.itemSelected
+            .asDriver()
+            .drive(
+                onNext: { [weak self] indexPath in
+                    self?.openMotionEvent(at: indexPath.item)
+                }
+            )
+            .disposed(by: disposeBag)
+    }
+    
+    func bindPlayingMotionEventHighlight() {
+        currentPlaybackTime
+            .asDriverOnErrorJustComplete()
+            .drive(
+                onNext: { [weak self] time in
+                    self?.highlightPlayingMotionEvent(at: time)
+                }
+            )
+            .disposed(by: disposeBag)
+    }
+    
+    func highlightPlayingMotionEvent(at time: CMTime) {
+        guard let periodStart = ranges.first?.startDate, time.seconds.isFinite else {
+            return
+        }
+        
+        let date = periodStart.addingTimeInterval(time.seconds)
+        let playingIndex = motionEvents.value.firstIndex { event in
+            event.startDate.addingTimeInterval(-Self.motionEventPreroll) <= date && date <= event.endDate
+        }
+        let selectedIndex = motionEventsCollectionView.indexPathsForSelectedItems?.first?.item
+        
+        guard playingIndex != selectedIndex else {
+            return
+        }
+        
+        if let playingIndex {
+            motionEventsCollectionView.selectItem(
+                at: IndexPath(item: playingIndex, section: 0),
+                animated: false,
+                scrollPosition: []
+            )
+        } else if let selectedIndex {
+            motionEventsCollectionView.deselectItem(at: IndexPath(item: selectedIndex, section: 0), animated: false)
+        }
+    }
+    
+    func bindMotionEventPreviews() {
+        motionEventsCollectionView.onLayout = { [weak self] in
+            self?.loadVisibleMotionEventPreviews()
+        }
+        
+        archiveScrollView.rx.contentOffset
+            .asDriver()
+            .drive(
+                onNext: { [weak self] _ in
+                    self?.loadVisibleMotionEventPreviews()
+                }
+            )
+            .disposed(by: disposeBag)
+    }
+    
+    /// Грузит превью карточек в видимой области и на экран ниже, для остальных отменяет незавершённые загрузки.
+    func loadVisibleMotionEventPreviews() {
+        guard !motionEventsCollectionView.isHidden else {
+            return
+        }
+        
+        let visibleBounds = archiveScrollView.bounds
+        let preloadRect = visibleBounds.inset(by: UIEdgeInsets(top: 0, left: 0, bottom: -visibleBounds.height, right: 0))
+        
+        motionEventsCollectionView.visibleCells
+            .compactMap { $0 as? MotionEventCell }
+            .map { (cell: $0, frame: $0.convert($0.bounds, to: archiveScrollView)) }
+            .sorted { $0.frame.minY < $1.frame.minY }
+            .forEach { cell, frame in
+                if frame.intersects(preloadRect) {
+                    cell.loadPreviewIfNeeded(using: motionEventPreviewLoader)
+                } else {
+                    cell.cancelPreviewLoading()
+                }
+            }
+    }
+    
+    func startPlaybackIfPaused() {
+        guard realVideoPlayer?.rate == 0, playButton.isEnabled else {
+            return
+        }
+        
+        playButton.sendActions(for: .touchUpInside)
+    }
+    
+    /// Открытие из пуша: ждёт видео периода и список событий, дальше тот же путь, что и тап по карточке.
+    func openPendingMotionEventIfReady() {
+        guard let date = pendingMotionEventDate,
+              isPeriodVideoLoaded,
+              let index = motionEvents.value.firstIndex(where: { $0.startDate <= date && date <= $0.endDate }) else {
+            return
+        }
+        
+        pendingMotionEventDate = nil
+        openMotionEvent(at: index)
+    }
+    
+    func openMotionEvent(at index: Int) {
+        guard let event = motionEvents.value[safe: index] else {
+            return
+        }
+        
+        motionEventsCollectionView.selectItem(
+            at: IndexPath(item: index, section: 0),
+            animated: false,
+            scrollPosition: []
+        )
+        seek(to: event.startDate)
+        startPlaybackIfPaused()
+        archiveScrollView.setContentOffset(.zero, animated: true)
+    }
+    
+    func seek(to date: Date) {
+        guard let periodStart = ranges.first?.startDate,
+              let periodEnd = ranges.last?.endDate else {
+            return
+        }
+        
+        let position = date
+            .addingTimeInterval(-Self.motionEventPreroll)
+            .timeIntervalSince(periodStart)
+        let duration = periodEnd.timeIntervalSince(periodStart)
+        
+        indicatorDidChangePosition(
+            videoRangeSlider: progressSlider,
+            isReceivingGesture: false,
+            position: min(max(position, 0), duration)
+        )
     }
     
 }

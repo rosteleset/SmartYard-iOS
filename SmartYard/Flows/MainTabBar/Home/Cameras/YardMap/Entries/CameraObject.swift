@@ -22,6 +22,7 @@ struct CameraObject: Equatable {
     let serverType: DVRServerType
     let hlsMode: DVRHLSMode
     let hasSound: Bool
+    let hasMotionDetection: Bool
     
     private var liveURL: String {
         switch self.serverType {
@@ -239,7 +240,8 @@ struct CameraObject: Equatable {
         token: String,
         serverType: DVRServerType? = nil,
         hlsMode: DVRHLSMode? = nil,
-        hasSound: Bool) {
+        hasSound: Bool,
+        hasMotionDetection: Bool = false) {
             self.id = id
             self.position = position
             self.cameraNumber = cameraNumber
@@ -249,6 +251,7 @@ struct CameraObject: Equatable {
             self.serverType = serverType ?? .flussonic
             self.hlsMode = hlsMode ?? .fmp4
             self.hasSound = hasSound
+            self.hasMotionDetection = hasMotionDetection
     }
     
     init(
@@ -268,6 +271,7 @@ struct CameraObject: Equatable {
         self.serverType = serverType ?? .flussonic
         self.hlsMode = hlsMode ?? .fmp4
         self.hasSound = hasSound ?? false
+        self.hasMotionDetection = false
     }
 }
 

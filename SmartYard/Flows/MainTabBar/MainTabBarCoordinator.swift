@@ -321,6 +321,15 @@ final class MainTabBarCoordinator: TabBarCoordinator<MainTabBarRoute>, HasDispos
     }
 }
 
+extension MainTabBarCoordinator {
+    func openMotionEvent(_ payload: MotionPushPayload) {
+        showAddresses()
+        homeRouter.trigger(
+            .motionEventArchive(houseId: payload.houseId, cameraId: payload.cameraId, date: payload.startDate)
+        )
+    }
+}
+
 private extension MainTabBarCoordinator {
 
     func bind() {
