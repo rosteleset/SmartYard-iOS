@@ -23,3 +23,13 @@ struct DeliveryTabsConfig: Codable, Equatable {
     let layoutVisible: Bool
     let visibleTabs: [DeliveryTab]
 }
+
+extension DeliveryTabsConfig {
+    init(deliveryTabs: DeliveryTabs) {
+        var tabs: [DeliveryTab] = []
+        if deliveryTabs.courierVisible != false { tabs.append(.courier) }
+        if deliveryTabs.officeVisible != false { tabs.append(.office) }
+        visibleTabs = tabs
+        layoutVisible = tabs.count > 1 && deliveryTabs.layoutVisible != false
+    }
+}

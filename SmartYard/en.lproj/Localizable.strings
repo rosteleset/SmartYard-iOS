@@ -10,6 +10,7 @@
 
 "address.confirmation.subtitle" = "How would it be more convenient for you to do this?";
 "address.confirmation.title" = "Address confirmation";
+"address.confirmation.unavailable" = "You can’t verify your address in the app right now. Contact your provider.";
 
 "address.confirmation.courier.activationHint" = "You will immediately gain access to all the functionality of the Smart Intercom app.";
 "address.confirmation.courier.envelopeHint" = "Within a week, the courier will bring a secret envelope";

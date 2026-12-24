@@ -49,6 +49,15 @@ final class AddressConfirmationViewController: BaseViewController, LoaderPresent
 
     private func updateUI(with config: DeliveryTabsConfig) {
         segmentControlContainerView.isHidden = !config.layoutVisible
+        guard !config.visibleTabs.isEmpty else {
+            courierView.isHidden = true
+            officeView.isHidden = true
+            headerView.setText(
+                L10n.Address.Confirmation.title,
+                subtitle: L10n.Address.Confirmation.unavailable
+            )
+            return
+        }
 
         let segmentControlView: (UIView & SmartYardSegmentControlViewProtocol)
         if #available (iOS 26.0, *) {
@@ -65,7 +74,7 @@ final class AddressConfirmationViewController: BaseViewController, LoaderPresent
         segmentControlView.alignToView(segmentControlContainerView)
 
         segmentControlView.segmentControl.rx.selectedSegmentIndex.asDriver()
-            .map { tabs[safe: $0] ?? tabs.first ?? .office }
+            .map { tabs[safe: $0] ?? tabs.first }
             .drive(with: self) { owner, tab in
                 owner.courierView.isHidden = tab != .courier
                 owner.officeView.isHidden = tab != .office

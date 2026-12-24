@@ -10,6 +10,7 @@
 
 "address.confirmation.subtitle" = "Сізге ол қалай ыңғайлы?";
 "address.confirmation.title" = "Мекен-жай растау";
+"address.confirmation.unavailable" = "Қазір қолданбада мекенжайды растау мүмкін емес. Операторға хабарласыңыз.";
 
 "address.confirmation.courier.activationHint" = "Сіз моментальдықтан «Ақпаратты жүйесі» қолданбасының барлық функциясына қол жеткізесіз.";
 "address.confirmation.courier.envelopeHint" = "Аптадан ішкі айға жеткізуші сыртқы мүра";

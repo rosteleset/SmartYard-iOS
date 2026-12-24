@@ -10,6 +10,7 @@
 
 "address.confirmation.subtitle" = "Как ще ви бъде по-удобно да го направите?";
 "address.confirmation.title" = "Потвърждаване на адреса";
+"address.confirmation.unavailable" = "В момента не можете да потвърдите адреса си в приложението. Свържете се с оператора.";
 
 "address.confirmation.courier.activationHint" = "Веднага ще получите достъп до целия функционал на приложението „Умният домофон“.";
 "address.confirmation.courier.envelopeHint" = "През седмицата куриерът ще достави таен плик";

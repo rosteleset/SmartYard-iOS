@@ -192,21 +192,3 @@ extension DeliveryTab {
         }
     }
 }
-
-extension DeliveryTabsConfig {
-    init(deliveryTabs: DeliveryTabs) {
-        var tabs: [DeliveryTab] = []
-        if deliveryTabs.courierVisible == true { tabs.append(.courier) }
-        if deliveryTabs.officeVisible == true { tabs.append(.office) }
-
-        if tabs.isEmpty {
-            Logger.logError("DeliveryTabsConfig: no tabs from server")
-            // Поэтому по умолчанию делаем как было раньше, то есть показываем все табы
-            tabs.append(.courier)
-            tabs.append(.office)
-        }
-
-        self.layoutVisible = deliveryTabs.layoutVisible ?? (tabs.count > 1)
-        self.visibleTabs = tabs
-    }
-}

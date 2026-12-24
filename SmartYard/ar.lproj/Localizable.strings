@@ -10,6 +10,7 @@
 
 "address.confirmation.subtitle" = "ما الطريقة الأنسب لك لتنفيذ ذلك؟";
 "address.confirmation.title" = "تأكيد العنوان";
+"address.confirmation.unavailable" = "لا يمكنك تأكيد عنوانك في التطبيق حاليًا. تواصل مع مزود الخدمة.";
 
 "address.confirmation.courier.activationHint" = "ستحصل فوراً على إمكانية الوصول إلى جميع وظائف تطبيق «الإنتركم الذكي».";
 "address.confirmation.courier.envelopeHint" = "خلال أسبوع سيقوم المندوب بتسليم ظرف سري";

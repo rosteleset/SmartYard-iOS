@@ -140,13 +140,13 @@ final class OptionsService: OptionsServicing, HasDisposeBag {
         applyPaymentAndChatOptions(response)
 
         if let cityCams = response.cityCams { accessService.showCityCams = cityCams }
-        if let eventsTracking = response.eventsTracking { accessService.eventsTrackingEnabled = eventsTracking }
+        accessService.eventsTrackingEnabled = response.eventsTracking ?? false
         accessService.faceGroupsEnabled = response.faceGroups ?? false
         accessService.faceClusteringEnabled = response.faceClustering ?? false
         accessService.setBluetoothKeyEnabled(response.bluetoothKeyEnabled)
-        if let stories = response.stories { accessService.showStories = stories }
+        accessService.showStories = response.stories ?? false
         if let timeZone = response.timeZone { accessService.timeZone = timeZone }
-        if let deliveryTabsConfig = response.deliveryTabsConfig { accessService.deliveryTabsConfig = deliveryTabsConfig }
+        accessService.deliveryTabsConfig = response.deliveryTabsConfig
         accessService.stunUrl = response.stunUrl
 
         accessService.guestAccessModeOnOnly = response.guestAccessOnOnly

@@ -13,6 +13,7 @@ extension L10n {
         enum Confirmation {
             static let subtitle = tr("address.confirmation.subtitle")
             static let title = tr("address.confirmation.title")
+            static let unavailable = tr("address.confirmation.unavailable")
 
             enum Courier {
                 static let activationHint = tr("address.confirmation.courier.activationHint")

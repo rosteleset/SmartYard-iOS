@@ -10,6 +10,27 @@ import Foundation
 import XCTest
 
 final class OperatorConfigurationTests: XCTestCase {
+    func testMissingDeliveryTabsAndExplicitDenialsAreDifferent() {
+        func config(_ courier: Bool?, _ office: Bool?) -> DeliveryTabsConfig {
+            DeliveryTabsConfig(
+                deliveryTabs: DeliveryTabs(
+                    layoutVisible: nil,
+                    courierVisible: courier,
+                    officeVisible: office
+                )
+            )
+        }
+
+        let legacy = config(nil, nil)
+        XCTAssertEqual(legacy.visibleTabs, [.courier, .office])
+        XCTAssertTrue(legacy.layoutVisible)
+        XCTAssertEqual(config(nil, false).visibleTabs, [.courier])
+        XCTAssertEqual(config(false, true).visibleTabs, [.office])
+        let disabled = config(false, false)
+        XCTAssertTrue(disabled.visibleTabs.isEmpty)
+        XCTAssertFalse(disabled.layoutVisible)
+    }
+
     private var suiteName: String!
     private var defaults: UserDefaults!
 

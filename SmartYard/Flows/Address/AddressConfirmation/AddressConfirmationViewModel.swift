@@ -36,21 +36,23 @@ final class AddressConfirmationViewModel: BaseViewModel {
         let activityTracker = ActivityTracker()
         let errorTracker = ErrorTracker()
         
+        let config = apiWrapper.accessService.deliveryTabsConfig ?? DeliveryTabsConfig(
+            layoutVisible: true,
+            visibleTabs: DeliveryTab.allCases
+        )
         let offices = BehaviorSubject<[APIOffice]>(value: [])
-        
-        apiWrapper.getOffices()
-            .trackActivity(activityTracker)
-            .trackError(errorTracker)
-            .asDriver(onErrorJustReturn: nil)
-            .ignoreNil()
-            .drive(
-                onNext: { response in
-                    offices.onNext(response)
-                }
-            )
-            .disposed(by: disposeBag)
+        if config.visibleTabs.contains(.office) {
+            apiWrapper.getOffices()
+                .trackActivity(activityTracker)
+                .trackError(errorTracker)
+                .asDriver(onErrorJustReturn: nil)
+                .ignoreNil()
+                .drive(onNext: { offices.onNext($0) })
+                .disposed(by: disposeBag)
+        }
         
         input.confirmByCourierTapped
+            .filter { config.visibleTabs.contains(.courier) }
             .flatMapLatest { [weak self] _ -> Driver<CreateIssueResponseData?> in
                 guard let self = self else {
                     return .empty()
@@ -71,6 +73,7 @@ final class AddressConfirmationViewModel: BaseViewModel {
             .disposed(by: disposeBag)
         
         input.confirmInOfficeTrigger
+            .filter { config.visibleTabs.contains(.office) }
             .flatMapLatest { [weak self] _ -> Driver<CreateIssueResponseData?> in
                 guard let self = self else {
                     return .empty()
@@ -98,20 +101,10 @@ final class AddressConfirmationViewModel: BaseViewModel {
             )
             .disposed(by: disposeBag)
 
-        // пока не придумал что вместо этого сделать, так как по сути эта ошибка никогда не выпадет. Оставляю как тех долг.
-        let errorConfig = DeliveryTabsConfig(
-            deliveryTabs: DeliveryTabs(
-                layoutVisible: nil,
-                courierVisible: nil,
-                officeVisible: nil
-            )
-        )
-        let deliveryTabsConfigDriver: Driver<DeliveryTabsConfig> = .just(AccessService.shared.deliveryTabsConfig ?? errorConfig)
-
         return Output(
             isLoading: activityTracker.asDriver(),
             offices: offices.asDriver(onErrorJustReturn: []),
-            deliveryTabsConfig: deliveryTabsConfigDriver
+            deliveryTabsConfig: .just(config)
         )
     }
     

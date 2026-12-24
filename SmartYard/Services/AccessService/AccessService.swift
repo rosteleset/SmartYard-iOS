@@ -16,10 +16,6 @@ private let prefersSpeakerForCallsKey = "prefersSpeakerForCalls"
 private let showListKey = "showListKey"
 private let userPreferredAddressOrderKey = "userPreferredAddressOrderKey"
 
-#if DEBUG
-private let forceEventsTrackingEnabledForTesting = true
-#endif
-
 // swiftlint:disable:next type_body_length
 final class AccessService {
     static let shared = AccessService()
@@ -346,9 +342,6 @@ final class AccessService {
 
     var eventsTrackingEnabled: Bool {
         get {
-#if DEBUG
-            if forceEventsTrackingEnabledForTesting { return true }
-#endif
             return operatorConfiguration.eventsTrackingEnabled
         }
         set {
@@ -442,6 +435,7 @@ final class AccessService {
         faceGroupsEnabled = false
         faceClusteringEnabled = false
         showStories = false
+        deliveryTabsConfig = nil
         userPreferredAddressOrder = []
         phonePrefix = Constants.defaultPhonePrefix
         phonePattern = Constants.defaultPhonePattern

@@ -10,6 +10,7 @@
 
 "address.confirmation.subtitle" = "Ինչպե՞ս կլինի Ձեզ համար ավելի հարմար դա անել։";
 "address.confirmation.title" = "Հասցեի հաստատում";
+"address.confirmation.unavailable" = "Այժմ հավելվածում հնարավոր չէ հաստատել հասցեն։ Դիմեք ձեր օպերատորին։";
 
 "address.confirmation.courier.activationHint" = "Դուք անմիջապես կստանաք Smart Intercom հավելվածի ամբողջ ֆունկցիոնալին հասանելիություն։";
 "address.confirmation.courier.envelopeHint" = "Մեկ շաբաթվա ընթացքում սուրհանդակը կբերի գաղտնի ծրար";

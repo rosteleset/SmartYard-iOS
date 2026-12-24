@@ -10,6 +10,7 @@
 
 "address.confirmation.subtitle" = "Buni qanday qilib qulayroq bajarishingiz mumkin?";
 "address.confirmation.title" = "Manzilni tasdiqlash";
+"address.confirmation.unavailable" = "Hozir ilovada manzilni tasdiqlab bo‘lmaydi. Operatorga murojaat qiling.";
 
 "address.confirmation.courier.activationHint" = "Siz darhol «Aqlli domofon» ilovasining barcha funksiyalariga kirish huquqini olasiz";
 "address.confirmation.courier.envelopeHint" = "Hafta davomida kuryer sirli konvert olib keladi";
