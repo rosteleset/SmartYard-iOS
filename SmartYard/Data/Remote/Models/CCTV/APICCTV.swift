@@ -19,6 +19,22 @@ enum DVRServerType: String, Decodable, EmptyDataInitializable {
     init () {
         self = .flussonic
     }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let value = try container.decode(String.self)
+        // Sesame DVR uses the Flussonic stream, preview and archive paths.
+        if value == "sesame" {
+            self = .flussonic
+        } else if let server = Self(rawValue: value) {
+            self = server
+        } else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unknown DVR type"
+            )
+        }
+    }
 }
 
 enum DVRHLSMode: String, Decodable, EmptyDataInitializable {

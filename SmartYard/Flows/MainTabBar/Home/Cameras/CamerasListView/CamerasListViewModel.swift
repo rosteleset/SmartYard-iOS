@@ -198,7 +198,12 @@ final class CamerasListViewModel: BaseViewModel {
                         self.router.trigger(
                             .cameraContainer(
                                 address: self.address,
-                                cameras: cameras,
+                                cameras: cameras.map {
+                                    $0.renewable(
+                                        using: self.apiWrapper,
+                                        source: .yard(houseId: self.houseId)
+                                    )
+                                },
                                 selectedCamera: camera
                             )
                         )

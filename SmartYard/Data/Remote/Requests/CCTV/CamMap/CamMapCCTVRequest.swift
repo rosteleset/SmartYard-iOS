@@ -11,6 +11,7 @@ import Foundation
 struct CamMapCCTVRequest {
     
     let accessToken: String
+    let forceRefresh: Bool
 }
 
 extension CamMapCCTVRequest {

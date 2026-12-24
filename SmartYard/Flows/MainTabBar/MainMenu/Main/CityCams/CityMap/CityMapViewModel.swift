@@ -100,9 +100,13 @@ final class CityMapViewModel: BaseViewModel {
                         }
                     }
             }
-            .map { response in
+            .map { [apiWrapper] response in
                 response.enumerated().map { offset, element in
-                    CityCameraObject(camera: element, number: offset + 1)
+                    CityCameraObject(
+                        camera: element,
+                        number: offset + 1,
+                        api: apiWrapper
+                    )
                 }
             }
             .drive(

@@ -76,7 +76,10 @@ final class SelectCameraContainerViewModel: BaseViewModel {
             }
             .disposed(by: disposeBag)
 
-        bindDateSelection(input.selectedDateTrigger)
+        bindDateSelection(
+            input.selectedDateTrigger,
+            cancel: input.backTrigger
+        )
 
         let isArchiveAvailable = rangesForCamera
             .map { !($0?.isEmpty ?? true) }
@@ -92,31 +95,45 @@ final class SelectCameraContainerViewModel: BaseViewModel {
         )
     }
 
-    private func bindDateSelection(_ selection: Driver<Date>) {
+    private func bindDateSelection(
+        _ selection: Driver<Date>,
+        cancel: Driver<Void>
+    ) {
         selection
             .withLatestFrom(selectedCameraId.asDriver(onErrorJustReturn: nil)) { ($0, $1) }
             .withLatestFrom(rangesForCamera.asDriver(onErrorJustReturn: nil)) { ($0, $1) }
-            .drive(onNext: { [weak self] args in
-                guard let self else { return }
-
-                let (dateAndId, ranges) = args
-                let (date, cameraId) = dateAndId
-
-                guard
-                    let cameraId,
-                    let camera = self.camerasById[cameraId],
-                    let ranges
-                else { return }
-
-                logCameraStreamStartRequested(source: "archive_date", streamType: "archive")
-                router.trigger(
-                    .playArchiveVideo(
-                        camera: camera,
-                        date: date,
-                        availableRanges: ranges
+            .flatMapLatest { [weak self] args -> Driver<HomeRoute> in
+                let ((date, cameraId), ranges) = args
+                guard let self, let cameraId, let camera = camerasById[cameraId], let ranges else {
+                    return .empty()
+                }
+                return camera.freshForArchive()
+                    .trackActivity(rangesLoadingTracker)
+                    .map { updated in
+                        HomeRoute.playArchiveVideo(
+                            camera: updated,
+                            date: date,
+                            availableRanges: ranges
+                        )
+                    }
+                    .take(until: selectedCameraId.filter { $0 != cameraId })
+                    .take(until: cancel.asObservable())
+                    .asDriver { error in
+                        .just(.alert(
+                            title: L10n.Common.error,
+                            message: error.localizedDescription
+                        ))
+                    }
+            }
+            .drive(with: self) { owner, route in
+                if case .playArchiveVideo = route {
+                    owner.logCameraStreamStartRequested(
+                        source: "archive_date",
+                        streamType: "archive"
                     )
-                )
-            })
+                }
+                owner.router.trigger(route)
+            }
             .disposed(by: disposeBag)
     }
 

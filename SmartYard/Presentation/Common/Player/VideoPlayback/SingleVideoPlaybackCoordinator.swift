@@ -8,12 +8,17 @@
 
 import Foundation
 import UIKit
+import RxSwift
+import RxCocoa
 import SmartYardVideoPlayer
 
 final class SinglePlayerPlaybackCoordinator {
 
     private let playerController: SYPlayerController
     private let resourceProvider: PlayerResourceProviding
+    private let disposeBag = DisposeBag()
+    private let renewal = SerialDisposable()
+    private var retry = CameraAccessPolicy.Retry()
 
     private var selectedId: PlayerItemID?
     private var selectedIsMuted: Bool = true
@@ -34,6 +39,18 @@ final class SinglePlayerPlaybackCoordinator {
         self.playerController = playerController
         self.resourceProvider = resourceProvider
         playerController.setFullscreenButtonHidden(usesExternalFullscreenButton)
+        renewal.disposed(by: disposeBag)
+        playerController.state
+            .drive(with: self) { owner, state in
+                // The player exposes a terminal error, not the HTTP status of the failed segment.
+                if case .error = state { owner.renewSelectedCamera() }
+            }
+            .disposed(by: disposeBag)
+        NotificationCenter.default.rx.notification(UIApplication.didEnterBackgroundNotification)
+            .subscribe(with: self) { owner, _ in
+                owner.retry = CameraAccessPolicy.Retry()
+            }
+            .disposed(by: disposeBag)
     }
 
     // MARK: - Inputs
@@ -45,6 +62,8 @@ final class SinglePlayerPlaybackCoordinator {
         requestId = UUID() // invalidate previous fetches, even if no visible cell yet
 
         if didChangeSelection {
+            renewal.disposable = Disposables.create()
+            retry = CameraAccessPolicy.Retry()
             visibleSelectedCell = nil
             visibleSelectedCellId = nil
             loadedResourceId = nil
@@ -84,6 +103,8 @@ final class SinglePlayerPlaybackCoordinator {
     }
 
     func stopHard() {
+        renewal.disposable = Disposables.create()
+        retry = CameraAccessPolicy.Retry()
         visibleSelectedCell = nil
         visibleSelectedCellId = nil
         selectedId = nil
@@ -125,6 +146,27 @@ final class SinglePlayerPlaybackCoordinator {
     }
 
     // MARK: - Private
+
+    private func renewSelectedCamera() {
+        guard let id = selectedId, visibleSelectedCell != nil,
+              retry.beginIfNeeded(
+                  selectedId: id,
+                  loadedId: loadedResourceId
+              ),
+              let refresh = resourceProvider.renewAccess(id: id) else { return }
+
+        renewal.disposable = refresh.subscribe(
+            with: self,
+            onCompleted: { owner in
+                guard owner.selectedId == id else { return }
+                owner.loadedResourceId = nil
+                owner.tryStartPlaybackIfPossible()
+            },
+            onError: { _, _ in
+                Logger.logWarning("Camera access refresh failed id=\(id)")
+            }
+        )
+    }
 
     private func tryStartPlaybackIfPossible() {
         guard let id = selectedId else { return }

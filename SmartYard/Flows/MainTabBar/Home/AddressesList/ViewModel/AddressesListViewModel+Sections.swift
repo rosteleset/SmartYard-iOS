@@ -172,22 +172,11 @@ extension AddressesListViewModel {
                 return nil
             }
 
-            return makeCamera(from: camMap[cameraIndex], doorName: door.name)
+            return camMap[cameraIndex].playbackCamera(
+                using: apiWrapper,
+                name: door.name
+            )
         }
-    }
-
-    private func makeCamera(from mappedCamera: APICamMap, doorName: String) -> CameraObject {
-        return CameraObject(
-            id: mappedCamera.id,
-            position: Constants.defaultMapCenterCoordinates,
-            cameraNumber: 1,
-            name: doorName,
-            video: mappedCamera.url,
-            token: mappedCamera.token,
-            serverType: mappedCamera.serverType,
-            hlsMode: mappedCamera.hlsMode,
-            hasSound: mappedCamera.hasSound
-        )
     }
 
     func makePreviewSource(from camera: CameraObject?) -> AddressesListDoorPreviewSource? {

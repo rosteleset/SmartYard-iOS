@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import RxSwift
 import SmartYardVideoPlayer
 
 enum CameraStreamTransportPolicy {
@@ -21,7 +22,7 @@ final class CameraStreamProvider: PlayerResourceProviding {
         let expiresAt: Date
     }
 
-    private let camerasById: [CameraID: CameraObject]
+    private var camerasById: [CameraID: CameraObject]
     private let ttl: TimeInterval
     private let transportPolicy: CameraStreamTransportPolicy
     private let iceServers: [String]
@@ -56,7 +57,23 @@ final class CameraStreamProvider: PlayerResourceProviding {
 
     // MARK: - PlayerResourceProviding
 
+    func renewAccess(id: PlayerItemID) -> Completable? {
+        // Fullscreen door playback is keyed by page index, not by server id.
+        guard let camera = camerasById[id], let renewal = camera.renewal else { return nil }
+        inFlight[id] = nil
+        cache[id] = nil
+        return renewal.refresh(camera)
+            .do(onSuccess: { [weak self] updated in
+                self?.camerasById[id] = updated
+            })
+            .asCompletable()
+    }
+
     func fetch(id: PlayerItemID, completion: @escaping (SYPlayerResource?) -> Void) {
+        guard camerasById[id]?.renewal?.isCurrent != false else {
+            completion(nil)
+            return
+        }
         let cameraId = id
         prefetchPreview(cameraId: cameraId)
         cleanupExpired()
@@ -80,6 +97,7 @@ final class CameraStreamProvider: PlayerResourceProviding {
     }
 
     func prefetch(id: PlayerItemID) {
+        guard camerasById[id]?.renewal?.isCurrent != false else { return }
         let cameraId = id
         prefetchPreview(cameraId: cameraId)
         cleanupExpired()

@@ -22,6 +22,7 @@ struct CameraObject: Equatable {
     let serverType: DVRServerType
     let hlsMode: DVRHLSMode
     let hasSound: Bool
+    var renewal: CameraRenewal?
     
     private var liveURL: String {
         switch self.serverType {
@@ -99,7 +100,6 @@ struct CameraObject: Equatable {
                 dateFormatter.string(from: date) +
                 "-preview.mp4" +
                 "?token=\(token)"
-            Logger.logDebug("Generated flussonic preview URL: \(resultingString)")
             return resultingString
         case .trassir:
             if TrassirService.getSid(self) != nil {
@@ -130,9 +130,6 @@ struct CameraObject: Equatable {
         case .forpost:
             ForpostService.generateURL(self, task)
         default:
-            Logger.logDebug(
-                "Generated default live URL: \(liveURL)"
-            )
             task(liveURL)
         }
     }

@@ -250,7 +250,7 @@ extension APITarget: TargetType {
             case .youtube(let request): return (request.accessToken, request.forceRefresh)
             case .recPrepare(let request): return (request.accessToken, false)
             case .recDownload(let request): return (request.accessToken, false)
-            case .getCamMap(let request): return (request.accessToken, false)
+            case .getCamMap(let request): return (request.accessToken, request.forceRefresh)
             case .ranges(let request): return (request.accessToken, false)
             
             case .getAddress(let request): return (request.accessToken, false)

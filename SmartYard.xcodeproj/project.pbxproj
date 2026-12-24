@@ -343,6 +343,9 @@
 		84F6494A24740E90000C0028 /* CamerasMapPointView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6494524740E8F000C0028 /* CamerasMapPointView.swift */; };
 		84F6494B24740E90000C0028 /* YardMapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6494624740E8F000C0028 /* YardMapViewModel.swift */; };
 		84F6494F247410DE000C0028 /* CameraObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F6494E247410DD000C0028 /* CameraObject.swift */; };
+		C137D2000000000000000001 /* CameraAccessPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C137D2000000000000000011 /* CameraAccessPolicy.swift */; };
+		C137D3000000000000000001 /* CameraRenewal.swift in Sources */ = {isa = PBXBuildFile; fileRef = C137D3000000000000000011 /* CameraRenewal.swift */; };
+		C137D2000000000000000002 /* CameraAccessPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C137D2000000000000000011 /* CameraAccessPolicy.swift */; };
 		84F840D623E07DA5008DBE50 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F840D523E07DA5008DBE50 /* AppDelegate.swift */; };
 		84F840DD23E07DA5008DBE50 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 84F840DC23E07DA5008DBE50 /* Assets.xcassets */; };
 		84F840E023E07DA5008DBE50 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 84F840DE23E07DA5008DBE50 /* LaunchScreen.storyboard */; };
@@ -383,6 +386,7 @@
 		C0D3E1000000000000000001 /* OnlineSelectionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3E1000000000000000011 /* OnlineSelectionGate.swift */; };
 		C0D3E1000000000000000002 /* OnlineSelectionGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3E1000000000000000011 /* OnlineSelectionGate.swift */; };
 		C0D3E1000000000000000003 /* OnlineSelectionGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3E1000000000000000012 /* OnlineSelectionGateTests.swift */; };
+		C137D2000000000000000003 /* CameraAccessPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C137D2000000000000000012 /* CameraAccessPolicyTests.swift */; };
 		8B3595C82F2A278100254A9F /* OnlinePlaybackBinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3595C72F2A278100254A9F /* OnlinePlaybackBinder.swift */; };
 		8B3ADCF02F51951C002FFED1 /* QuickActionsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3ADCEF2F51951C002FFED1 /* QuickActionsService.swift */; };
 		8B3ADCF42F519972002FFED1 /* QuickActionResolverService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3ADCF32F519972002FFED1 /* QuickActionResolverService.swift */; };
@@ -1386,6 +1390,8 @@
 		84F6494524740E8F000C0028 /* CamerasMapPointView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CamerasMapPointView.swift; sourceTree = "<group>"; };
 		84F6494624740E8F000C0028 /* YardMapViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = YardMapViewModel.swift; sourceTree = "<group>"; };
 		84F6494E247410DD000C0028 /* CameraObject.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CameraObject.swift; sourceTree = "<group>"; };
+		C137D2000000000000000011 /* CameraAccessPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraAccessPolicy.swift; sourceTree = "<group>"; };
+		C137D3000000000000000011 /* CameraRenewal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRenewal.swift; sourceTree = "<group>"; };
 		84F840D223E07DA5008DBE50 /* SmartYard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartYard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		84F840D523E07DA5008DBE50 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		84F840DC23E07DA5008DBE50 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -1426,6 +1432,7 @@
 		8B3595C52F2A277000254A9F /* OnlineSelectionNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineSelectionNavigator.swift; sourceTree = "<group>"; };
 		C0D3E1000000000000000011 /* OnlineSelectionGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineSelectionGate.swift; sourceTree = "<group>"; };
 		C0D3E1000000000000000012 /* OnlineSelectionGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineSelectionGateTests.swift; sourceTree = "<group>"; };
+		C137D2000000000000000012 /* CameraAccessPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraAccessPolicyTests.swift; sourceTree = "<group>"; };
 		8B3595C72F2A278100254A9F /* OnlinePlaybackBinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlinePlaybackBinder.swift; sourceTree = "<group>"; };
 		8B3ADCEF2F51951C002FFED1 /* QuickActionsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionsService.swift; sourceTree = "<group>"; };
 		8B3ADCF32F519972002FFED1 /* QuickActionResolverService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionResolverService.swift; sourceTree = "<group>"; };
@@ -3628,6 +3635,8 @@
 			isa = PBXGroup;
 			children = (
 				84F6494E247410DD000C0028 /* CameraObject.swift */,
+				C137D2000000000000000011 /* CameraAccessPolicy.swift */,
+				C137D3000000000000000011 /* CameraRenewal.swift */,
 			);
 			path = Entries;
 			sourceTree = "<group>";
@@ -5535,6 +5544,7 @@
 				C0D3F3000000000000000018 /* FaceGroupsTests.swift */,
 				C0D3F3000000000000000020 /* FaceRegistrationWorkflowTests.swift */,
 				C0D3E1000000000000000012 /* OnlineSelectionGateTests.swift */,
+				C137D2000000000000000012 /* CameraAccessPolicyTests.swift */,
 				52C45EC3A30BD0089FCCAC19 /* OnboardingStoreTests.swift */,
 				1E4FAF44AD3C4F605AB41840 /* LicensePlateAccessTests.swift */,
 				84B72E12DBA26E45F551EA9D /* LicensePlateAPITestSupport.swift */,
@@ -6990,6 +7000,8 @@
 				845E9EE524895AE4000CBBC6 /* SimpleVideoTimeView.swift in Sources */,
 				84898A9423F1555700E6B78E /* SettingsDataItemIdentity.swift in Sources */,
 				84F6494F247410DE000C0028 /* CameraObject.swift in Sources */,
+				C137D2000000000000000001 /* CameraAccessPolicy.swift in Sources */,
+				C137D3000000000000000001 /* CameraRenewal.swift in Sources */,
 				8BF854D92E9009710074F080 /* SharedWebKit.swift in Sources */,
 				84F64936247402DC000C0028 /* SelectCameraContainerViewModel.swift in Sources */,
 				E9E0894CB688399365970F99 /* APIParking.swift in Sources */,
@@ -7504,7 +7516,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0D3E1000000000000000002 /* OnlineSelectionGate.swift in Sources */,
+				C137D2000000000000000002 /* CameraAccessPolicy.swift in Sources */,
 				C0D3E1000000000000000003 /* OnlineSelectionGateTests.swift in Sources */,
+				C137D2000000000000000003 /* CameraAccessPolicyTests.swift in Sources */,
 				C0D3D1000000000000000002 /* OperatorConfiguration.swift in Sources */,
 				C0D3D1000000000000000004 /* DeliveryTabsConfig.swift in Sources */,
 				C0D3D1000000000000000005 /* OperatorConfigurationTests.swift in Sources */,

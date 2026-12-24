@@ -17,7 +17,7 @@ import SmartYardSharedDataFramework
 // swiftlint:disable:next type_body_length
 final class AddressesListViewModel: BaseViewModel {
 
-    private let apiWrapper: APIWrapper
+    let apiWrapper: APIWrapper
     private let pushNotificationService: PushNotificationService
     private let permissionService: PermissionService
     private let accessService: AccessService

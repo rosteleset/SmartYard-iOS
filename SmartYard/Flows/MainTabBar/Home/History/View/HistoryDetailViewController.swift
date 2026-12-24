@@ -182,7 +182,10 @@ final class HistoryDetailViewController: BaseViewController, LoaderPresentable {
                 cell.configure(
                     value: item.value,
                     using: imagesCache,
-                    camera: camera,
+                    camera: camera?.playbackCamera(
+                        using: viewModel.apiWrapper,
+                        name: ""
+                    ),
                     trackedEvent: ParanoidEventTracking.key(for: item.value).flatMap { self.trackedEvents[$0] },
                     isEventTrackingEnabled: access.eventsTrackingEnabled,
                     faceGroupsEnabled: access.faceGroupsEnabled

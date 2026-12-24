@@ -74,7 +74,12 @@ class YardMapViewModel: BaseViewModel {
                     self.router.trigger(
                         .cameraContainer(
                             address: uAddress,
-                            cameras: cameras,
+                            cameras: cameras.map {
+                                $0.renewable(
+                                    using: self.apiWrapper,
+                                    source: .yard(houseId: self.houseId)
+                                )
+                            },
                             selectedCamera: selectedCamera
                         )
                     )

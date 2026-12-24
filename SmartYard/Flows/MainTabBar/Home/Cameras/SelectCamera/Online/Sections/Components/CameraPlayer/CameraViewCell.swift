@@ -40,11 +40,10 @@ enum OnlineCameraPreviewRequest {
     static let cacheInterval: TimeInterval = 5 * 60
 
     static func key(cameraId: CameraID, url: URL) -> String {
-        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        components?.query = nil
-        components?.fragment = nil
-        let stableURL = components?.url?.absoluteString ?? url.absoluteString
-        return "online-camera-preview-v2:\(cameraId):\(stableURL)"
+        CameraAccessPolicy.previewKey(
+            cameraId: cameraId,
+            url: url
+        )
     }
 
     static func source(url: URL) -> ImageSource {

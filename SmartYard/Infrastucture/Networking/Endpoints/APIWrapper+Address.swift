@@ -322,13 +322,15 @@ extension APIWrapper {
             .mapToOptional()
     }
     
-    func getCamMap() -> Single<CamMapCCTVResponseData?> {
+    func getCamMap(forceRefresh: Bool = false) -> Single<CamMapCCTVResponseData?> {
         guard let accessToken = accessService.accessToken else {
             return .error(NSError.APIWrapperError.accessTokenMissingError)
         }
         
-        let request = CamMapCCTVRequest(accessToken: accessToken)
-        Logger.logDebug("Request data: \(String(describing: request))")
+        let request = CamMapCCTVRequest(
+            accessToken: accessToken,
+            forceRefresh: forceRefresh
+        )
 
         return provider.rx
             .request(.getCamMap(request: request))

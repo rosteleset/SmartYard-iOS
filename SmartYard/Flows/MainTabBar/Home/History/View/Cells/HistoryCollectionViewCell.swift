@@ -182,12 +182,40 @@ final class HistoryCollectionViewCell: UICollectionViewCell, HasDisposeBag {
             return
         }
         
-        let startDate = camera.seekable ? eventDate.adding(.minute, value: -5) : eventDate
-        let endDate = eventDate.adding(.minute, value: 5)
         let requestID = UUID()
         playbackRequestID = requestID
-        
-        camera.getArchiveVideo(startDate: startDate, endDate: endDate, speed: 1.0) { [weak self] videoURL in
+        camera.freshForArchive()
+            .subscribe(
+                with: self,
+                onSuccess: { owner, updated in
+                    guard owner.playbackRequestID == requestID else { return }
+                    owner.camera = updated
+                    owner.startVideo(
+                        camera: updated,
+                        eventDate: eventDate,
+                        requestID: requestID
+                    )
+                },
+                onFailure: { owner, _ in
+                    guard owner.playbackRequestID == requestID else { return }
+                    owner.playbackRequestID = nil
+                }
+            )
+            .disposed(by: disposeBag)
+    }
+
+    private func startVideo(
+        camera: CameraObject,
+        eventDate: Date,
+        requestID: UUID
+    ) {
+        let startDate = camera.seekable ? eventDate.adding(.minute, value: -5) : eventDate
+        let endDate = eventDate.adding(.minute, value: 5)
+        camera.getArchiveVideo(
+            startDate: startDate,
+            endDate: endDate,
+            speed: 1.0
+        ) { [weak self] videoURL in
             // по умолчанию грузим 10 минутный интервал по 5 минут туда-сюда от события
             DispatchQueue.main.async { [weak self] in
                 guard let self = self, self.playbackRequestID == requestID else {
@@ -358,7 +386,7 @@ extension HistoryCollectionViewCell {
     func configure(
         value: APIPlog,
         using cache: NSCache<NSString, UIImage>,
-        camera: APICamMap? = nil,
+        camera: CameraObject? = nil,
         token: String? = nil,
         trackedEvent: APITrackedEvent? = nil,
         isEventTrackingEnabled: Bool = false,
@@ -367,11 +395,7 @@ extension HistoryCollectionViewCell {
         stopVideo()
         self.event = value
 
-        if let camera = camera {
-            self.camera = CameraObject(id: camera.id, url: camera.url, token: camera.token, serverType: camera.serverType, hlsMode: camera.hlsMode, hasSound: camera.hasSound)
-        } else {
-            self.camera = nil
-        }
+        self.camera = camera
 
         questionMark.apply(style: .Others.question)
         configureTrackingView(

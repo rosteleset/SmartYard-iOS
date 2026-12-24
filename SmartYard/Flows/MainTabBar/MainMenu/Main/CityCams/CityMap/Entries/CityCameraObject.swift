@@ -21,7 +21,11 @@ final class CityCameraObject {
     var position: CLLocationCoordinate2D { stream.position }
     var cameraNumber: Int { stream.cameraNumber }
 
-    init(camera: APICCTV, number: Int) {
+    init(
+        camera: APICCTV,
+        number: Int,
+        api: APIWrapper
+    ) {
         stream = CameraObject(
             id: camera.id,
             position: camera.coordinate,
@@ -32,6 +36,9 @@ final class CityCameraObject {
             serverType: camera.serverType,
             hlsMode: camera.hlsMode,
             hasSound: camera.hasSound
+        ).renewable(
+            using: api,
+            source: .overview
         )
         parking = camera.parking
         destination = camera.sourceCoordinate.flatMap { $0.isParkingDestination ? $0 : nil }
