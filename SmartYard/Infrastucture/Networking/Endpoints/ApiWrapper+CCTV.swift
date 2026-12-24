@@ -137,20 +137,24 @@ extension APIWrapper {
             }
     }
 
-    func getParkingFrame(id: String) -> Single<UIImage?> {
+    func getParkingFrame(id: String) -> Single<ParkingFrame?> {
         guard let token = accessService.accessToken else {
             return .error(NSError.APIWrapperError.accessTokenMissingError)
         }
         return provider.rx.request(.parkingFrame(id: id, accessToken: token))
             .trackBackend(backend, internet)
             .observe(on: ConcurrentDispatchQueueScheduler(qos: .userInitiated))
-            .map { response -> UIImage? in
+            .map { response -> ParkingFrame? in
                 if response.statusCode == 404 { return nil }
                 let data = try response.filterSuccessfulStatusCodes().data
-                guard let image = UIImage(data: data)?.preparingForDisplay() else {
+                guard ParkingFrame.accepts(mimeType: response.response?.mimeType),
+                      let image = UIImage(data: data)?.preparingForDisplay() else {
                     throw NSError.APIWrapperError.baseResponseMappingError
                 }
-                return image
+                return ParkingFrame(
+                    image: image,
+                    cacheControl: response.response?.value(forHTTPHeaderField: "Cache-Control")
+                )
             }
             .observe(on: MainScheduler.instance)
     }

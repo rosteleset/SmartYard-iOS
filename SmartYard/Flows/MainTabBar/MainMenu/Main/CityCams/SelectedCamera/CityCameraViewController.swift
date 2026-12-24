@@ -55,14 +55,19 @@ final class CityCameraViewController: BaseViewController {
     }
 
     private func prepareParkingPreview() {
-        guard case let .content(_, image) = store.parking?.state,
-              livePreview.image !== image || livePreview.alpha == 0 else { return }
+        guard case let .content(_, frame) = store.parking?.state,
+              frame.canReuse,
+              livePreview.image !== frame.image || livePreview.alpha == 0 else { return }
         livePreview.reset()
-        livePreview.image = image
+        livePreview.image = frame.image
         livePreview.alpha = 1
     }
 
     private func bindParkingLifecycle(_ store: ParkingStore) {
+        store.onDiscardPreview = { [weak self] image in
+            guard let self, livePreview.image === image else { return }
+            livePreview.reset()
+        }
         let notifications = NotificationCenter.default.rx
         Observable.combineLatest(
             rx.isVisible,

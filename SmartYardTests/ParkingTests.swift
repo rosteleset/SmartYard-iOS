@@ -118,6 +118,80 @@ final class ParkingTests: XCTestCase {
         XCTAssertTrue(CLLocationCoordinate2D(latitude: 0, longitude: 45).isParkingDestination)
     }
 
+    private static func reusableFrame(_ image: UIImage = UIImage()) -> ParkingFrame {
+        ParkingFrame(
+            image: image,
+            cacheControl: "private, max-age=86400"
+        )
+    }
+
+    func testFrameHeadersRequireAnImageAndExplicitPermissionToReuse() {
+        for mime in ["image/jpeg", "image/png", "image/bmp", "image/webp", "application/octet-stream"] {
+            XCTAssertTrue(ParkingFrame.accepts(mimeType: mime))
+        }
+        XCTAssertFalse(ParkingFrame.accepts(mimeType: "text/html"))
+        XCTAssertFalse(ParkingFrame.accepts(mimeType: nil))
+        for policy in [nil, "private", "max-age=0", "max-age=12, No-Store", "no-cache, max-age=60"] {
+            let frame = ParkingFrame(
+                image: UIImage(),
+                cacheControl: policy
+            )
+            XCTAssertFalse(frame.canReuse)
+        }
+    }
+
+    func testPrivateFrameIsReplacedEvenForSameDetailAndClearedOnFailureOrHide() throws {
+        let detail = try detail()
+        var requests = 0
+        let store = ParkingStore(
+            detail: { .just(detail) },
+            frame: { _ in
+                requests += 1
+                if requests == 3 { return .error(URLError(.timedOut)) }
+                let frame = ParkingFrame(
+                    image: UIImage(),
+                    cacheControl: "no-store"
+                )
+                return .just(frame)
+            },
+            onUpdate: { _ in }
+        )
+        store.setActive(true)
+        guard case let .content(_, first) = store.state else { return XCTFail() }
+        store.refresh()
+        guard case let .content(_, next) = store.state else { return XCTFail() }
+        XCTAssertFalse(first.image === next.image)
+        store.refresh()
+        guard case .failed = store.state else { return XCTFail("Stale private image") }
+        store.refresh()
+        store.setActive(false)
+        guard case .loading = store.state else { return XCTFail("Private frame survived hiding") }
+        XCTAssertEqual(requests, 4)
+    }
+
+    func testRepeatedMissingFrameDiscardsPreviousPreviewBeforeRetry() throws {
+        var current = try detail()
+        var requests = 0
+        var preview: UIImage? = UIImage()
+        let store = ParkingStore(
+            detail: { .just(current) },
+            frame: { _ in
+                requests += 1
+                if requests == 1 { return .just(Self.reusableFrame()) }
+                if requests == 3 { XCTAssertNil(preview) }
+                return .just(nil)
+            },
+            onUpdate: { _ in }
+        )
+        store.onDiscardPreview = { _ in preview = nil }
+        store.refresh()
+        current = try detail(id: "new")
+        store.refresh()
+        XCTAssertEqual(requests, 3)
+        XCTAssertNil(preview)
+        guard case .failed = store.state else { return XCTFail("Stale preview after retry") }
+    }
+
     func testExpiredFrameIsReplacedWithMatchingDetailOnce() throws {
         let first = try detail()
         let next = try detail(id: "frame-2")
@@ -127,7 +201,7 @@ final class ParkingTests: XCTestCase {
             detail: { .just(frames.isEmpty ? first : next) },
             frame: { id in
                 frames.append(id)
-                return .just(id == first.frameID ? nil : UIImage())
+                return .just(id == first.frameID ? nil : Self.reusableFrame())
             },
             onUpdate: { updates.append($0) }
         )
@@ -158,7 +232,7 @@ final class ParkingTests: XCTestCase {
         var fail = false
         let store = ParkingStore(
             detail: { .just(result) },
-            frame: { _ in fail ? .error(URLError(.timedOut)) : .just(image) },
+            frame: { _ in fail ? .error(URLError(.timedOut)) : .just(Self.reusableFrame(image)) },
             onUpdate: { _ in }
         )
         store.refresh()
@@ -166,7 +240,7 @@ final class ParkingTests: XCTestCase {
         fail = true
         store.refresh()
         guard case let .content(_, previous) = store.state else { return XCTFail("Lost previous frame") }
-        XCTAssertTrue(previous === image)
+        XCTAssertTrue(previous.image === image)
         XCTAssertTrue(store.refreshFailed)
         result = nil
         store.refresh()
@@ -182,7 +256,10 @@ final class ParkingTests: XCTestCase {
         var updates: [Int] = []
         let store = ParkingStore(
             detail: { requests += 1; return .just(current) },
-            frame: { frames.append($0); return .just(UIImage()) },
+            frame: { id in
+                frames.append(id)
+                return .just(Self.reusableFrame())
+            },
             onUpdate: { updates.append($0.free) },
             scheduler: clock
         )
@@ -244,7 +321,10 @@ final class ParkingTests: XCTestCase {
                 requests += 1
                 return requests == 2 ? .error(URLError(.notConnectedToInternet)) : .just(result)
             },
-            frame: { _ in images += 1; return .just(UIImage()) },
+            frame: { _ in
+                images += 1
+                return .just(Self.reusableFrame())
+            },
             onUpdate: { _ in }
         )
         store.setActive(true)

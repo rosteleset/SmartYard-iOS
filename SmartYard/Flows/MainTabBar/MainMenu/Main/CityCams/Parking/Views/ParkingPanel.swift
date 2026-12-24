@@ -24,10 +24,15 @@ struct ParkingSnapshot: View {
                 Image(systemName: "parkingsign.square")
                     .font(.system(size: 36))
                     .foregroundStyle(SYColor.gray)
-            case let .content(detail, image):
-                ParkingFrameView(detail: detail, image: image, focus: focus, onZoom: onZoom)
-                    .onDisappear { onZoom(false) }
-                    .aspectRatio(detail.frameSize.width / detail.frameSize.height, contentMode: .fit)
+            case let .content(detail, frame):
+                ParkingFrameView(
+                    detail: detail,
+                    image: frame.image,
+                    focus: focus,
+                    onZoom: onZoom
+                )
+                .onDisappear { onZoom(false) }
+                .aspectRatio(detail.frameSize.width / detail.frameSize.height, contentMode: .fit)
             }
         }
         .font(SYFont.regular(size: 16))

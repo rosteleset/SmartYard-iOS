@@ -68,11 +68,44 @@ enum ParkingLoad: String {
     }
 }
 
+struct ParkingFrame {
+    let image: UIImage
+    private let expires: Date?
+
+    var canReuse: Bool { expires.map { $0 > Date() } ?? false }
+
+    init(
+        image: UIImage,
+        cacheControl: String?
+    ) {
+        self.image = image
+        let directives = cacheControl?.lowercased().split(separator: ",").map {
+            $0.trimmingCharacters(in: .whitespaces)
+        } ?? []
+        guard !directives.contains("no-store"), !directives.contains("no-cache"),
+              let maxAge = directives.first(where: { $0.hasPrefix("max-age=") }),
+              let seconds = UInt32(maxAge.dropFirst("max-age=".count)), seconds > 0 else {
+            expires = nil
+            return
+        }
+        expires = Date().addingTimeInterval(TimeInterval(seconds))
+    }
+
+    static func accepts(mimeType: String?) -> Bool {
+        switch mimeType?.lowercased() {
+        case "image/jpeg", "image/png", "image/bmp", "image/x-ms-bmp", "image/webp", "application/octet-stream":
+            return true
+        default:
+            return false
+        }
+    }
+}
+
 @Observable
 final class ParkingStore {
     enum State {
         case loading
-        case content(ParkingDetail, UIImage)
+        case content(ParkingDetail, ParkingFrame)
         case unavailable
         case failed
     }
@@ -81,7 +114,8 @@ final class ParkingStore {
     private(set) var isRefreshing = false
     private(set) var refreshFailed = false
     private let detail: () -> Single<ParkingDetail?>
-    private let frame: (String) -> Single<UIImage?>
+    private let frame: (String) -> Single<ParkingFrame?>
+    @ObservationIgnored var onDiscardPreview: ((UIImage) -> Void)?
     private let onUpdate: (ParkingSummary) -> Void
     private let scheduler: SchedulerType
     private let request = SerialDisposable()
@@ -89,7 +123,7 @@ final class ParkingStore {
 
     init(
         detail: @escaping () -> Single<ParkingDetail?>,
-        frame: @escaping (String) -> Single<UIImage?>,
+        frame: @escaping (String) -> Single<ParkingFrame?>,
         onUpdate: @escaping (ParkingSummary) -> Void,
         scheduler: SchedulerType = MainScheduler.instance
     ) {
@@ -106,6 +140,9 @@ final class ParkingStore {
             polling = nil
             request.disposable = Disposables.create()
             isRefreshing = false
+            if case let .content(_, frame) = state, !frame.canReuse {
+                replaceState(.loading)
+            }
             return
         }
         polling = Observable<Int>.interval(.seconds(30), scheduler: scheduler)
@@ -128,7 +165,7 @@ final class ParkingStore {
         }
         isRefreshing = true
         if case .failed = state { state = .loading }
-        request.disposable = load(cached: state, retryExpiredFrame: true)
+        request.disposable = load(retryExpiredFrame: true)
             .observe(on: MainScheduler.instance)
             .do(onDispose: completion)
             .subscribe(
@@ -136,35 +173,50 @@ final class ParkingStore {
                 onSuccess: { owner, state in
                     owner.isRefreshing = false
                     owner.refreshFailed = false
-                    if case let .content(previous, _) = owner.state,
-                       case let .content(current, _) = state, previous == current { return }
-                    owner.state = state
+                    if case let .content(previous, old) = owner.state,
+                       case let .content(current, new) = state,
+                       previous == current, old.image === new.image { return }
+                    owner.replaceState(state)
                     if case let .content(detail, _) = state { owner.onUpdate(detail.summary) }
                 },
-                onFailure: { owner, _ in
+                onFailure: { owner, error in
                     owner.isRefreshing = false
-                    if case .content = owner.state {
+                    if case let .content(_, frame) = owner.state, frame.canReuse,
+                       (error as NSError).domain == NSURLErrorDomain {
                         owner.refreshFailed = true
                     } else {
-                        owner.state = .failed
+                        owner.refreshFailed = false
+                        owner.replaceState(.failed)
                     }
                 }
             )
     }
 
-    // Only a missing frame means that another calculation may have replaced it.
-    private func load(cached: State, retryExpiredFrame: Bool) -> Single<State> {
-        detail().flatMap { [weak self] detail -> Single<State> in
-            guard let self, let detail else { return .just(.unavailable) }
-            if case let .content(previous, image) = cached, previous.frameID == detail.frameID {
-                return .just(.content(detail, image))
-            }
-            return self.frame(detail.frameID).flatMap { [weak self] image -> Single<State> in
-                if let image { return .just(.content(detail, image)) }
-                guard let self, retryExpiredFrame else { return .error(URLError(.fileDoesNotExist)) }
-                return self.load(cached: cached, retryExpiredFrame: false)
-            }
+    private func replaceState(_ next: State) {
+        if case let .content(_, old) = state {
+            onDiscardPreview?(old.image)
         }
+        state = next
+    }
+
+    // Only a missing frame means that another calculation may have replaced it.
+    private func load(retryExpiredFrame: Bool) -> Single<State> {
+        detail()
+            .flatMap { [weak self] detail -> Single<State> in
+                guard let self, let detail else { return .just(.unavailable) }
+                if case let .content(previous, frame) = state,
+                   frame.canReuse, previous.frameID == detail.frameID {
+                    return .just(.content(detail, frame))
+                }
+                return self.frame(detail.frameID)
+                    .flatMap { [weak self] frame -> Single<State> in
+                        if let frame { return .just(.content(detail, frame)) }
+                        guard let self, retryExpiredFrame else { return .just(.failed) }
+                        // A 404 may indicate revoked access. Discard both copies before the single retry.
+                        self.replaceState(.loading)
+                        return self.load(retryExpiredFrame: false)
+                    }
+            }
     }
 
     deinit {
