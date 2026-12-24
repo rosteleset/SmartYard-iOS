@@ -37,7 +37,12 @@ final class ServerFacesRepository: FacesRepository {
         api.getPersonFaces(flatId: flatId, forceRefresh: true).map { $0 ?? [] }
     }
 
-    func groups() -> Single<[APIFaceGroup]> { api.getFaceGroups(flatId: flatId) }
+    func groups() -> Single<[APIFaceGroup]> {
+        api.getFaceGroups(
+            flatId: flatId,
+            includeDeviceTracking: trackingEnabled
+        )
+    }
 
     func createGroup(name: String) -> Single<Int> {
         api.createFaceGroup(flatId: flatId, name: name).map(\.groupId)

@@ -10,6 +10,46 @@ import Foundation
 import XCTest
 
 final class FaceGroupsTests: XCTestCase {
+    func testDuplicateGroupsUseOnlyThisDevicesFaceWatchersForTheSameFlat() throws {
+        let groups = try JSONDecoder().decode(
+            [APIFaceGroup].self,
+            from: Data(#"[{"groupId":4,"groupName":"A","watcherId":8},{"groupId":4,"groupName":"A","watcherId":9},{"groupId":7,"groupName":"B","watcherId":10}]"#.utf8)
+        )
+        let otherDevice = APIFaceGroup.resolved(
+            groups,
+            flatId: 1,
+            deviceEvents: []
+        )
+        XCTAssertEqual(otherDevice.map(\.groupId), [4, 7])
+        XCTAssertTrue(otherDevice.allSatisfy { $0.watcherId == nil })
+
+        let currentDevice = APIFaceGroup.resolved(
+            groups,
+            flatId: 1,
+            deviceEvents: [
+                .init(
+                    watcherId: 12,
+                    flatId: 2,
+                    eventType: 5,
+                    eventDetail: "4"
+                ),
+                .init(
+                    watcherId: 13,
+                    flatId: 1,
+                    eventType: 9,
+                    eventDetail: "4"
+                ),
+                .init(
+                    watcherId: 14,
+                    flatId: 1,
+                    eventType: 5,
+                    eventDetail: "7"
+                )
+            ]
+        )
+        XCTAssertEqual(currentDevice.map(\.watcherId), [nil, 14])
+    }
+
     func testFacesDecodeLegacyAndNumericIdentifiers() throws {
         let json = #"[{"faceId":"12","image":"a"},{"faceId":13,"image":"b","groupId":"7"}]"#
         let faces = try JSONDecoder().decode([APIFace].self, from: Data(json.utf8))

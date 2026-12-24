@@ -28,8 +28,22 @@ extension APIWrapper {
         )
     }
 
-    func getFaceGroups(flatId: Int) -> Single<[APIFaceGroup]> {
-        faceGroupRequest(.list(flatId: flatId)).mapAsEmptyDataInitializableResponse()
+    func getFaceGroups(
+        flatId: Int,
+        includeDeviceTracking: Bool = false
+    ) -> Single<[APIFaceGroup]> {
+        let groups: Single<[APIFaceGroup]> = faceGroupRequest(.list(flatId: flatId))
+            .mapAsEmptyDataInitializableResponse()
+        let events: Single<[APITrackedEvent]> = includeDeviceTracking
+            ? getTrackedEvents(flatId: flatId).map { $0 ?? [] }
+            : .just([])
+        return Single.zip(groups, events).map { groups, events in
+            APIFaceGroup.resolved(
+                groups,
+                flatId: flatId,
+                deviceEvents: events
+            )
+        }
     }
 
     func createFaceGroup(flatId: Int, name: String) -> Single<AddFaceGroupResponse> {

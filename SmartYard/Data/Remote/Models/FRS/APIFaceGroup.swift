@@ -96,6 +96,29 @@ struct APIFaceGroup: Decodable, Equatable {
         self.groupName = groupName
         self.watcherId = watcherId
     }
+
+    static func resolved(
+        _ groups: [APIFaceGroup],
+        flatId: Int,
+        deviceEvents: [APITrackedEvent]
+    ) -> [APIFaceGroup] {
+        // listGroups may contain one row per device, including someone else's watcher.
+        var watchers: [Int: Int] = [:]
+        for event in deviceEvents where event.flatId == flatId && event.eventType == 5 {
+            guard let groupId = Int(event.normalizedEventDetail), groupId > 0,
+                  event.watcherId > 0, watchers[groupId] == nil else { continue }
+            watchers[groupId] = event.watcherId
+        }
+        var seen = Set<Int>()
+        return groups.compactMap { group in
+            guard seen.insert(group.groupId).inserted else { return nil }
+            return APIFaceGroup(
+                groupId: group.groupId,
+                groupName: group.groupName,
+                watcherId: watchers[group.groupId]
+            )
+        }
+    }
 }
 
 extension KeyedDecodingContainer {
