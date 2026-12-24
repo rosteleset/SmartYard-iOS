@@ -97,7 +97,7 @@ final class TrackedEventCell: UITableViewCell {
     private func icon(for eventType: Int) -> UIImage? {
         let imageName: String
         switch eventType {
-        case APIPlog.EventType.rfid.rawValue:
+        case APIPlog.EventType.rfid.rawValue, APIPlog.EventType.ble.rawValue:
             imageName = "LogsKey"
         case APIPlog.EventType.app.rawValue:
             imageName = "LogsApp"

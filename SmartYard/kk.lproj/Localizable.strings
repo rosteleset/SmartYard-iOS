@@ -295,6 +295,8 @@
 
 -ID пен ашу";
 "history.event.openingWithKey" = "Кілтпен ашу";
+"history.event.openingWithBluetooth" = "Bluetooth арқылы ашу";
+"history.event.openingWithQR" = "QR код арқылы ашу";
 "history.event.unknown" = "Белгісіз үздік";
 
 "history.eventTracking.comment.placeholderFormat" = "Up to %d characters";

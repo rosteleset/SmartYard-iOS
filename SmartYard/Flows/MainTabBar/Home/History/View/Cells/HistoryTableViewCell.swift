@@ -68,13 +68,13 @@ final class HistoryTableViewCell: UITableViewCell {
             titleLabel.textColor = UIColor.SmartYard.incorrectDataRed
             iconImage.image = UIImage(named: "LogsCall")
             description = ""
-        case .rfid:
-            titleLabel.text = L10n.History.Event.openingWithKey
+        case .rfid, .ble:
+            titleLabel.text = value.openingTitle
             titleLabel.textColor = UIColor.SmartYard.semiBlack
             iconImage.image = UIImage(named: "LogsKey")
             description = ""
         case .app:
-            titleLabel.text = L10n.History.Event.openingFromApp
+            titleLabel.text = value.openingTitle
             titleLabel.textColor = UIColor.SmartYard.semiBlack
             iconImage.image = UIImage(named: "LogsApp")
             description = ""

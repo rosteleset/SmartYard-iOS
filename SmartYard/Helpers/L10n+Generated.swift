@@ -393,6 +393,8 @@ extension L10n {
             static let openingWithCode = tr("history.event.openingWithCode")
             static let openingWithFaceID = tr("history.event.openingWithFaceID")
             static let openingWithKey = tr("history.event.openingWithKey")
+            static let openingWithBluetooth = tr("history.event.openingWithBluetooth")
+            static let openingWithQR = tr("history.event.openingWithQR")
             static let unknown = tr("history.event.unknown")
             static let unmuteSound = tr("history.event.unmuteSound")
         }

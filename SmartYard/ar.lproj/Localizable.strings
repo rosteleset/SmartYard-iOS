@@ -293,6 +293,8 @@
 "history.event.openingWithCode" = "فتح بالرمز";
 "history.event.openingWithFaceID" = "فتح عبر Face ID";
 "history.event.openingWithKey" = "فتح بالمفتاح";
+"history.event.openingWithBluetooth" = "فتح عبر البلوتوث";
+"history.event.openingWithQR" = "فتح باستخدام رمز QR";
 "history.event.unknown" = "حدث غير معروف";
 
 "history.eventTracking.comment.placeholderFormat" = "Up to %d characters";

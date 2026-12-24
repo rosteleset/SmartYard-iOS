@@ -405,7 +405,7 @@ extension HistoryCollectionViewCell {
         descriptionLabel.isHidden = (descriptionLabel.text ?? "").isEmpty
 
         addressLabel.text = value.mechanizmaDescription
-        configureTitle(for: value.event)
+        configureTitle(for: value)
         resetImageView()
         let faceFlags = value.detailX?.flags ?? []
         let isRegistered = faceFlags.contains("canDislike") || faceFlags.contains("canDisLike") || faceFlags.contains("liked")
@@ -452,9 +452,9 @@ extension HistoryCollectionViewCell {
         }
     }
 
-    private func configureTitle(for eventType: APIPlog.EventType) {
+    private func configureTitle(for event: APIPlog) {
         titleLabel.textColor = .SmartYard.semiBlack
-        switch eventType {
+        switch event.event {
         case .answered:
             titleLabel.text = L10n.Intercom.Incoming.title
             callStatusView.isHidden = false
@@ -469,10 +469,8 @@ extension HistoryCollectionViewCell {
             callStatusLabel.text = L10n.History.Event.missedCall
             callStatusLabel.textColor = UIColor.SmartYard.incorrectDataRed
             callStatusIcon.image = UIImage(named: "MissedCall")
-        case .rfid:
-            titleLabel.text = L10n.History.Event.openingWithKey
-        case .app:
-            titleLabel.text = L10n.History.Event.openingFromApp
+        case .rfid, .ble, .app:
+            titleLabel.text = event.openingTitle
         case .face:
             titleLabel.text = L10n.History.Event.openingWithFaceID
         case .passcode:

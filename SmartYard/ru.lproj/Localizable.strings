@@ -293,6 +293,8 @@
 "history.event.openingWithCode" = "Открытие по коду";
 "history.event.openingWithFaceID" = "Открытие по лицу";
 "history.event.openingWithKey" = "Открытие ключом";
+"history.event.openingWithBluetooth" = "Открытие по Bluetooth";
+"history.event.openingWithQR" = "Открытие по QR-коду";
 "history.event.unknown" = "Неизвестное событие";
 
 "history.eventTracking.comment.placeholderFormat" = "До %d символов";

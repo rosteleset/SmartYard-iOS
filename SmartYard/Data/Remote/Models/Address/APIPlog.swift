@@ -50,6 +50,7 @@ struct DetailX: Decodable, Equatable, Hashable {
     }
 
     let key: String?
+    let openMethod: String?
     let face: Rectangle?
     let flags: [String]?
     let phone: String?
@@ -61,6 +62,7 @@ struct DetailX: Decodable, Equatable, Hashable {
     
     private enum CodingKeys: String, CodingKey {
         case key
+        case openMethod
         case face
         case flags
         case phone
@@ -75,6 +77,10 @@ struct DetailX: Decodable, Equatable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         key = try? container.decode(String.self, forKey: .key)
+        openMethod = try? container.decode(
+            String.self,
+            forKey: .openMethod
+        )
         face = try? container.decode(Rectangle.self, forKey: .face)
         flags = try? container.decode([String].self, forKey: .flags)
         phone = try? container.decode(String.self, forKey: .phone)
@@ -96,9 +102,11 @@ struct DetailX: Decodable, Equatable, Hashable {
         faceId: String?,
         vehicle: Vehicle? = nil,
         groupId: Int? = nil,
-        groupName: String? = nil
+        groupName: String? = nil,
+        openMethod: String? = nil
     ) {
         self.key = key
+        self.openMethod = openMethod
         self.face = face
         self.flags = flags
         self.phone = phone
@@ -119,7 +127,8 @@ struct DetailX: Decodable, Equatable, Hashable {
             faceId: faceId,
             vehicle: vehicle,
             groupId: groupId,
-            groupName: groupName
+            groupName: groupName,
+            openMethod: openMethod
         )
     }
 }
@@ -149,6 +158,7 @@ struct TrackEventResponseData: Decodable {
 enum ParanoidEventTracking {
     static let supportedEventTypes: Set<Int> = [
         APIPlog.EventType.rfid.rawValue,
+        APIPlog.EventType.ble.rawValue,
         APIPlog.EventType.app.rawValue,
         APIPlog.EventType.passcode.rawValue,
         APIPlog.EventType.plate.rawValue
@@ -156,6 +166,7 @@ enum ParanoidEventTracking {
 
     static func isSupported(_ event: APIPlog, faceGroupsEnabled: Bool = false) -> Bool {
         guard event.flatId != nil else { return false }
+        if event.event == .ble && eventDetail(from: event).isEmpty { return false }
         if event.event == .face {
             return faceGroupsEnabled && (event.detailX?.groupId ?? 0) > 0
         }
@@ -164,7 +175,7 @@ enum ParanoidEventTracking {
 
     static func eventDetail(from event: APIPlog) -> String {
         switch event.event {
-        case .rfid:
+        case .rfid, .ble:
             return event.detailX?.key ?? ""
         case .app:
             return event.detailX?.phone ?? ""
@@ -186,6 +197,7 @@ enum ParanoidEventTracking {
     static func key(for event: APIPlog) -> String? {
         guard let flatId = event.flatId else { return nil }
         if event.event == .face && (event.detailX?.groupId ?? 0) <= 0 { return nil }
+        if event.event == .ble && eventDetail(from: event).isEmpty { return nil }
         return key(
             flatId: flatId,
             eventType: event.event.rawValue,
@@ -197,6 +209,8 @@ enum ParanoidEventTracking {
         switch eventType {
         case APIPlog.EventType.rfid.rawValue:
             return L10n.History.Event.openingWithKey
+        case APIPlog.EventType.ble.rawValue:
+            return L10n.History.Event.openingWithBluetooth
         case APIPlog.EventType.app.rawValue:
             return L10n.History.Event.openingFromApp
         case APIPlog.EventType.face.rawValue:
@@ -236,6 +250,13 @@ struct APIPlog: Decodable, Equatable, Hashable {
     let detailX: DetailX?
     let previewURL: String?
     let previewImage: UIImage?
+
+    var openingTitle: String {
+        if event == .app && detailX?.openMethod == "qr" {
+            return L10n.History.Event.openingWithQR
+        }
+        return ParanoidEventTracking.title(for: event.rawValue)
+    }
     
     private enum CodingKeys: String, CodingKey {
         case date
@@ -265,6 +286,7 @@ struct APIPlog: Decodable, Equatable, Hashable {
         case call = 7 // – Открытие ворот по звонку (номер звонящего в тексте)
         case reserved = 8 // – Зарезервировано для будущего использования
         case plate = 9 // – Открытие ворот по распознаванию номера (номер машины в тексте)
+        case ble = 10
         case unknown = -1
     }
     
@@ -293,7 +315,8 @@ struct APIPlog: Decodable, Equatable, Hashable {
         houseId = try? container.decode(String.self, forKey: .houseId).int ?? nil
         entranceId = try? container.decode(String.self, forKey: .entranceId).int ?? nil
         cameraId = try? container.decode(String.self, forKey: .cameraId).int ?? nil
-        event = APIPlog.EventType(rawValue: try container.decode(String.self, forKey: .event).int ?? -1) ?? .unknown
+        let eventID = try? container.decodeFlexibleInt(forKey: .event)
+        event = eventID.flatMap(EventType.init(rawValue:)) ?? .unknown
         detail = (try? container.decode(String.self, forKey: .detail)) ?? ""
         detailX = try? container.decode(DetailX.self, forKey: .detailX)
         

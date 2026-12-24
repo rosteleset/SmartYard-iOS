@@ -57,7 +57,52 @@ enum ParanoidFeatureChecks {
         assert(ParanoidEventTracking.eventDetail(from: plateEvent) == "A123AA")
         assert(ParanoidEventTracking.key(for: plateEvent) == "7_9_A123AA")
 
+        checkOpeningMethods()
         checkRequestAndPayload()
+    }
+
+    private static func checkOpeningMethods() {
+        let decoder = JSONDecoder()
+        let bleDetails = try? decoder.decode(
+            DetailX.self,
+            from: Data(#"{"key":"synthetic-key"}"#.utf8)
+        )
+        let ble = makeEvent(
+            flatId: 7,
+            event: .ble,
+            detailX: bleDetails
+        )
+        assert(ParanoidEventTracking.isSupported(ble))
+        assert(ParanoidEventTracking.key(for: ble) == "7_10_synthetic-key")
+        assert(!ParanoidEventTracking.isSupported(ble.withDetailX(nil)))
+        assert(ble.openingTitle == L10n.History.Event.openingWithBluetooth)
+
+        let qrDetails = try? decoder.decode(
+            DetailX.self,
+            from: Data(#"{"phone":"123","openMethod":"qr"}"#.utf8)
+        )
+        let qr = makeEvent(
+            flatId: 7,
+            event: .app,
+            detailX: qrDetails
+        )
+        assert(qr.openingTitle == L10n.History.Event.openingWithQR)
+        assert(ParanoidEventTracking.key(for: qr) == "7_4_123")
+        let days = PlogDaysRequest(
+            accessToken: "token",
+            forceRefresh: false,
+            flatId: "7",
+            events: .keys
+        )
+        assert(days.requestParameters["events"] as? String == "3,10")
+
+        for sample in [
+            #"{"key":"synthetic-key","eventDetail":"synthetic detail"}"#,
+            #"TrackEventRequest(eventDetail: Optional("synthetic-key"))"#,
+            "?key=synthetic-key&eventDetail=synthetic-detail"
+        ] {
+            assert(!Logger.redactSensitiveData(in: sample).contains("synthetic"))
+        }
     }
 
     private static func checkRequestAndPayload() {

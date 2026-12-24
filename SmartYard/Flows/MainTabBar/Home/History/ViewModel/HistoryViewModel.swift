@@ -399,6 +399,8 @@ extension HistoryViewModel {
             return "call"
         case .rfid:
             return "rfid_access"
+        case .ble:
+            return "ble_access"
         case .app, .passcode:
             return "door_opened"
         case .face:

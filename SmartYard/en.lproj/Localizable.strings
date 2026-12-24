@@ -293,6 +293,8 @@
 "history.event.openingWithCode" = "Opening with code";
 "history.event.openingWithFaceID" = "Opening with Face-ID";
 "history.event.openingWithKey" = "Opening with a key";
+"history.event.openingWithBluetooth" = "Opened via Bluetooth";
+"history.event.openingWithQR" = "Opened with a QR code";
 "history.event.unknown" = "Unknown event";
 
 "history.eventTracking.comment.placeholderFormat" = "Up to %d characters";

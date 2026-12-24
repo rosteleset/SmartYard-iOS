@@ -31,7 +31,7 @@ extension PlogDaysRequest {
         case .domophones:
             params["events"] = "1,2"
         case .keys:
-            params["events"] = "3"
+            params["events"] = "3,10"
         case .faces:
             params["events"] = "5"
         case .phoneCall:

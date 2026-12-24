@@ -183,11 +183,10 @@ extension APIWrapper {
             flatId: flatId,
             fromDate: fromDate
         )
-        Logger.logDebug("Request data: \(String(describing: request))")
 
         return provider.rx
             .request(.plog(request: request))
-            .convertNoConnectionError()
+            .convertNoConnectionError(logPayload: false)
             .trackBackend(backend, internet)
             .mapAsEmptyDataInitializableResponse()
             .mapToOptional()
@@ -210,11 +209,10 @@ extension APIWrapper {
             eventDetail: eventDetail,
             comments: comments
         )
-        Logger.logDebug("Request data: \(String(describing: request))")
 
         return provider.rx
             .request(.trackEvent(request: request))
-            .convertNoConnectionError()
+            .convertNoConnectionError(logPayload: false)
             .trackBackend(backend, internet)
             .mapAsDefaultResponse()
             .mapToOptional()
@@ -242,11 +240,10 @@ extension APIWrapper {
         }
 
         let request = GetTrackedEventsRequest(accessToken: accessToken, flatId: flatId)
-        Logger.logDebug("Request data: \(String(describing: request))")
 
         return provider.rx
             .request(.getTrackedEvents(request: request))
-            .convertNoConnectionError()
+            .convertNoConnectionError(logPayload: false)
             .trackBackend(backend, internet)
             .mapAsEmptyDataInitializableResponse()
             .mapToOptional()

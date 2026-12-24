@@ -36,6 +36,14 @@ enum Logger {
     ] = {
         let rules = [
             (
+                #"((?:"(?:key|eventDetail)"|\b(?:key|eventDetail))\s*[:=]\s*(?:optional\()?)"(?:\\.|[^"\\])*""#,
+                "$1\"<redacted>\""
+            ),
+            (
+                #"((?:"(?:key|eventDetail)"|\b(?:key|eventDetail))\s*[:=]\s*(?:optional\()?)(?![\s"])[^,\s&\)\]}]+"#,
+                "$1<redacted>"
+            ),
+            (
                 #"(\"(?:[a-z0-9_-]*token|password|passcode|secret|api[_-]?key|authorization|cookie|wmsauthsign|doorcode|accesscode|pin|sid)\"\s*:\s*\")[^\"]*(\")"#,
                 "$1<redacted>$2"
             ),
@@ -134,7 +142,7 @@ enum Logger {
         print(output)
     }
 
-    private static func redactSensitiveData(in message: String) -> String {
+    static func redactSensitiveData(in message: String) -> String {
         sensitiveLogRedactionRules.reduce(message) { result, rule in
             let range = NSRange(result.startIndex..., in: result)
             return rule.expression.stringByReplacingMatches(

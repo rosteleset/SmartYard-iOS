@@ -293,6 +293,8 @@
 "history.event.openingWithCode" = "Отваряне с код";
 "history.event.openingWithFaceID" = "Отваряне с Face-ID";
 "history.event.openingWithKey" = "Отваряне с ключ";
+"history.event.openingWithBluetooth" = "Отваряне чрез Bluetooth";
+"history.event.openingWithQR" = "Отваряне с QR код";
 "history.event.unknown" = "Неизвестно събитие";
 
 "history.eventTracking.comment.placeholderFormat" = "Up to %d characters";

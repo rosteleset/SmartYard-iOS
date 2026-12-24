@@ -293,6 +293,8 @@
 "history.event.openingWithCode" = "Բացում կոդով";
 "history.event.openingWithFaceID" = "Բացում Face-ID-ով";
 "history.event.openingWithKey" = "Բացում բանալիով";
+"history.event.openingWithBluetooth" = "Բացում Bluetooth-ով";
+"history.event.openingWithQR" = "Բացում QR կոդով";
 "history.event.unknown" = "Անհայտ իրադարձություն";
 
 "history.eventTracking.comment.placeholderFormat" = "Up to %d characters";

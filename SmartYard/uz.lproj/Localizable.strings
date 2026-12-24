@@ -293,6 +293,8 @@
 "history.event.openingWithCode" = "Kod bilan ochish";
 "history.event.openingWithFaceID" = "Yuz-ID bilan ochish";
 "history.event.openingWithKey" = "Kalit bilan ochish";
+"history.event.openingWithBluetooth" = "Bluetooth orqali ochish";
+"history.event.openingWithQR" = "QR-kod orqali ochish";
 "history.event.unknown" = "Noma'lum voqea";
 
 "history.eventTracking.comment.placeholderFormat" = "Up to %d characters";

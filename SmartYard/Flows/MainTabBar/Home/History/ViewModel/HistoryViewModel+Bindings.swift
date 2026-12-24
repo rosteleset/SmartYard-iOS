@@ -136,7 +136,7 @@ extension HistoryViewModel {
                                 // иначе: мапим тип события с фильтром
                                 switch  $0.event {
                                 case .unanswered, .answered: eventType = .domophones
-                                case .rfid:                  eventType = .keys
+                                case .rfid, .ble:            eventType = .keys
                                 case .app:                   eventType = .application
                                 case .face:                  eventType = .faces
                                 case .passcode:              eventType = .code

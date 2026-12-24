@@ -13,8 +13,8 @@ import Moya
 
 extension PrimitiveSequence where Trait == SingleTrait, Element == Response {
 
-    func convertNoConnectionError() -> PrimitiveSequence<Trait, Element> {
-        `catch` { error in
+    func convertNoConnectionError(logPayload: Bool = true) -> PrimitiveSequence<Trait, Element> {
+        let mapped = self.catch { error in
             let nsError = error as NSError
 
             guard nsError.domain == "Moya.MoyaError",
@@ -28,7 +28,7 @@ extension PrimitiveSequence where Trait == SingleTrait, Element == Response {
 
             throw NSError.APIWrapperError.noConnectionError
         }
-        .printDebugInfo()
+        return logPayload ? mapped.printDebugInfo() : mapped
     }
 
     func trackBackend(_ backend: BackendMonitoring, _ internet: InternetMonitoring) -> Single<Response> {
