@@ -175,18 +175,13 @@ final class DetailGateAccessViewModel: BaseViewModel {
     
     func deleteAccessCar(licensePlate: AllowedCar) {
         apiWrapper
-            .removeAllowedCar(
+            .removeAndReloadAllowedCars(
                 licensePlate,
                 forFlatId: Int(flatId) ?? 0
             )
             .trackError(errorTracker)
             .trackActivity(activityTracker)
-            .asDriver(onErrorJustReturn: nil)
-            .ignoreNil()
-            .withLatestFrom(licensePlatesRelay.asDriver(onErrorJustReturn: []))
-            .map { cars -> [AllowedCar] in
-                cars.filter { $0 != licensePlate }
-            }
+            .asDriverOnErrorJustComplete()
             .drive(
                 onNext: { [weak self] in
                     self?.licensePlatesRelay.accept($0)

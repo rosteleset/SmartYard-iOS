@@ -275,18 +275,13 @@ extension AddressAccessViewModel {
 
     private func deleteGateAccessCar(licensePlate: AllowedCar) {
         apiWrapper
-            .removeAllowedCar(
+            .removeAndReloadAllowedCars(
                 licensePlate,
                 forFlatId: Int(flatId) ?? 0
             )
             .trackError(errorTracker)
             .trackActivity(activityTracker)
-            .asDriver(onErrorJustReturn: nil)
-            .ignoreNil()
-            .withLatestFrom(gateAccessLicensePlatesSubject.asDriver(onErrorJustReturn: []))
-            .map { cars -> [AllowedCar] in
-                cars.filter { $0 != licensePlate }
-            }
+            .asDriverOnErrorJustComplete()
             .drive(
                 onNext: { [weak self] in
                     self?.gateAccessLicensePlatesSubject.onNext($0)

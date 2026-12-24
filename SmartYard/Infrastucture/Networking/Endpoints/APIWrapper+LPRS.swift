@@ -131,16 +131,35 @@ extension APIWrapper {
         }
     }
 
-    func removeAllowedCar(_ car: AllowedCar, forFlatId flatId: Int) -> Single<Void?> {
+    func removeAllowedCar(
+        _ car: AllowedCar,
+        forFlatId flatId: Int
+    ) -> Single<Void?> {
         let isTimed = accessService.lprsVersion == .timed
-        guard car.countryCode == "ru" || (isTimed && car.inputFormat != nil) else {
+        let country = car.countryCode.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !country.isEmpty, isTimed || country == "ru" else {
             return .error(LicensePlateAccessError.unsupportedCountryRemoval)
         }
+        let number = (car.inputFormat == nil ? car.rawNumber : car.apiNumber)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !number.isEmpty else { return .error(LicensePlateAccessError.emptyNumber) }
         return removeLicensePlate(
-            withNumber: car.apiNumber,
+            withNumber: number,
             forFlatId: flatId,
-            countryCode: isTimed ? car.countryCode : nil
+            countryCode: isTimed ? country : nil
         )
+    }
+
+    func removeAndReloadAllowedCars(
+        _ car: AllowedCar,
+        forFlatId flatId: Int
+    ) -> Single<[AllowedCar]> {
+        // removeNumber returns 204 even when no record matched.
+        removeAllowedCar(
+            car,
+            forFlatId: flatId
+        )
+        .flatMap { [self] _ in getAllowedCars(forFlatId: flatId) }
     }
 
     func saveAllowedCar(

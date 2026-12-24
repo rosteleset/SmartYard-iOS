@@ -10,11 +10,13 @@ import Foundation
 
 enum LicensePlateAccessError: LocalizedError {
     case unsupportedCountryRemoval
+    case emptyNumber
     case invalidPeriod
 
     var errorDescription: String? {
         switch self {
         case .unsupportedCountryRemoval: return L10n.Settings.VehiclePass.countryRemovalUnavailable
+        case .emptyNumber: return L10n.Settings.VehiclePass.unsupportedNumber
         case .invalidPeriod: return L10n.Settings.VehiclePass.periodInvalid
         }
     }

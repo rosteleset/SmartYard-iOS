@@ -241,6 +241,57 @@ final class LicensePlateAccessTests: XCTestCase {
         XCTAssertEqual(api.removedRequest?.number, "AI12347")
     }
 
+    func testForeignRemovalWithoutKeyboardReloadsEvenAfterNoOpSuccess() throws {
+        let api = APIWrapper()
+        let plate = try JSONDecoder().decode(
+            APILicensePlate.self,
+            from: Data(#"{"plateNumber":"OLD-42","countryCode":"DE"}"#.utf8)
+        )
+        api.plates = [plate]
+        let car = AllowedCar(
+            rawNumber: plate.plateNumber,
+            countryCode: plate.countryCode
+        )
+        XCTAssertNil(car.inputFormat)
+        let result = try value(
+            api.removeAndReloadAllowedCars(
+                car,
+                forFlatId: flatId
+            )
+        )
+        XCTAssertEqual(api.calls, ["remove", "listV2", "watchers"])
+        XCTAssertEqual(api.removedRequest?.number, "OLD-42")
+        XCTAssertEqual(api.removedRequest?.countryCode, "de")
+        XCTAssertEqual(result.map(\.identity), [car.identity])
+    }
+
+    func testRemovalRejectsBlankNumberBeforeSending() {
+        let api = APIWrapper()
+        XCTAssertThrowsError(
+            try value(
+                api.removeAndReloadAllowedCars(
+                    AllowedCar(rawNumber: "  "),
+                    forFlatId: flatId
+                )
+            )
+        )
+        XCTAssertTrue(api.calls.isEmpty)
+    }
+
+    func testLegacyRemovalRefreshesFromLegacyEndpoint() throws {
+        let api = APIWrapper()
+        api.accessService.lprsVersion = .legacy
+        let result = try value(
+            api.removeAndReloadAllowedCars(
+                AllowedCar(rawNumber: number),
+                forFlatId: flatId
+            )
+        )
+        XCTAssertNil(api.removedRequest?.countryCode)
+        XCTAssertEqual(api.calls, ["remove", "list"])
+        XCTAssertTrue(result.isEmpty)
+    }
+
     func testLegacyRemovalDoesNotSendWrongCountryRequest() {
         let api = APIWrapper()
         api.accessService.lprsVersion = .legacy
