@@ -169,6 +169,7 @@ extension APIWrapper {
             .request(.confirmCode(request: request))
             .convertNoConnectionError()
             .trackBackend(backend, internet)
+            .do(onSuccess: { try $0.validateLogin() })
             .mapAsDefaultResponse()
     }
     
@@ -184,7 +185,12 @@ extension APIWrapper {
             .request(.checkPhone(request: request))
             .convertNoConnectionError()
             .trackBackend(backend, internet)
-            .mapAsDefaultResponse()
+            .flatMap { response -> Single<CheckPhoneResponseData?> in
+                // Only checkPhone uses HTTP 401 to signal that the call has not arrived yet.
+                guard response.statusCode != 401 else { return .just(nil) }
+                try response.validateLogin()
+                return Single.just(response).mapAsDefaultResponse()
+            }
     }
     
     func getPaymentsList(forceRefresh: Bool = false) -> Single<GetPaymentsListResponseData?> {

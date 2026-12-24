@@ -115,33 +115,23 @@ extension OutgoingCallViewModel {
 
 extension OutgoingCallViewModel {
     func runPolling() {
-        let pollingInProgress = PublishSubject<Bool>()
-        
-        let timer = Observable<Int>
-            .interval(.seconds(3), scheduler: MainScheduler.instance)
-            .asDriverOnErrorJustComplete()
-            .drive(
-                onNext: { _ in
-                    pollingInProgress.onNext(true)
-                }
+        Observable<Int>
+            .interval(
+                .seconds(3),
+                scheduler: MainScheduler.instance
             )
-        
-            timer.disposed(by: disposeBag)
-        
-        pollingInProgress.asDriverOnErrorJustComplete()
-            .distinctUntilChanged()
-            .filter { $0 == true }
-            .mapToVoid()
-            .flatMapLatest { [weak self] () -> Driver<CheckPhoneResponseData?> in
-                self?.checkCallStatus() ?? .just(nil)
+            .flatMapFirst { [weak self] _ -> Observable<CheckPhoneResponseData?> in
+                guard let self else { return .empty() }
+                return apiWrapper.checkPhone(userPhone: accessService.phonePrefix + phoneNumber)
+                    .asObservable()
             }
+            .compactMap { $0 }
+            .take(1)
+            .observe(on: MainScheduler.instance)
             .do(
                 onNext: { [weak self] data in
-                    pollingInProgress.onNext(false)
-                    guard let self, let data else { return }
+                    guard let self else { return }
                     activityTracker.onNext(true)
-                    // Есть ответ.
-                    timer.dispose()
                     self.logAuthSuccess()
 
                     accessService.authorizeSession(
@@ -153,9 +143,12 @@ extension OutgoingCallViewModel {
 
                     // TODO: - подумать куда заснуутуь messaging
                     Messaging.messaging().isAutoInitEnabled = true
+                },
+                onError: { [weak self] error in
+                    self?.showCallFailure(error)
                 }
             )
-            .ignoreNil()
+            .asDriverOnErrorJustComplete()
             .delay(.milliseconds(100))
             .drive(
                 onNext: { [weak self] data in
@@ -168,8 +161,6 @@ extension OutgoingCallViewModel {
                 }
             )
             .disposed(by: disposeBag)
-        
-        pollingInProgress.onNext(false)
     }
 }
 
@@ -199,35 +190,22 @@ private extension OutgoingCallViewModel {
         AppAnalytics.log(AppAnalyticsEvent.authSuccess(source: "outgoing_call"))
     }
 
-    func checkCallStatus() -> Driver<CheckPhoneResponseData?> {
-        apiWrapper.checkPhone(userPhone: AccessService.shared.phonePrefix + phoneNumber)
-            .catch { [weak self] error in
-                guard let self = self else {
-                    return .just(nil)
-                }
-                self.logAuthCodeConfirmationFailed(error)
-                let nsError = error as NSError
-
-                if nsError.code == 403 {
-                    let okAction = UIAlertAction(
-                        title: L10n.Common.ok,
-                        style: .default,
-                        handler: { [weak self] _ in
-                            self?.router.trigger(.phoneNumber)
-                        }
-                    )
-
-                    self.alertService.showDialog(
-                        title: L10n.Common.error,
-                        message: nsError.localizedDescription,
-                        preferredStyle: .alert,
-                        actions: [okAction],
-                        priority: 250
-                    )
-                }
-
-                return .just(nil)
+    func showCallFailure(_ error: Error) {
+        logAuthCodeConfirmationFailed(error)
+        let okAction = UIAlertAction(
+            title: L10n.Common.ok,
+            style: .default,
+            handler: { [weak self] _ in
+                self?.accessService.appState = .phoneNumber
+                self?.router.trigger(.phoneNumber)
             }
-            .asDriver(onErrorJustReturn: nil)
+        )
+        alertService.showDialog(
+            title: L10n.Common.error,
+            message: error.localizedDescription,
+            preferredStyle: .alert,
+            actions: [okAction],
+            priority: 250
+        )
     }
 }

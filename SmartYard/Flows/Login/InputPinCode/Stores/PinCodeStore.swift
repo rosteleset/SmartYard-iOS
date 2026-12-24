@@ -18,7 +18,7 @@ import RxSwift
 final class PinCodeStore {
     private(set) var pin = ""
     private(set) var phoneHint = L10n.Auth.SMSCode.sentToPhoneTitle
-    private(set) var isPinCorrect = true
+    private(set) var pinError: String?
     private(set) var isLoading = false
     private(set) var isPreparingTransition = false
     private(set) var isResendAvailable: Bool
@@ -124,9 +124,9 @@ final class PinCodeStore {
             }
             .disposed(by: disposeBag)
 
-        output.isPinCorrect
-            .drive(with: self) { owner, isCorrect in
-                MainActor.assumeIsolated { owner.isPinCorrect = isCorrect }
+        output.pinError
+            .drive(with: self) { owner, message in
+                MainActor.assumeIsolated { owner.pinError = message }
             }
             .disposed(by: disposeBag)
 

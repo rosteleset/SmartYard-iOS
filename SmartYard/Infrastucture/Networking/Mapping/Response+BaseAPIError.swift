@@ -10,6 +10,15 @@ import Foundation
 import Moya
 
 extension Response {
+    func validateLogin() throws {
+        if let rejection = LoginRejection(
+            status: statusCode,
+            data: data
+        ) {
+            throw rejection
+        }
+    }
+
     func extractBaseAPIResponseError() -> Error {
         struct BaseAPIErrorResponse: Decodable {
             let code: Int?

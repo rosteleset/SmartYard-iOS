@@ -10,6 +10,37 @@ import Foundation
 import XCTest
 
 final class AuthorizationErrorClassifierTests: XCTestCase {
+    func testLoginDenialPrefersNestedReasonToGenericMessage() throws {
+        let rejection = try XCTUnwrap(
+            LoginRejection(
+                status: 403,
+                data: Data(#"{"message":"Forbidden","data":{"error":" Device limit "}}"#.utf8)
+            )
+        )
+        XCTAssertFalse(rejection.isPinError)
+        XCTAssertEqual(rejection.localizedDescription, "Device limit")
+        XCTAssertEqual((rejection as NSError).code, 403)
+    }
+
+    func testPinAndAttemptErrorsKeepTheServerMessage() throws {
+        let data = Data(#"{"message":"No attempts left","data":false}"#.utf8)
+        let rejection = try XCTUnwrap(
+            LoginRejection(
+                status: 403,
+                data: data
+            )
+        )
+        XCTAssertTrue(rejection.isPinError)
+        XCTAssertEqual(rejection.reason, "No attempts left")
+        for code in [401, 500] {
+            let other = LoginRejection(
+                status: code,
+                data: data
+            )
+            XCTAssertNil(other)
+        }
+    }
+
     func testCodeLimitUsesServerDeadlineWithoutExtendingItOnRetry() {
         let destination = CodeRequestLimiter.Destination(
             backend: "one",

@@ -41,7 +41,7 @@ final class PinCodeViewModel: BaseViewModel {
         let activityTracker = ActivityTracker()
         let errorTracker = ErrorTracker()
         
-        let isPinCorrect = BehaviorSubject<Bool>(value: true)
+        let pinError = BehaviorSubject<String?>(value: nil)
         let resendDeadline = PublishSubject<Date?>()
         let prepareTransitionTrigger = PublishSubject<Void>()
         
@@ -49,13 +49,11 @@ final class PinCodeViewModel: BaseViewModel {
             .drive(
                 onNext: { [weak self] error in
                     self?.logAuthCodeConfirmationFailed(error)
-                    let nsError = error as NSError
-                    
-                    switch nsError.code {
-                    case 403:
-                        isPinCorrect.onNext(false)
-
-                    default:
+                    if let rejection = error as? LoginRejection, rejection.isPinError {
+                        pinError.onNext(rejection.reason)
+                    } else if (error as NSError).code == 403 {
+                        self?.showLoginDenial(error)
+                    } else {
                         self?.router.trigger(
                             .alert(
                                 title: L10n.Common.error,
@@ -71,7 +69,7 @@ final class PinCodeViewModel: BaseViewModel {
             .distinctUntilChanged()
             .do(
                 onNext: { _ in
-                    isPinCorrect.onNext(true)
+                    pinError.onNext(nil)
                 }
             )
             .filter { $0.count == Constants.pinLength }
@@ -84,31 +82,6 @@ final class PinCodeViewModel: BaseViewModel {
                 )
                 .trackActivity(activityTracker)
                 .trackError(errorTracker)
-                .asObservable()
-                .catch { [weak self] error -> Observable<ConfirmCodeResponseData?> in
-                    guard let self else { return .just(nil) }
-                    let nsError = error as NSError
-
-                    if nsError.code == 403 {
-                        let okAction = UIAlertAction(
-                            title: L10n.Common.ok,
-                            style: .default,
-                            handler: { [weak self] _ in
-                                self?.router.trigger(.phoneNumber)
-                            }
-                        )
-
-                        self.alertService.showDialog(
-                            title: L10n.Common.error,
-                            message: nsError.localizedDescription,
-                            preferredStyle: .alert,
-                            actions: [okAction],
-                            priority: 250
-                        )
-                    }
-
-                    return .just(nil)
-                }
                 .asDriver(onErrorJustReturn: nil)
             }
             .ignoreNil()
@@ -201,7 +174,7 @@ final class PinCodeViewModel: BaseViewModel {
             .disposed(by: disposeBag)
         
         return Output(
-            isPinCorrect: isPinCorrect.asDriverOnErrorJustComplete(),
+            pinError: pinError.asDriverOnErrorJustComplete(),
             resendDeadline: resendDeadline.asDriverOnErrorJustComplete(),
             phoneNumber: .just(phoneNumber),
             isLoading: activityTracker.asDriver(),
@@ -212,6 +185,24 @@ final class PinCodeViewModel: BaseViewModel {
 }
 
 private extension PinCodeViewModel {
+
+    func showLoginDenial(_ error: Error) {
+        let okAction = UIAlertAction(
+            title: L10n.Common.ok,
+            style: .default,
+            handler: { [weak self] _ in
+                self?.accessService.appState = .phoneNumber
+                self?.router.trigger(.phoneNumber)
+            }
+        )
+        alertService.showDialog(
+            title: L10n.Common.error,
+            message: error.localizedDescription,
+            preferredStyle: .alert,
+            actions: [okAction],
+            priority: 250
+        )
+    }
 
     func logAuthConfirmed() {
         AppAnalytics.log(AppAnalyticsEvent.authCodeConfirmed(source: "pin_code"))
@@ -257,7 +248,7 @@ extension PinCodeViewModel {
     }
     
     struct Output {
-        let isPinCorrect: Driver<Bool>
+        let pinError: Driver<String?>
         let resendDeadline: Driver<Date?>
         let phoneNumber: Driver<String>
         let isLoading: Driver<Bool>

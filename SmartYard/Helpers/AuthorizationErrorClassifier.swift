@@ -27,6 +27,39 @@ enum AuthorizationErrorClassifier {
     }
 }
 
+struct LoginRejection: LocalizedError, CustomNSError {
+    let reason: String
+    let isPinError: Bool
+
+    var errorCode: Int { 403 }
+    var errorDescription: String? { reason }
+    var errorUserInfo: [String: Any] { [NSLocalizedDescriptionKey: reason] }
+
+    init?(
+        status: Int,
+        data: Data
+    ) {
+        guard status == 403,
+              let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return nil
+        }
+
+        // finishLogin sends a nested reason; confirmCode sends a top-level PIN or attempt-limit message.
+        let details = body["data"] as? [String: Any]
+        let denial = (details?["error"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let message = (body["message"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let denial, !denial.isEmpty {
+            reason = denial
+            isPinError = false
+        } else if let message, !message.isEmpty {
+            reason = message
+            isPinError = true
+        } else {
+            return nil
+        }
+    }
+}
+
 final class CodeRequestLimiter {
     struct Destination: Hashable {
         let backend: String

@@ -162,7 +162,7 @@ struct PinCodeScreen: View {
                 .padding(.horizontal, usesFloatingKeypad ? 4 : 5)
                 .padding(.top, compact ? 8 : 20)
 
-            if !store.isPinCorrect {
+            if store.pinError != nil {
                 invalidCode(roomy: roomy).padding(.top, 14)
             }
         }
@@ -202,8 +202,12 @@ struct PinCodeScreen: View {
                 pinEditor
             }
 
-            PinCodeDigits(digits: Array(store.pin), isCorrect: store.isPinCorrect, maximumFontSize: maximumFontSize)
-                .allowsHitTesting(false)
+            PinCodeDigits(
+                digits: Array(store.pin),
+                isCorrect: store.pinError == nil,
+                maximumFontSize: maximumFontSize
+            )
+            .allowsHitTesting(false)
         }
         .overlay {
             if usesFloatingKeypad {
@@ -255,7 +259,7 @@ struct PinCodeScreen: View {
     private func invalidCode(roomy: Bool) -> some View {
         let fontSize: CGFloat = usesFloatingKeypad ? (roomy ? 18 : 15) : 13
 
-        return Text(verbatim: L10n.Auth.Pin.invalidCode)
+        return Text(verbatim: store.pinError ?? L10n.Auth.Pin.invalidCode)
             .font(.system(size: fontSize))
             .foregroundStyle(Color(uiColor: .SmartYard.incorrectDataRed))
             .multilineTextAlignment(.center)
