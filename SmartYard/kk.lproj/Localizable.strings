@@ -66,6 +66,7 @@
 "auth.callVerification.phoneNumberPlaceholder" = "+7 (1234) 12-34-56";
 
 "auth.codeRateLimit.message" = "Сіз кодты тым көп сұрағансыз. Кейінірек қайталап көріңіз";
+"auth.codeRateLimit.unavailable" = "Қазір кодты жіберу мүмкін емес. Кейінірек қайталап көріңіз.";
 
 "auth.pin.invalidCode" = "Incorrect code. Please try again";
 

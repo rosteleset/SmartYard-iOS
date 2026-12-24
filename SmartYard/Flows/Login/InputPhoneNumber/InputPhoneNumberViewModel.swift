@@ -32,26 +32,12 @@ final class InputPhoneNumberViewModel: BaseViewModel {
             .drive(
                 onNext: { [weak self] error in
                     self?.logAuthCodeRequestFailed(error)
-                    let nsError = error as NSError
-                    
-                    switch nsError.code {
-                    case 429:
-                        let message = L10n.Auth.CodeRateLimit.message
-                        self?.router.trigger(
-                            .alert(
-                                title: L10n.Common.error,
-                                message: message
-                            )
+                    self?.router.trigger(
+                        .alert(
+                            title: L10n.Common.error,
+                            message: error.localizedDescription
                         )
-                        
-                    default:
-                        self?.router.trigger(
-                            .alert(
-                                title: L10n.Common.error,
-                                message: error.localizedDescription
-                            )
-                        )
-                    }
+                    )
                 }
             )
             .disposed(by: disposeBag)

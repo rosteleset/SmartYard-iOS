@@ -42,6 +42,7 @@ final class PinCodeViewModel: BaseViewModel {
         let errorTracker = ErrorTracker()
         
         let isPinCorrect = BehaviorSubject<Bool>(value: true)
+        let resendDeadline = PublishSubject<Date?>()
         let prepareTransitionTrigger = PublishSubject<Void>()
         
         errorTracker.asDriver()
@@ -53,16 +54,7 @@ final class PinCodeViewModel: BaseViewModel {
                     switch nsError.code {
                     case 403:
                         isPinCorrect.onNext(false)
-                        
-                    case 429:
-                        let message = L10n.Auth.CodeRateLimit.message
-                        self?.router.trigger(
-                            .alert(
-                                title: L10n.Common.error,
-                                message: message
-                            )
-                        )
-                        
+
                     default:
                         self?.router.trigger(
                             .alert(
@@ -178,12 +170,25 @@ final class PinCodeViewModel: BaseViewModel {
 
                 return self.apiWrapper.requestCode(userPhone: AccessService.shared.phonePrefix + self.phoneNumber)
                     .do(
+                        onSuccess: { _ in
+                            resendDeadline.onNext(Date().addingTimeInterval(CodeRequestLimiter.defaultDelay))
+                        },
                         onError: { [weak self] error in
-                            self?.logAuthCodeRequestFailed(error, source: "pin_code_resend")
+                            let deadline = (error as NSError).userInfo[CodeRequestLimiter.deadlineKey] as? Date
+                            resendDeadline.onNext(deadline)
+                            self?.logAuthCodeRequestFailed(
+                                error,
+                                source: "pin_code_resend"
+                            )
+                            self?.router.trigger(
+                                .alert(
+                                    title: L10n.Common.error,
+                                    message: error.localizedDescription
+                                )
+                            )
                         }
                     )
                     .trackActivity(activityTracker)
-                    .trackError(errorTracker)
                     .asDriver(onErrorJustReturn: nil)
             }
             .ignoreNil()
@@ -197,6 +202,7 @@ final class PinCodeViewModel: BaseViewModel {
         
         return Output(
             isPinCorrect: isPinCorrect.asDriverOnErrorJustComplete(),
+            resendDeadline: resendDeadline.asDriverOnErrorJustComplete(),
             phoneNumber: .just(phoneNumber),
             isLoading: activityTracker.asDriver(),
             prepareTransitionTrigger: prepareTransitionTrigger.asDriverOnErrorJustComplete()
@@ -252,6 +258,7 @@ extension PinCodeViewModel {
     
     struct Output {
         let isPinCorrect: Driver<Bool>
+        let resendDeadline: Driver<Date?>
         let phoneNumber: Driver<String>
         let isLoading: Driver<Bool>
         let prepareTransitionTrigger: Driver<Void>

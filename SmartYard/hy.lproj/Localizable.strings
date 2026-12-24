@@ -66,6 +66,7 @@
 "auth.callVerification.phoneNumberPlaceholder" = "+7 (1234) 12-34-56";
 
 "auth.codeRateLimit.message" = "Դուք չափազանց հաճախ եք հարցում ուղարկում կոդի համար։ Խնդրում ենք փորձել ավելի ուշ";
+"auth.codeRateLimit.unavailable" = "Այս պահին հնարավոր չէ ուղարկել կոդը։ Խնդրում ենք կրկին փորձել ավելի ուշ։";
 
 "auth.pin.invalidCode" = "Incorrect code. Please try again";
 

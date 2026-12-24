@@ -26,3 +26,41 @@ enum AuthorizationErrorClassifier {
         return nil
     }
 }
+
+final class CodeRequestLimiter {
+    struct Destination: Hashable {
+        let backend: String
+        let phone: String
+    }
+
+    static let defaultDelay: TimeInterval = 60
+    static let deadlineKey = "codeRequestRetryDeadline"
+    private let lock = NSLock()
+    private var deadlines: [Destination: Date] = [:]
+
+    func deadline(
+        for destination: Destination,
+        now: Date = Date()
+    ) -> Date? {
+        lock.lock()
+        defer { lock.unlock() }
+        deadlines = deadlines.filter { $0.value > now }
+        return deadlines[destination]
+    }
+
+    func recordLimit(
+        for destination: Destination,
+        retryAfter: String?,
+        now: Date = Date()
+    ) -> Date {
+        let seconds = retryAfter
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .flatMap { UInt32($0) }
+            .map { TimeInterval($0) } ?? Self.defaultDelay
+        let deadline = now.addingTimeInterval(seconds)
+        lock.lock()
+        defer { lock.unlock() }
+        deadlines[destination] = deadline
+        return deadline
+    }
+}

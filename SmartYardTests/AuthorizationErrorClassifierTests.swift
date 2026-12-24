@@ -10,6 +10,49 @@ import Foundation
 import XCTest
 
 final class AuthorizationErrorClassifierTests: XCTestCase {
+    func testCodeLimitUsesServerDeadlineWithoutExtendingItOnRetry() {
+        let destination = CodeRequestLimiter.Destination(
+            backend: "one",
+            phone: "123"
+        )
+        let limiter = CodeRequestLimiter()
+        let now = Date()
+        for delay in [15.0, 120.0] {
+            let expected = now.addingTimeInterval(delay)
+            let deadline = limiter.recordLimit(
+                for: destination,
+                retryAfter: String(Int(delay)),
+                now: now
+            )
+            XCTAssertEqual(deadline, expected)
+            let before = limiter.deadline(
+                for: destination,
+                now: expected.addingTimeInterval(-0.1)
+            )
+            XCTAssertEqual(before, expected)
+            let after = limiter.deadline(
+                for: destination,
+                now: expected
+            )
+            XCTAssertNil(after)
+        }
+    }
+
+    func testCodeLimitFallbackIsScopedToProviderAndPhone() {
+        let limiter = CodeRequestLimiter()
+        let now = Date()
+        for header in [nil, "", "-5", "invalid"] {
+            let deadline = limiter.recordLimit(
+                for: .init(backend: "one", phone: "123"),
+                retryAfter: header,
+                now: now
+            )
+            XCTAssertEqual(deadline, now.addingTimeInterval(60))
+            XCTAssertNil(limiter.deadline(for: .init(backend: "two", phone: "123")))
+            XCTAssertNil(limiter.deadline(for: .init(backend: "one", phone: "456")))
+        }
+    }
+
     func testCode401IsUnauthorized() {
         let error = NSError(domain: "Backend", code: 401)
 

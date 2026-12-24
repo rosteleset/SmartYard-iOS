@@ -66,6 +66,7 @@
 "auth.callVerification.phoneNumberPlaceholder" = "+7 (1234) 12-34-56";
 
 "auth.codeRateLimit.message" = "You are requesting a code too often. Please try again later";
+"auth.codeRateLimit.unavailable" = "Code delivery is temporarily unavailable. Please try again later.";
 
 "auth.pin.invalidCode" = "Incorrect code. Please try again";
 

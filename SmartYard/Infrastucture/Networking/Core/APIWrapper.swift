@@ -16,6 +16,7 @@ final class APIWrapper {
     let backend: BackendMonitoring
     let accessService: AccessService
     let provider: MoyaProvider<APITarget>
+    let codeRequestLimiter = CodeRequestLimiter()
 
     var forceUpdateFaces = false
     var forceUpdateSettings = false

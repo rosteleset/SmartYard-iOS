@@ -66,6 +66,7 @@
 "auth.callVerification.phoneNumberPlaceholder" = "+7 (1234) 12-34-56";
 
 "auth.codeRateLimit.message" = "أنت تطلب الرمز بشكل متكرر. يرجى المحاولة لاحقاً";
+"auth.codeRateLimit.unavailable" = "يتعذر إرسال الرمز مؤقتًا. يُرجى المحاولة لاحقًا.";
 
 "auth.pin.invalidCode" = "Incorrect code. Please try again";
 

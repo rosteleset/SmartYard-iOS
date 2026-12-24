@@ -69,7 +69,7 @@ final class PinCodeStore {
         bindLoading(output)
 
         if isInitial {
-            startCountdown()
+            setCountdown(until: Date().addingTimeInterval(CodeRequestLimiter.defaultDelay))
         }
     }
 
@@ -89,8 +89,7 @@ final class PinCodeStore {
 
     func resendCode() {
         guard isResendAvailable else { return }
-        // Start the countdown as soon as the user taps resend.
-        startCountdown()
+        isResendAvailable = false
         sendCodeAgainButtonTapped.accept(())
     }
 
@@ -116,6 +115,12 @@ final class PinCodeStore {
                         : L10n.Auth.SMSCode.sentToPhoneTitleFormat
                     owner.phoneHint = String.localizedStringWithFormat(format, owner.phonePrefix + phoneNumber)
                 }
+            }
+            .disposed(by: disposeBag)
+
+        output.resendDeadline
+            .drive(with: self) { owner, deadline in
+                MainActor.assumeIsolated { owner.setCountdown(until: deadline) }
             }
             .disposed(by: disposeBag)
 
@@ -149,9 +154,10 @@ final class PinCodeStore {
             .disposed(by: disposeBag)
     }
 
-    private func startCountdown() {
-        countdownDeadline = Date().addingTimeInterval(60)
-        isResendAvailable = false
+    private func setCountdown(until deadline: Date?) {
+        countdownDeadline = deadline
+        isResendAvailable = deadline == nil
+        remainingSeconds = 0
         updateCountdown()
         resumeCountdown()
     }
@@ -172,7 +178,7 @@ final class PinCodeStore {
     private func updateCountdown() {
         guard let countdownDeadline else { return }
         let interval = countdownDeadline.timeIntervalSinceNow
-        remainingSeconds = max(0, Int(interval))
+        remainingSeconds = max(0, Int(ceil(interval)))
         guard interval <= 0 else { return }
         self.countdownDeadline = nil
         isResendAvailable = true

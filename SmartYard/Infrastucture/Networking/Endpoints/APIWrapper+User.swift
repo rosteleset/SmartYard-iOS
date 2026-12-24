@@ -71,14 +71,57 @@ extension APIWrapper {
     }
     
     func requestCode(userPhone: String) -> Single<RequestCodeResponseData?> {
-        let request = RequestCodeRequest(userPhone: userPhone)
-        
-        return provider.rx
-            .request(.requestCode(request: request))
-            .convertNoConnectionError()
-            .trackBackend(backend, internet)
-            .mapAsEmptyDataInitializableResponse()
-            .mapToOptional()
+        Single.deferred { [self] in
+            let destination = CodeRequestLimiter.Destination(
+                backend: accessService.backendURL,
+                phone: userPhone
+            )
+            if let deadline = codeRequestLimiter.deadline(for: destination) {
+                return .error(Self.codeLimitError(until: deadline))
+            }
+
+            let request = RequestCodeRequest(userPhone: userPhone)
+            return provider.rx
+                .request(.requestCode(request: request))
+                .convertNoConnectionError()
+                .trackBackend(backend, internet)
+                .do(onSuccess: { [codeRequestLimiter] response in
+                    switch response.statusCode {
+                    case 429:
+                        let deadline = codeRequestLimiter.recordLimit(
+                            for: destination,
+                            retryAfter: response.response?.value(forHTTPHeaderField: "Retry-After")
+                        )
+                        throw Self.codeLimitError(until: deadline)
+                    case 503:
+                        throw NSError.APIWrapperError.codeIsNotSuccessfulExtended(
+                            code: 503,
+                            message: L10n.Auth.CodeRateLimit.unavailable
+                        )
+                    default:
+                        break
+                    }
+                })
+                .mapAsEmptyDataInitializableResponse()
+                .mapToOptional()
+        }
+    }
+
+    private static func codeLimitError(until deadline: Date) -> NSError {
+        let seconds = max(0, Int(ceil(deadline.timeIntervalSinceNow)))
+        let duration = String(
+            format: "%02ld:%02ld",
+            seconds / 60,
+            seconds % 60
+        )
+        return NSError(
+            domain: "SmartYard.CodeRequest",
+            code: 429,
+            userInfo: [
+                NSLocalizedDescriptionKey: L10n.Auth.CodeRateLimit.message + "\n" + duration,
+                CodeRequestLimiter.deadlineKey: deadline
+            ]
+        )
     }
     
     func registerPushToken(

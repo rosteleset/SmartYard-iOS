@@ -89,6 +89,7 @@ extension L10n {
 
         enum CodeRateLimit {
             static let message = tr("auth.codeRateLimit.message")
+            static let unavailable = tr("auth.codeRateLimit.unavailable")
         }
 
         enum ContractLogin {
