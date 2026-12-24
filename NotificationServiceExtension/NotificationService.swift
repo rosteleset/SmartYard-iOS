@@ -30,12 +30,20 @@ class NotificationService: UNNotificationServiceExtension {
         withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void
     ) {
         self.contentHandler = contentHandler
-        if request.content.userInfo["action"] as? String == "paranoid" {
-            parseParanoidNotificationRequest(request, withContentHandler: contentHandler)
-            return
+        let info = request.content.userInfo
+        if ParanoidPushPayload.isParanoidAction(info) {
+            parseParanoidNotificationRequest(
+                request,
+                withContentHandler: contentHandler
+            )
+        } else if info["extension"] != nil {
+            parseIncomingCallNotificationRequest(
+                request,
+                withContentHandler: contentHandler
+            )
+        } else {
+            contentHandler(request.content)
         }
-
-        parseIncomingCallNotificationRequest(request, withContentHandler: contentHandler)
     }
     
     override func serviceExtensionTimeWillExpire() {
@@ -174,7 +182,7 @@ class NotificationService: UNNotificationServiceExtension {
     }
 
     private func paranoidImageURL(from userInfo: [AnyHashable: Any]) -> URL? {
-        if let hash = stringValue(for: "hash", in: userInfo) {
+        if let hash = ParanoidPushPayload.snapshotHash(in: userInfo) {
             let sharedData = SmartYardSharedDataUtilities.loadSharedData()
             let baseURL = stringValue(for: "baseUrl", in: userInfo)
                 ?? sharedData?.backendURL

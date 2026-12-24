@@ -9,9 +9,23 @@
 import XCTest
 
 final class MessagePushRoutingPolicyTests: XCTestCase {
+    func testMoneyIsAnInboxMessageAndNotAPaymentResult() {
+        for key in ["action", "pushAction"] {
+            let action = MessageType(userInfo: [key: "money"])
+            XCTAssertEqual(action, .money)
+            XCTAssertTrue(action?.isInboxMessage == true)
+        }
+        let info = ["action": "chat", "pushAction": "money"]
+        XCTAssertEqual(MessageType(userInfo: info), .chat)
+    }
+
     func testForegroundRoutingForEverySupportedMessageAction() {
         let expected: [(MessageType, ForegroundMessagePushDecision)] = [
             (.inbox, .init(
+                shouldPresentSystemNotification: true,
+                effects: [.refreshInbox, .markInboxUnread]
+            )),
+            (.money, .init(
                 shouldPresentSystemNotification: true,
                 effects: [.refreshInbox, .markInboxUnread]
             )),
@@ -67,6 +81,10 @@ final class MessagePushRoutingPolicyTests: XCTestCase {
     func testOpenedRoutingForEverySupportedMessageAction() {
         let expected: [(MessageType, OpenedMessagePushDecision)] = [
             (.inbox, .init(destination: .notifications, effects: [.refreshInbox])),
+            (.money, .init(
+                destination: .notifications,
+                effects: [.refreshInbox]
+            )),
             (.videoReady, .init(destination: .notifications, effects: [.refreshInbox])),
             (.chat, .init(destination: .chat, effects: [])),
             (.newAddress, .init(

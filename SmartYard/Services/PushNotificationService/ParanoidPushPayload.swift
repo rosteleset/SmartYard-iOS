@@ -12,6 +12,7 @@ struct ParanoidPushPayload: Equatable {
     let title: String
     let body: String
     let date: String
+    let houseId: String?
     let hash: String?
     let imageUrl: String?
 
@@ -21,7 +22,8 @@ struct ParanoidPushPayload: Equatable {
         notificationBody: String?,
         providerBaseURL: String,
         serverTimeZone: String,
-        now: Date = Date()
+        now: Date = Date(),
+        addressForHouse: (String) -> String? = { _ in nil }
     ) {
         guard Self.isParanoidAction(userInfo) else { return nil }
 
@@ -31,13 +33,20 @@ struct ParanoidPushPayload: Equatable {
             ?? notificationTitle
             ?? ""
 
-        body = Self.stringValue(for: "body", in: userInfo)
+        let message = Self.stringValue(for: "body", in: userInfo)
             ?? Self.stringValue(for: "gcm.notification.body", in: userInfo)
             ?? Self.alertValue(for: "body", in: userInfo)
+            ?? Self.stringValue(for: "msg", in: userInfo)
             ?? notificationBody
             ?? ""
+        houseId = Self.houseIdentifier(in: userInfo)
+        if let address = houseId.flatMap(addressForHouse), !address.isEmpty, !message.contains(address) {
+            body = address + "\n" + message
+        } else {
+            body = message
+        }
 
-        hash = Self.stringValue(for: "hash", in: userInfo)
+        hash = Self.snapshotHash(in: userInfo)
         imageUrl = hash.map { Self.imageURL(providerBaseURL: providerBaseURL, hash: $0) }
         date = Self.formattedDate(
             timestamp: userInfo["timestamp"],
@@ -47,7 +56,27 @@ struct ParanoidPushPayload: Equatable {
     }
 
     static func isParanoidAction(_ userInfo: [AnyHashable: Any]) -> Bool {
-        return stringValue(for: "action", in: userInfo) == "paranoid"
+        guard userInfo["extension"] == nil, let action = MessageType.action(in: userInfo) else { return false }
+        if action == "paranoid" { return true }
+        // An operator may rename the observation action. Never override calls or known message routes.
+        return !action.isEmpty && MessageType(rawValue: action) == nil
+            && houseIdentifier(in: userInfo) != nil
+            && unixSeconds(from: userInfo["timestamp"]) != nil
+            && snapshotHash(in: userInfo) != nil
+    }
+
+    private static func houseIdentifier(in userInfo: [AnyHashable: Any]) -> String? {
+        let value = userInfo["houseId"]
+        let id = (value as? String).flatMap(Int.init) ?? (value as? Int)
+        guard let id, id > 0 else { return nil }
+        return String(id)
+    }
+
+    static func snapshotHash(in userInfo: [AnyHashable: Any]) -> String? {
+        guard let hash = userInfo["hash"] as? String, !hash.isEmpty,
+              hash != ".", hash != "..",
+              hash.rangeOfCharacter(from: CharacterSet(charactersIn: "/?#%\\")) == nil else { return nil }
+        return hash
     }
 
     static func keyValuePayload(

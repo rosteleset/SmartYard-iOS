@@ -222,8 +222,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         
         // MARK: Проверяем, есть ли у уведомления тип действия. Если нет - то в принципе ничего не делаем
         
-        guard let rawAction = userInfo["action"] as? String,
-            let action = MessageType(rawValue: rawAction) else {
+        guard let action = MessageType(userInfo: userInfo) else {
             reportDebugInfo(userInfo)
             completionHandler([.alert, .badge, .sound])
             return
@@ -307,8 +306,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         
         // MARK: Если в уведомлении нет никакого действия, то ничего не делаем
         
-        guard let rawAction = userInfo["action"] as? String,
-            let action = MessageType(rawValue: rawAction) else {
+        guard let action = MessageType(userInfo: userInfo) else {
             reportDebugInfo(userInfo)
             logPushOpenFailed(pushType: pushType, errorCode: "unknown_push_action")
             completionHandler()
@@ -388,15 +386,14 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             return "call"
         }
 
-        guard let rawAction = userInfo["action"] as? String,
-            let action = MessageType(rawValue: rawAction) else {
+        guard let action = MessageType(userInfo: userInfo) else {
             return AnalyticsValue.unknown
         }
 
         switch action {
         case .inbox, .videoReady:
             return "event"
-        case .paySuccess, .payError:
+        case .money, .paySuccess, .payError:
             return "payment"
         case .chat, .newAddress:
             return "service"

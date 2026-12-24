@@ -72,7 +72,15 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
     private lazy var debugOverlay = DebugNetworkOverlay(controller: debugNetwork)
 #endif
 
-    var mainTabBarCoordinator: MainTabBarCoordinator?
+    private var pendingInboxOpen = false
+    var mainTabBarCoordinator: MainTabBarCoordinator? {
+        didSet {
+            if pendingInboxOpen, mainTabBarCoordinator != nil {
+                openMainTab(.notifications)
+            }
+            pendingInboxOpen = false
+        }
+    }
     var pendingAddressLinks = Set<String>()
     
     private var currentCallPreviewData: Data?
@@ -309,6 +317,10 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
     }
     
     func openNotificationsTab() {
+        guard mainTabBarCoordinator != nil else {
+            pendingInboxOpen = accessService.hasValidToken
+            return
+        }
         openMainTab(.notifications)
     }
     
@@ -343,7 +355,11 @@ final class AppCoordinator: NavigationCoordinator<AppRoute>, HasDisposeBag {
             notificationTitle: notificationTitle,
             notificationBody: notificationBody,
             providerBaseURL: accessService.backendURL,
-            serverTimeZone: accessService.timeZone
+            serverTimeZone: accessService.timeZone,
+            addressForHouse: { [offlineAddressListDataSource] houseId in
+                let addresses = try? offlineAddressListDataSource.fetchOfflineAddresses()
+                return addresses?.first { $0.houseId == houseId }?.address
+            }
         ) else {
             return false
         }

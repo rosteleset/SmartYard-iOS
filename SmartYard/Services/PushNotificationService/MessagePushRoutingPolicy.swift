@@ -38,7 +38,7 @@ enum MessagePushRoutingPolicy {
         isChatVisible: Bool
     ) -> ForegroundMessagePushDecision {
         switch action {
-        case .inbox, .videoReady:
+        case .inbox, .money, .videoReady:
             return ForegroundMessagePushDecision(
                 shouldPresentSystemNotification: true,
                 effects: [.refreshInbox, .markInboxUnread]
@@ -68,7 +68,7 @@ enum MessagePushRoutingPolicy {
 
     static func opened(action: MessageType) -> OpenedMessagePushDecision {
         switch action {
-        case .inbox, .videoReady:
+        case .inbox, .money, .videoReady:
             return OpenedMessagePushDecision(
                 destination: .notifications,
                 effects: [.refreshInbox]

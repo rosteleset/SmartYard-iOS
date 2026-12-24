@@ -263,10 +263,11 @@ final class PushNotificationService: HasDisposeBag {
     func markAllMessagesAsDelivered() {
         userNotificationCenter.getDeliveredNotifications { [weak self] notifications in
             let messageIds: [String] = notifications.compactMap { notification in
-                guard let rawMessageType = notification.request.content.userInfo["messageType"] as? String,
-                    let messageType = MessageType(rawValue: rawMessageType),
-                    messageType == .inbox,
-                    let messageId = notification.request.content.userInfo["messageId"] as? String else {
+                let info = notification.request.content.userInfo
+                let messageType = MessageType(userInfo: info)
+                    ?? (info["messageType"] as? String).flatMap(MessageType.init(rawValue:))
+                guard messageType?.isInboxMessage == true,
+                      let messageId = info["messageId"] as? String else {
                     return nil
                 }
                 
@@ -307,9 +308,8 @@ final class PushNotificationService: HasDisposeBag {
     func deleteAllDeliveredNotifications(withActionType neededAction: MessageType) {
         userNotificationCenter.getDeliveredNotifications { [weak self] notifications in
             let notificationIds: [String] = notifications.compactMap { notification in
-                guard let rawAction = notification.request.content.userInfo["action"] as? String,
-                    let action = MessageType(rawValue: rawAction),
-                    action == neededAction else {
+                guard let action = MessageType(userInfo: notification.request.content.userInfo),
+                      action == neededAction || (neededAction == .inbox && action.isInboxMessage) else {
                     return nil
                 }
                 

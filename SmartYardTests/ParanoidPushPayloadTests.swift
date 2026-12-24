@@ -10,6 +10,38 @@ import Foundation
 import XCTest
 
 final class ParanoidPushPayloadTests: XCTestCase {
+    func testOperatorObservationUsesMatchingHouseAndNeverInterceptsCallsOrMoney() throws {
+        var info: [AnyHashable: Any] = [
+            "pushAction": "operatorEvent",
+            "timestamp": "1700000000",
+            "houseId": 27,
+            "hash": "image-1",
+            "msg": "Opened"
+        ]
+        let payload = try XCTUnwrap(
+            ParanoidPushPayload(
+                userInfo: info,
+                notificationTitle: nil,
+                notificationBody: nil,
+                providerBaseURL: "https://example.com/",
+                serverTimeZone: "UTC",
+                addressForHouse: { ["26": "A", "27": "B"][$0] }
+            )
+        )
+        XCTAssertEqual(payload.houseId, "27")
+        XCTAssertEqual(payload.body, "B\nOpened")
+        info["houseId"] = "27"
+        XCTAssertTrue(ParanoidPushPayload.isParanoidAction(info))
+        info["extension"] = "101"
+        XCTAssertFalse(ParanoidPushPayload.isParanoidAction(info))
+        info["extension"] = nil
+        info["action"] = "money"
+        XCTAssertFalse(ParanoidPushPayload.isParanoidAction(info))
+        info["action"] = nil
+        info["hash"] = "../bad"
+        XCTAssertFalse(ParanoidPushPayload.isParanoidAction(info))
+    }
+
     func testNestedAlertPayloadPreservesCurrentMapping() throws {
         let payload = try XCTUnwrap(
             ParanoidPushPayload(
