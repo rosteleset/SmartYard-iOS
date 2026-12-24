@@ -69,7 +69,11 @@ final class CityMapViewModel: BaseViewModel {
             )
             .disposed(by: disposeBag)
         
-        loadCameras(errorTracker: errorTracker, activityTracker: activityTracker)
+        loadCameras(
+            on: input.reload,
+            errorTracker: errorTracker,
+            activityTracker: activityTracker
+        )
 
         return Output(
             cameras: cameras.asDriver(onErrorJustReturn: []),
@@ -77,12 +81,25 @@ final class CityMapViewModel: BaseViewModel {
         )
     }
 
-    private func loadCameras(errorTracker: ErrorTracker, activityTracker: ActivityTracker) {
-        apiWrapper.getOverviewCCTV(forceRefresh: true)
-            .trackError(errorTracker)
-            .trackActivity(activityTracker)
-            .asDriver(onErrorJustReturn: nil)
-            .ignoreNil()
+    private func loadCameras(
+        on reload: Driver<Void>,
+        errorTracker: ErrorTracker,
+        activityTracker: ActivityTracker
+    ) {
+        reload
+            .flatMapLatest { [weak self] _ -> Driver<OverviewCCTVResponseData> in
+                guard let self else { return .empty() }
+                return apiWrapper.getOverviewCCTV(forceRefresh: true)
+                    .trackError(errorTracker)
+                    .trackActivity(activityTracker)
+                    .compactMap { $0 }
+                    .asDriver { error in
+                        switch (error as NSError).code {
+                        case 401, 403, 3001: return .just([])
+                        default: return .empty()
+                        }
+                    }
+            }
             .map { response in
                 response.enumerated().map { offset, element in
                     CityCameraObject(camera: element, number: offset + 1)
@@ -101,6 +118,7 @@ final class CityMapViewModel: BaseViewModel {
 extension CityMapViewModel {
     
     struct Input {
+        let reload: Driver<Void>
         let cameraSelected: Driver<Int>
         let backTrigger: Driver<Void>
     }

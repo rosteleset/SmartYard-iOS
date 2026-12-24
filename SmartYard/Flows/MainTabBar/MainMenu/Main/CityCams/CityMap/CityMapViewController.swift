@@ -181,7 +181,16 @@ final class CityMapViewController: BaseViewController, LoaderPresentable {
     }
 
     func bind() {
+        let reload = rx.isVisible
+            .distinctUntilChanged()
+            .flatMapLatest { visible -> Observable<Void> in
+                guard visible else { return .empty() }
+                return NotificationCenter.default.rx.notification(UIApplication.willEnterForegroundNotification)
+                    .map { _ in () }
+                    .startWith(())
+            }
         let input = CityMapViewModel.Input(
+            reload: reload.asDriverOnErrorJustComplete(),
             cameraSelected: cameraSelectedTrigger.asDriverOnErrorJustComplete(),
             backTrigger: fakeNavBar.rx.backButtonTap.asDriver()
         )
@@ -195,8 +204,10 @@ final class CityMapViewController: BaseViewController, LoaderPresentable {
                         return
                     }
                     
+                    let shouldFitMap = self.cameras.isEmpty
                     self.cameras = cameras
                     self.updateAnnotations()
+                    guard shouldFitMap else { return }
                     
                     let annotationCoordinates = cameras
                         .map { $0.position }

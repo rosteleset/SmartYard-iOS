@@ -119,8 +119,14 @@ extension APIWrapper {
             .request(.overviewCCTV(request: request))
             .convertNoConnectionError()
             .trackBackend(backend, internet)
-            .mapAsEmptyDataInitializableResponse()
-            .mapToOptional()
+            .map { response -> OverviewCCTVResponseData? in
+                if response.statusCode == 204 { return [] }
+                guard response.statusCode == 200 else { throw response.extractBaseAPIResponseError() }
+                let envelope = try response.map(BaseAPIResponse<OverviewCCTVResponseData>.self)
+                guard envelope.code == 200 else { throw response.extractBaseAPIResponseError() }
+                // overview omits data when the last accessible camera disappears.
+                return envelope.data ?? []
+            }
     }
     
     func getParking(cameraID: Int) -> Single<ParkingDetail?> {
