@@ -9,6 +9,32 @@
 import XCTest
 
 final class AddressListTransformerTests: XCTestCase {
+    func testEntranceNumbersAndStringsHaveTheSameIdentityButNoCaption() throws {
+        let entrances = try JSONDecoder().decode(
+            [DoorEntrance?].self,
+            from: Data(#"[12, " 12 ", " Gate ", "", null]"#.utf8)
+        )
+        XCTAssertEqual(entrances.map { $0?.id }, [12, 12, nil, nil, nil])
+        XCTAssertEqual(entrances.map { $0?.label }, [nil, nil, "Gate", nil, nil])
+        XCTAssertEqual(entrances.map { $0?.identity }, ["12", "12", "Gate", nil, nil])
+    }
+
+    func testReorderedCamerasNeverBorrowAnotherEntranceOrPanel() {
+        let result = AddressListTransformer.cameraIndices(
+            doors: [(8, 11, 0), (8, 12, 1), (8, 13, 2)],
+            cameras: [(8, 12), (8, 11), (8, 14), (9, 13)]
+        )
+        XCTAssertEqual(result, [1, 0, nil])
+    }
+
+    func testLegacyCameraFallbackReservesExactMatchesAndUsesEachCameraOnce() {
+        let result = AddressListTransformer.cameraIndices(
+            doors: [(8, nil, 0), (8, 11, 1), (8, 13, 2), (8, 14, 3)],
+            cameras: [(8, 11), (8, nil), (8, nil)]
+        )
+        XCTAssertEqual(result, [1, 0, 2, nil])
+    }
+
     func testDefaultOrderPlacesAddressesWithDoorsFirstAndSortsEachGroup() {
         let addresses = [
             Address(id: "4", title: "beta", hasDoors: false),

@@ -12,7 +12,7 @@ struct APIDoor: Decodable {
     
     let domophoneId: String
     let doorId: Int
-    let entrance: String?
+    let entrance: DoorEntrance?
     let type: DomophoneObjectType
     let name: String
     let blocked: String?
@@ -35,7 +35,10 @@ struct APIDoor: Decodable {
         
         domophoneId = try container.decode(String.self, forKey: .domophoneId)
         doorId = try container.decode(Int.self, forKey: .doorId)
-        entrance = try? container.decode(String.self, forKey: .entrance)
+        entrance = try? container.decode(
+            DoorEntrance.self,
+            forKey: .entrance
+        )
         
         let iconRawValue = try container.decode(String.self, forKey: .type)
         type = try DomophoneObjectType(rawValue: iconRawValue).unwrapped(or: NSError.APIWrapperError.noDataError)

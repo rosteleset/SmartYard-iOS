@@ -154,7 +154,7 @@ extension AddressesListViewModel {
             addressId: addressId,
             domophoneId: door.domophoneId,
             doorId: door.doorId,
-            entrance: door.entrance
+            entrance: door.entrance?.identity
         )
     }
 
@@ -162,48 +162,10 @@ extension AddressesListViewModel {
         for doors: [APIDoor],
         camMap: CamMapCCTVResponseData
     ) -> [CameraObject?] {
-        var mappedCameraIndices = [Int?](repeating: nil, count: doors.count)
-        var usedCameraIndices = Set<Int>()
-
-        for (doorIndex, door) in doors.enumerated() {
-            guard
-                let domophoneId = Int(door.domophoneId),
-                let entranceId = door.entrance.flatMap(Int.init),
-                let cameraIndex = camMap.indices.first(where: {
-                    !usedCameraIndices.contains($0)
-                        && camMap[$0].id == domophoneId
-                        && camMap[$0].entranceId == entranceId
-                })
-            else {
-                continue
-            }
-
-            mappedCameraIndices[doorIndex] = cameraIndex
-            usedCameraIndices.insert(cameraIndex)
-        }
-
-        for (doorIndex, door) in doors.enumerated() where mappedCameraIndices[doorIndex] == nil {
-            guard let domophoneId = Int(door.domophoneId) else {
-                continue
-            }
-
-            let cameraIndices = camMap.indices.filter { camMap[$0].id == domophoneId }
-            let indexedCamera = cameraIndices.indices.contains(door.doorId)
-                ? cameraIndices[door.doorId]
-                : nil
-            let cameraIndex = indexedCamera.flatMap {
-                usedCameraIndices.contains($0) ? nil : $0
-            } ?? cameraIndices.first {
-                !usedCameraIndices.contains($0)
-            }
-
-            guard let cameraIndex else {
-                continue
-            }
-
-            mappedCameraIndices[doorIndex] = cameraIndex
-            usedCameraIndices.insert(cameraIndex)
-        }
+        let mappedCameraIndices = AddressListTransformer.cameraIndices(
+            doors: doors.map { (Int($0.domophoneId), $0.entrance?.id, $0.doorId) },
+            cameras: camMap.map { ($0.id, $0.entranceId) }
+        )
 
         return zip(doors, mappedCameraIndices).map { door, cameraIndex -> CameraObject? in
             guard let cameraIndex else {
@@ -242,8 +204,7 @@ extension AddressesListViewModel {
     }
 
     func makeDoorPreviewSubtitle(for door: APIDoor) -> String? {
-        guard let entrance = door.entrance?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !entrance.isEmpty,
+        guard let entrance = door.entrance?.label,
               entrance != door.name
         else {
             return nil
