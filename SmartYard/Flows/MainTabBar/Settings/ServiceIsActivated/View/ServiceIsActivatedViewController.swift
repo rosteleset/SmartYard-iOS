@@ -40,6 +40,8 @@ final class ServiceIsActivatedViewController: BaseViewController, LoaderPresenta
     
     private func configureUI() {
         titleLabel.text = L10n.Services.Status.Activated.serviceActivated
+        changePlanButton.isHidden = !viewModel.canChange
+        changePlanHintLabel.isHidden = !viewModel.canChange
         changePlanHintLabel.text = L10n.Services.Status.Activated.changePlanHint
         changePlanButton.setTitle(L10n.Services.Status.Activated.changePlanButton, for: .normal)
         closeButton.apply(style: .Close.blue)

@@ -16,7 +16,12 @@ enum SettingsRoute: Route {
     case addressSettings(flatId: String, clientId: String?, address: String, isContractOwner: Bool, hasDomophone: Bool)
     case back
     case dismiss
-    case serviceIsActivated(service: SettingsServiceType, contractName: String?, address: String)
+    case serviceIsActivated(
+        service: SettingsServiceType,
+        canChange: Bool,
+        contractName: String?,
+        address: String
+    )
     case serviceIsNotActivated(service: SettingsServiceType, contractName: String?, address: String)
     case serviceUnavailable(service: SettingsServiceType, address: String, contractName: String?)
     case advancedSettings
@@ -122,10 +127,11 @@ private extension SettingsCoordinator {
         case .dismiss:
             return .dismiss()
             
-        case let .serviceIsActivated(service, contractName, address):
+        case let .serviceIsActivated(service, canChange, contractName, address):
             let vm = ServiceIsActivatedViewModel(
                 router: weakRouter,
                 service: service,
+                canChange: canChange,
                 issueService: issueService,
                 contractName: contractName,
                 address: address

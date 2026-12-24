@@ -180,10 +180,32 @@ extension SettingsViewModel {
         let isLoading: Driver<Bool>
     }
     
-    struct ServiceUnactivatedResponsePayload {
-        let serviceType: SettingsServiceType
-        let apiSettingsAddress: APISettingsAddress
-        let availableServices: GetServicesResponseData
+    static func serviceRoute(
+        for service: SettingsServiceType,
+        at address: APISettingsAddress,
+        catalog: GetServicesResponseData
+    ) -> SettingsRoute {
+        let item = catalog.first { $0.icon == service.rawValue }
+        if address.controlPanelServiceStates[service] == true {
+            return .serviceIsActivated(
+                service: service,
+                canChange: item?.canChange ?? true,
+                contractName: address.contractName,
+                address: address.address
+            )
+        }
+        if item != nil {
+            return .serviceIsNotActivated(
+                service: service,
+                contractName: address.contractName,
+                address: address.address
+            )
+        }
+        return .serviceUnavailable(
+            service: service,
+            address: address.address,
+            contractName: address.contractName
+        )
     }
     
 }

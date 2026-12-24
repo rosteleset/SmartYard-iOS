@@ -16,6 +16,7 @@ final class ServiceIsActivatedViewModel: BaseViewModel {
     private let router: WeakRouter<SettingsRoute>
     
     private let service: SettingsServiceType
+    let canChange: Bool
     private let issueService: IssueService
     private let contractName: String?
     private let address: String
@@ -26,12 +27,14 @@ final class ServiceIsActivatedViewModel: BaseViewModel {
     init(
         router: WeakRouter<SettingsRoute>,
         service: SettingsServiceType,
+        canChange: Bool,
         issueService: IssueService,
         contractName: String?,
         address: String
     ) {
         self.router = router
         self.service = service
+        self.canChange = canChange
         self.issueService = issueService
         self.contractName = contractName
         self.address = address
@@ -47,6 +50,7 @@ final class ServiceIsActivatedViewModel: BaseViewModel {
             .disposed(by: disposeBag)
         
         input.changePlanTrigger
+            .filter { [canChange] in canChange }
             .drive(
                 onNext: { [weak self] _ in
                     var userInfo = [AnyHashable: Any]()

@@ -138,101 +138,29 @@ extension SettingsViewModel {
 
         // MARK: Обработка нажатия на кнопку сервиса
 
-        let serviceActivatedTrigger = PublishSubject<(SettingsServiceType, APISettingsAddress)>()
-        let serviceUnactivatedTrigger = PublishSubject<(SettingsServiceType, APISettingsAddress)>()
-
         input.serviceSelected
             .withLatestFrom(loadedData.asDriver(onErrorJustReturn: [])) { ($0, $1) }
-            .drive(
-                onNext: { args in
-                    let (serviceSelected, loadedData) = args
-                    let (identity, serviceType) = serviceSelected
+            .flatMapLatest { [weak self] args -> Driver<SettingsRoute> in
+                let ((identity, service), addresses) = args
+                guard let self, case let .controlPanel(uniqueId) = identity,
+                      let address = addresses.first(where: { $0.uniqueId == uniqueId }),
+                      let active = address.controlPanelServiceStates[service] else { return .empty() }
 
-                    guard case let .controlPanel(uniqueId) = identity,
-                        let match = (loadedData.first { $0.uniqueId == uniqueId }),
-                        let isActivated = match.controlPanelServiceStates[serviceType] else {
-                        return
-                    }
-
-                    guard isActivated else {
-                        serviceUnactivatedTrigger.onNext((serviceType, match))
-                        return
-                    }
-
-                    serviceActivatedTrigger.onNext((serviceType, match))
+                let catalog: Driver<GetServicesResponseData>
+                if let services = address.availableServices {
+                    catalog = .just(services)
+                } else {
+                    let request = apiWrapper.getServicesByHouseId(houseId: address.houseId)
+                    // Older providers may not expose a catalog for an already active service.
+                    catalog = active
+                        ? request.asDriver(onErrorJustReturn: nil).map { $0 ?? [] }
+                        : request.trackError(errorTracker).asDriver(onErrorJustReturn: nil).ignoreNil()
                 }
-            )
-            .disposed(by: disposeBag)
-
-        serviceActivatedTrigger
-            .asDriverOnErrorJustComplete()
-            .drive(
-                onNext: { [weak self] args in
-                    let (service, apiSettingsAddress) = args
-
-                    self?.router.trigger(
-                        .serviceIsActivated(
-                            service: service,
-                            contractName: apiSettingsAddress.contractName,
-                            address: apiSettingsAddress.address
-                        )
-                    )
-                }
-            )
-            .disposed(by: disposeBag)
-
-        serviceUnactivatedTrigger
-            .asDriverOnErrorJustComplete()
-            .flatMapLatest { [weak self] args -> Driver<ServiceUnactivatedResponsePayload?> in
-                guard let self = self else {
-                    return .empty()
-                }
-
-                let (serviceType, apiSettingsAddress) = args
-
-                if let availableServices = apiSettingsAddress.availableServices {
-                    return .just(
-                        ServiceUnactivatedResponsePayload(
-                            serviceType: serviceType,
-                            apiSettingsAddress: apiSettingsAddress,
-                            availableServices: availableServices
-                        )
-                    )
-                }
-
-                return self.apiWrapper.getServicesByHouseId(houseId: apiSettingsAddress.houseId)
-                    .trackError(errorTracker)
-                    .map { response -> ServiceUnactivatedResponsePayload? in
-                        guard let response = response else {
-                            return nil
-                        }
-
-                        return ServiceUnactivatedResponsePayload(
-                            serviceType: serviceType,
-                            apiSettingsAddress: apiSettingsAddress,
-                            availableServices: response
-                        )
-                    }
-                    .asDriver(onErrorJustReturn: nil)
-            }
-            .ignoreNil()
-            .map { payload -> SettingsRoute in
-                let isServiceAvailable = payload.availableServices.contains {
-                    $0.icon == payload.serviceType.rawValue
-                }
-
-                switch isServiceAvailable {
-                case true:
-                    return .serviceIsNotActivated(
-                        service: payload.serviceType,
-                        contractName: payload.apiSettingsAddress.contractName,
-                        address: payload.apiSettingsAddress.address
-                    )
-                case false:
-                    return .serviceUnavailable(
-                        service: payload.serviceType,
-                        address: payload.apiSettingsAddress.address,
-                        contractName: payload.apiSettingsAddress.contractName
+                return catalog.map { services in
+                    Self.serviceRoute(
+                        for: service,
+                        at: address,
+                        catalog: services
                     )
                 }
             }
